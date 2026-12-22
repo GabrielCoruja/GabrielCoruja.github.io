@@ -16,6 +16,7 @@ const BASE = `
   :host { color-scheme: dark; }
   a, button { color: inherit; font: inherit; }
   :focus-visible { outline: 3px solid #ffa51f; outline-offset: 3px; border-radius: 6px; }
+  .only-heard { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .led { font: 900 30px/1 var(--fonte-led); font-variation-settings: "ROND" 100; color: #ffa51f; }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 `;
@@ -42,7 +43,7 @@ class GarageBar extends HTMLElement {
         li a[aria-current] { color: #fff; }
         .end { margin-left: auto; display: flex; align-items: center; gap: 20px; }
         .central { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; text-decoration: none; white-space: nowrap; }
-        .central:hover span:first-child { text-decoration: underline; text-underline-offset: .4em; }
+        .central:hover > span:first-child { text-decoration: underline; text-underline-offset: .4em; }
         .count { display: grid; place-items: center; min-width: 48px; height: 36px; border-radius: 9px; background: #11172f; box-shadow: inset 0 0 0 1px rgb(160 185 255 / .18); }
         .count[data-live] { background: rgb(255 165 31 / .2); box-shadow: inset 0 0 0 1px #ffa51f; }
         details { position: relative; }
@@ -65,15 +66,15 @@ class GarageBar extends HTMLElement {
         @media (max-width: 480px) { .brand span { display: none; } .end { gap: 12px; } .row { gap: 10px 12px; } }
         @media (max-width: 380px), (min-width: 481px) and (max-width: 600px) { .long { display: none; } }
       </style>
-      <div class="bar"><div class="row">
-        <a class="brand" href="${links.central}">${EYES}<span>Garagem Coruja</span></a>
+      <header class="bar"><div class="row">
+        <a class="brand" href="${links.central}" aria-label="Garagem Coruja">${EYES}<span>Garagem Coruja</span></a>
         <button class="menu" type="button" aria-expanded="false" aria-controls="systems">Sistemas</button>
         <nav id="systems" aria-label="Sistemas da garagem"><ul>${Object.keys(SYSTEM_NAME).map(item).join('')}</ul></nav>
         <div class="end">
           ${isDemo ? `<details><summary>Demonstração</summary><div class="note"><p>Os servidores e a fila desta página estão simulados no seu navegador. Abra dois sistemas em abas diferentes e veja um reagir ao outro.</p><p>As regras e as mensagens são as mesmas do código. <a href="${repository(current)}">Ver no GitHub</a></p></div></details>` : ''}
-          <a class="central" href="${links.central}" ${current === 'central' ? 'aria-current="page"' : ''}><span>Central<span class="long"> da coruja</span></span><span class="count"><span class="led" aria-hidden="true">00</span></span></a>
+          <a class="central" href="${links.central}" ${current === 'central' ? 'aria-current="page"' : ''}><span>Central<span class="long"> da coruja</span></span><span class="count"><span class="led" aria-hidden="true">00</span><span class="only-heard"></span></span></a>
         </div>
-      </div></div>`;
+      </div></header>`;
     const menu = this.shadowRoot.querySelector('.menu');
     menu.addEventListener('click', () => { menu.setAttribute('aria-expanded', String(this.toggleAttribute('open'))); });
     this.follow();
@@ -81,14 +82,13 @@ class GarageBar extends HTMLElement {
 
   async follow() {
     const count = this.shadowRoot.querySelector('.count');
-    const link = this.shadowRoot.querySelector('.central');
     try {
       const source = await openSource();
       const paint = () => {
         const total = flying(source.snapshot());
         count.firstElementChild.textContent = String(Math.min(total, 99)).padStart(2, '0');
         count.toggleAttribute('data-live', total > 0);
-        link.setAttribute('aria-label', `Central da coruja, ${total} ${total === 1 ? 'mensagem' : 'mensagens'} a caminho`);
+        count.lastElementChild.textContent = `, ${total} ${total === 1 ? 'mensagem' : 'mensagens'} a caminho`;
       };
       source.subscribe(paint);
       paint();
