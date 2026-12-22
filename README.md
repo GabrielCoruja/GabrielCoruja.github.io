@@ -60,8 +60,7 @@ assets/js/            a coruja, o percurso, o placar e a trajetória
 assets/js/vendor/     three.js (licença MIT)
 assets/fonts/         Saira, Hubot Sans, Mona Sans, Doto e B612 Mono (licença OFL)
 garagem-central/      onde os quatro sistemas se encontram: contratos, painel, demonstração e Docker com tudo
-garagem-*/            as telas prontas da Loja, da Oficina, da Locadora e dos Encontros
-ferramentas/          scripts que empacotam o three.js e copiam as telas dos sistemas
+ferramentas/          script que empacota o three.js
 projetos/             meus primeiros projetos, de 2019 e 2020
 shopping_cart/        leva quem tem o link antigo para a Loja nova
 ```
@@ -96,7 +95,7 @@ Projetos do início da minha jornada, revisitados em 2026. Continuam simples com
 | [Loja](https://github.com/GabrielCoruja/garagem-loja) | Java, Spring Boot, PostgreSQL, React e Redux Toolkit | [ver](https://gabrielcoruja.github.io/garagem-loja/) |
 | [Encontros](https://github.com/GabrielCoruja/garagem-encontros) | Java, Spring Boot, MySQL e Angular | [ver](https://gabrielcoruja.github.io/garagem-encontros/) |
 
-O código de cada sistema fica no repositório dele. As pastas `garagem-loja`, `garagem-oficina`, `garagem-locadora` e `garagem-encontros` daqui guardam só a tela pronta, que o GitHub Pages publica. Mudou uma tela? Com os quatro repositórios clonados ao lado deste, rode [`ferramentas/copiar-telas.sh`](ferramentas/copiar-telas.sh) e envie o resultado.
+A central é publicada junto com este site. Os outros quatro publicam a própria tela: cada mudança enviada para a `main` do sistema vai para o ar sozinha, pelo GitHub Actions.
 
 ---
 
