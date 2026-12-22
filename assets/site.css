@@ -3,6 +3,7 @@
 @layer pagina {
   .pular { position: absolute; left: -999px; top: 8px; z-index: 100; padding: 10px 16px; border-radius: 8px; background: var(--tinta); color: var(--fundo); }
   .pular:focus { left: 8px; }
+  html:not([data-pronta]) { scroll-behavior: auto; }
   .junto { white-space: nowrap; }
   .sentinela { position: absolute; top: 20px; width: 1px; height: 1px; }
 

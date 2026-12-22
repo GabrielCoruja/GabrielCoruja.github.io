@@ -70,6 +70,9 @@
     });
   }
 
+  // Quem chega por um link com âncora (na volta de um desafio, por exemplo) já cai no lugar. Rolagem suave, só depois.
+  addEventListener('load', () => setTimeout(() => { raiz.dataset.pronta = ''; }, 250));
+
   // No alto da página a barra é transparente. Rolou, vira vidro.
   const sentinela = document.getElementById('sentinela');
   if (sentinela) {
