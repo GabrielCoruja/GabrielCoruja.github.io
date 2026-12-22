@@ -80,53 +80,88 @@
       <div class="miolo">
         <div class="projeto__topo">
           <h1 class="titulo">Da engenharia mecânica ao back-end</h1>
-          <p class="abre">Me formei em Engenharia Mecânica, migrei para a tecnologia em 2019 e trabalho com desenvolvimento há mais de seis anos. Gosto de problemas de integração, de banco de dados lento e de código que outra pessoa consegue manter. Fora do trabalho: futebol, corrida, games e automação industrial.</p>
+          <p class="abre">Me formei em Engenharia Mecânica e troquei de área em 2019. São mais de seis anos desenvolvendo software, hoje na Mantris. Gosto de problemas de integração, de banco de dados lento e de código que outra pessoa consegue manter.</p>
         </div>
 
-        <div class="tempo" id="tempo" aria-hidden="true">
-          <div class="tempo__anos"><span style="--de:2014">2014</span><span style="--de:2015">2015</span><span style="--de:2016">2016</span><span style="--de:2017">2017</span><span style="--de:2018">2018</span><span style="--de:2019">2019</span><span style="--de:2020">2020</span><span style="--de:2021">2021</span><span style="--de:2022">2022</span><span style="--de:2023">2023</span><span style="--de:2024">2024</span><span style="--de:2025">2025</span><span style="--de:2026">2026</span></div>
-          <div class="tempo__trilho tempo__trilho--estudo">
-            <span class="trecho" style="--de:2014;--ate:2019">Engenharia Mecânica</span>
-            <span class="trecho" style="--de:2019;--ate:2021">Curso da Trybe</span>
-            <span class="trecho" style="--de:2022;--ate:2024">Arquitetura de Software</span>
-          </div>
-          <div class="tempo__trilho tempo__trilho--trabalho">
-            <span class="trecho" style="--de:2020.75;--ate:2025">Trybe</span>
-            <span class="trecho" style="--de:2025;--ate:2026.5">ONA</span>
-            <span class="trecho trecho--aberto" style="--de:2026.667">Mantris</span>
-          </div>
-        </div>
-
-        <div class="cargos">
-          <article class="cargo" id="mantris">
-            <p class="cargo__periodo">set/2026 até hoje</p>
-            <h2 class="subtitulo">Engenheiro de Software</h2>
-            <p class="cargo__lugar">Mantris</p>
-            <p>Desenvolvimento de software em time remoto.</p>
-          </article>
-          <article class="cargo" id="ona">
-            <p class="cargo__periodo">jan/2025 a jun/2026</p>
-            <h2 class="subtitulo">Software Engineer</h2>
-            <p class="cargo__lugar">Organização Nacional de Acreditação (ONA)</p>
-            <p class="para-contrata">Construí APIs e liguei o sistema da ONA ao ERP OMIE, aos Correios e ao DATASUS. Cuidei das permissões por perfil, dos envios e arquivos na AWS e das consultas que demoravam no banco.</p>
-            <p class="para-programa">APIs REST com Java e Spring Boot, Spring Security com perfis dinâmicos, webhooks do OMIE com validação de assinatura e idempotência, Correios e DATASUS (SOAP), AWS (SES, S3, CloudWatch), otimização de consultas em PostgreSQL e CI/CD com Azure Pipelines.</p>
-          </article>
-          <article class="cargo" id="trybe">
-            <p class="cargo__periodo">out/2020 a dez/2024</p>
-            <h2 class="subtitulo">Backend Developer e Professor de Programação</h2>
-            <p class="cargo__lugar">Trybe</p>
-            <p class="para-contrata">Desenvolvi APIs e dei aula ao mesmo tempo. Ajudei a formar mais de 1.000 pessoas em desenvolvimento web, do banco de dados à tela.</p>
-            <p class="para-programa">APIs com Java, Spring Boot e Node.js, CI/CD e mentoria técnica. Aulas de Node.js, MySQL, React e Redux para mais de 1.000 pessoas.</p>
-          </article>
-        </div>
-
-        <div class="formacao">
-          <h2 class="subtitulo">Formação</h2>
-          <dl>
-            <div><dt>Pós-graduação em Arquitetura de Software Distribuído</dt><dd>PUC Minas, 2022 a 2023</dd></div>
-            <div><dt>Desenvolvimento de Software</dt><dd>Trybe, 2019 a 2020</dd></div>
-            <div><dt>Engenharia Mecânica</dt><dd>Centro Universitário de Belo Horizonte, 2014 a 2018</dd></div>
-          </dl>
+        <div class="marchas">
+          <nav class="cambio tela" id="cambio" aria-label="Etapas da trajetória">
+            <div class="cambio__mapa">
+              <canvas aria-hidden="true"></canvas>
+              <a data-marcha="1" href="#engenharia" style="--x:15.00%;--y:10.00%"><span class="so-leitor">1ª marcha: Engenharia Mecânica</span></a>
+              <a data-marcha="2" href="#curso" style="--x:15.00%;--y:90.00%"><span class="so-leitor">2ª marcha: Desenvolvimento de Software</span></a>
+              <a data-marcha="3" href="#trybe" style="--x:38.33%;--y:10.00%"><span class="so-leitor">3ª marcha: Trybe</span></a>
+              <a data-marcha="4" href="#pos" style="--x:38.33%;--y:90.00%"><span class="so-leitor">4ª marcha: Arquitetura de Software Distribuído</span></a>
+              <a data-marcha="5" href="#ona" style="--x:61.67%;--y:10.00%"><span class="so-leitor">5ª marcha: Organização Nacional de Acreditação</span></a>
+              <a data-marcha="6" href="#mantris" style="--x:61.67%;--y:90.00%"><span class="so-leitor">6ª marcha: Mantris</span></a>
+              <a data-marcha="R" data-ano="2019" data-nome="Primeiros projetos" data-tipo="estudo" href="#primeiros-projetos" style="--x:85.00%;--y:90.00%"><span class="so-leitor">Ré: volta para os primeiros projetos</span></a>
+            </div>
+            <p class="cambio__visor" aria-hidden="true"><span class="led cambio__ano led--azul">2014</span> <span class="cambio__nome">Engenharia Mecânica</span></p>
+          </nav>
+          <ol class="marchas__lista">
+            <li class="marcha marcha--estudo" id="engenharia" data-marcha="1" data-tipo="estudo" data-ano="2014" data-nome="Engenharia Mecânica">
+              <canvas class="marcha__led" data-figura="mecanica" aria-hidden="true"></canvas>
+              <div class="marcha__fala">
+                <p class="marcha__quando"><b>Estudo</b> 1ª marcha, <span>2014 a 2018</span></p>
+                <h2 class="subtitulo">Engenharia Mecânica</h2>
+                <p class="marcha__lugar">Centro Universitário de Belo Horizonte</p>
+                <p>Minha primeira formação. O gosto por automação industrial ficou.</p>
+              </div>
+            </li>
+            <li class="marcha marcha--estudo" id="curso" data-marcha="2" data-tipo="estudo" data-ano="2019" data-nome="Desenvolvimento de Software">
+              <canvas class="marcha__led" data-figura="codigo" aria-hidden="true"></canvas>
+              <div class="marcha__fala">
+                <p class="marcha__quando"><b>Estudo</b> 2ª marcha, <span>2019 a 2020</span></p>
+                <h2 class="subtitulo">Desenvolvimento de Software</h2>
+                <p class="marcha__lugar">Trybe</p>
+                <p>A troca de área. Os <a href="#primeiros-projetos">primeiros projetos</a>, feitos nessa época, estão no fim da página.</p>
+              </div>
+            </li>
+            <li class="marcha marcha--trabalho" id="trybe" data-marcha="3" data-tipo="trabalho" data-ano="2020" data-nome="Trybe">
+              <canvas class="marcha__led" data-figura="aula" aria-hidden="true"></canvas>
+              <div class="marcha__fala">
+                <p class="marcha__quando"><b>Trabalho</b> 3ª marcha, <span>out/2020 a dez/2024</span></p>
+                <h2 class="subtitulo">Backend Developer e Professor de Programação</h2>
+                <p class="marcha__lugar">Trybe</p>
+                <p class="para-contrata">Desenvolvi APIs e dei aula ao mesmo tempo. Ajudei a formar mais de 1.000 pessoas em desenvolvimento web, do banco de dados à tela.</p>
+                <p class="para-programa">APIs com Java, Spring Boot e Node.js, CI/CD e mentoria técnica. Aulas de Node.js, MySQL, React e Redux para mais de 1.000 pessoas.</p>
+              </div>
+            </li>
+            <li class="marcha marcha--estudo" id="pos" data-marcha="4" data-tipo="estudo" data-ano="2022" data-nome="Arquitetura de Software Distribuído">
+              <canvas class="marcha__led" data-figura="rede" aria-hidden="true"></canvas>
+              <div class="marcha__fala">
+                <p class="marcha__quando"><b>Estudo</b> 4ª marcha, <span>2022 a 2023</span></p>
+                <h2 class="subtitulo">Pós-graduação em Arquitetura de Software Distribuído</h2>
+                <p class="marcha__lugar">PUC Minas</p>
+                <p>O estudo de sistemas divididos em partes que conversam entre si. A <a href="#sistemas">Garagem Coruja</a> funciona assim.</p>
+              </div>
+            </li>
+            <li class="marcha marcha--trabalho" id="ona" data-marcha="5" data-tipo="trabalho" data-ano="2025" data-nome="Organização Nacional de Acreditação">
+              <canvas class="marcha__led" data-figura="hospital" aria-hidden="true"></canvas>
+              <div class="marcha__fala">
+                <p class="marcha__quando"><b>Trabalho</b> 5ª marcha, <span>jan/2025 a jun/2026</span></p>
+                <h2 class="subtitulo">Software Engineer</h2>
+                <p class="marcha__lugar">Organização Nacional de Acreditação (ONA)</p>
+                <p class="para-contrata">Construí APIs e liguei o sistema da ONA ao ERP OMIE, aos Correios e ao DATASUS. Cuidei das permissões por perfil, dos envios e arquivos na AWS e das consultas que demoravam no banco.</p>
+                <p class="para-programa">APIs REST com Java e Spring Boot, Spring Security com perfis dinâmicos, webhooks do OMIE com validação de assinatura e idempotência, Correios e DATASUS (SOAP), AWS (SES, S3, CloudWatch), otimização de consultas em PostgreSQL e CI/CD com Azure Pipelines.</p>
+              </div>
+            </li>
+            <li class="marcha marcha--trabalho" id="mantris" data-marcha="6" data-tipo="trabalho" data-ano="2026" data-nome="Mantris">
+              <canvas class="marcha__led" data-figura="remoto" aria-hidden="true"></canvas>
+              <div class="marcha__fala">
+                <p class="marcha__quando"><b>Trabalho</b> 6ª marcha, <span>desde set/2026</span></p>
+                <h2 class="subtitulo">Engenheiro de Software</h2>
+                <p class="marcha__lugar">Mantris</p>
+                <p>É onde estou hoje, desenvolvendo software em um time remoto.</p>
+              </div>
+            </li>
+            <li class="marcha marcha--folga" data-marcha="N" data-tipo="folga" data-ano="2026" data-nome="Ponto morto">
+              <canvas class="marcha__led" data-figura="controle" aria-hidden="true"></canvas>
+              <div class="marcha__fala">
+                <p class="marcha__quando"><b>Folga</b> ponto morto</p>
+                <p>Futebol, corrida, games e automação industrial.</p>
+              </div>
+            </li>
+          </ol>
         </div>
       </div>
     </section>
@@ -229,20 +264,6 @@
           </div>
           </div>
         </div>
-
-        <figure class="tela n1" id="n1">
-          <figcaption>
-            <strong class="subtitulo">A tela lenta que ninguém entende: o problema N+1</strong>
-            <p class="para-contrata">Uma tela simples pode ir ao banco dezenas de vezes sem ninguém perceber. Quanto mais itens, mais lenta. Achar e corrigir isso é parte do meu trabalho.</p>
-            <p class="para-programa">Uma consulta para a lista e mais uma por item em cada relação LAZY. Com <code>JOIN FETCH</code> ou <code>@EntityGraph</code>, uma só traz tudo.</p>
-            <div class="n1__regua"><label for="n1-itens">Itens na tela</label> <output class="led" id="n1-valor" for="n1-itens">40</output></div>
-            <input type="range" id="n1-itens" min="1" max="150" value="40">
-          </figcaption>
-          <div class="n1__casos">
-            <div class="n1__caso"><p><span>Do jeito distraído</span> <strong id="n1-ruim">41 idas ao banco</strong></p><div class="n1__idas n1__idas--ruim" id="n1-idas"></div></div>
-            <div class="n1__caso"><p><span>Com a consulta reescrita</span> <strong>1 ida ao banco</strong></p><div class="n1__idas"><i></i></div></div>
-          </div>
-        </figure>
       </div>
     </section>
 
@@ -302,6 +323,7 @@
 
   <script src="../assets/js/base.js" defer></script>
   <script src="../assets/js/pontos.js" defer></script>
+  <script src="../assets/js/cambio.js" defer></script>
   <script src="../assets/js/ferramentas.js" defer></script>
   <script src="../assets/js/trajetoria.js" defer></script>
 </body>

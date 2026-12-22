@@ -1,23 +1,8 @@
-// Trajetória: a régua do N+1 e a esteira dos primeiros projetos. A caixa de ferramentas fica em ferramentas.js.
+// Trajetória: a esteira dos primeiros projetos. O câmbio fica em cambio.js, e a caixa de ferramentas em ferramentas.js.
 (function () {
   'use strict';
 
   const { movimentoReduzido } = window.Coruja;
-
-  // ---------- N+1 ----------
-  const regua = document.getElementById('n1-itens');
-  if (regua) {
-    const [valor, texto, idas] = ['n1-valor', 'n1-ruim', 'n1-idas'].map((id) => document.getElementById(id));
-    const medir = () => {
-      const n = Number(regua.value);
-      valor.textContent = n;
-      texto.textContent = `${n + 1} idas ao banco`;
-      while (idas.children.length < n + 1) idas.append(document.createElement('i'));
-      while (idas.children.length > n + 1) idas.lastChild.remove();
-    };
-    regua.addEventListener('input', medir);
-    medir();
-  }
 
   // ---------- Esteira ----------
   const esteira = document.getElementById('esteira');
