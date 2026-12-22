@@ -1,6 +1,6 @@
 /*
   Matriz de pontos: telas de LED desenhadas em canvas, com a mesma luz dos olhos da coruja.
-  Usada nos ícones da lista de projetos.
+  Usada nos ícones dos projetos e na caixa de ferramentas da trajetória.
 */
 (function () {
   'use strict';
@@ -74,7 +74,7 @@
 
   // ---------- Ícones ----------
   // t é o tempo com o ponteiro em cima; em repouso, t = 0.
-  const FIGURAS = {
+  const FIGURAS = window.Coruja.figuras = {
     // O elevador sobe com o carro e desce de novo.
     elevador(t) {
       const altura = t > 0 ? Math.round(3 - 2 * Math.cos(t * 2.4)) : 4;
@@ -121,7 +121,10 @@
     },
   };
 
-  document.querySelectorAll('canvas[data-figura]').forEach((tela) => {
+  // Acende os ícones que já têm desenho. Outros arquivos podem acrescentar figuras e chamar de novo.
+  window.Coruja.ligarFiguras = () => document.querySelectorAll('canvas[data-figura]:not([data-ligada])').forEach((tela) => {
+    if (!FIGURAS[tela.dataset.figura]) return;
+    tela.dataset.ligada = '';
     const matriz = window.Coruja.criarMatriz(tela, 13, 13);
     const desenhar = (t) => {
       const linhas = FIGURAS[tela.dataset.figura](t);
@@ -136,4 +139,5 @@
     alvo.addEventListener('blur', parar);
     new ResizeObserver(() => desenhar(0)).observe(tela);
   });
+  window.Coruja.ligarFiguras();
 })();

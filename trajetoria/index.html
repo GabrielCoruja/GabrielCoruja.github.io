@@ -83,47 +83,151 @@
           <p class="abre">Me formei em Engenharia Mecânica, migrei para a tecnologia em 2019 e trabalho com desenvolvimento há mais de seis anos. Gosto de problemas de integração, de banco de dados lento e de código que outra pessoa consegue manter. Fora do trabalho: futebol, corrida, games e automação industrial.</p>
         </div>
 
-        <div class="usos">
-          <p><strong>Escolha uma tecnologia</strong> e veja onde eu usei.</p>
-          <div class="usos__lista" id="tecnologias" role="group" aria-label="Tecnologias"></div>
-          <p class="usos__resposta" id="tecnologia-resposta" aria-live="polite">Também conheço MongoDB, Linux, HTML e CSS.</p>
-        </div>
-
         <div class="tempo" id="tempo" aria-hidden="true">
           <div class="tempo__anos"><span style="--de:2014">2014</span><span style="--de:2015">2015</span><span style="--de:2016">2016</span><span style="--de:2017">2017</span><span style="--de:2018">2018</span><span style="--de:2019">2019</span><span style="--de:2020">2020</span><span style="--de:2021">2021</span><span style="--de:2022">2022</span><span style="--de:2023">2023</span><span style="--de:2024">2024</span><span style="--de:2025">2025</span><span style="--de:2026">2026</span></div>
           <div class="tempo__trilho tempo__trilho--estudo">
-            <span class="trecho" style="--de:2014;--ate:2019" data-onde="mecanica">Engenharia Mecânica</span>
-            <span class="trecho" style="--de:2019;--ate:2021" data-onde="curso">Curso da Trybe</span>
-            <span class="trecho" style="--de:2022;--ate:2024" data-onde="pos">Arquitetura de Software</span>
+            <span class="trecho" style="--de:2014;--ate:2019">Engenharia Mecânica</span>
+            <span class="trecho" style="--de:2019;--ate:2021">Curso da Trybe</span>
+            <span class="trecho" style="--de:2022;--ate:2024">Arquitetura de Software</span>
           </div>
           <div class="tempo__trilho tempo__trilho--trabalho">
-            <span class="trecho" style="--de:2020.75;--ate:2025" data-onde="trybe">Trybe</span>
-            <span class="trecho" style="--de:2025;--ate:2026.5" data-onde="ona">ONA</span>
-            <span class="trecho trecho--aberto" style="--de:2026.667" data-onde="mantris">Mantris</span>
+            <span class="trecho" style="--de:2020.75;--ate:2025">Trybe</span>
+            <span class="trecho" style="--de:2025;--ate:2026.5">ONA</span>
+            <span class="trecho trecho--aberto" style="--de:2026.667">Mantris</span>
           </div>
         </div>
 
         <div class="cargos">
-          <article class="cargo" data-onde="mantris">
+          <article class="cargo" id="mantris">
             <p class="cargo__periodo">set/2026 até hoje</p>
             <h2 class="subtitulo">Engenheiro de Software</h2>
             <p class="cargo__lugar">Mantris</p>
             <p>Desenvolvimento de software em time remoto.</p>
           </article>
-          <article class="cargo" data-onde="ona">
+          <article class="cargo" id="ona">
             <p class="cargo__periodo">jan/2025 a jun/2026</p>
             <h2 class="subtitulo">Software Engineer</h2>
             <p class="cargo__lugar">Organização Nacional de Acreditação (ONA)</p>
             <p class="para-contrata">Construí APIs e liguei o sistema da ONA ao ERP OMIE, aos Correios e ao DATASUS. Cuidei das permissões por perfil, dos envios e arquivos na AWS e das consultas que demoravam no banco.</p>
             <p class="para-programa">APIs REST com Java e Spring Boot, Spring Security com perfis dinâmicos, webhooks do OMIE com validação de assinatura e idempotência, Correios e DATASUS (SOAP), AWS (SES, S3, CloudWatch), otimização de consultas em PostgreSQL e CI/CD com Azure Pipelines.</p>
           </article>
-          <article class="cargo" data-onde="trybe">
+          <article class="cargo" id="trybe">
             <p class="cargo__periodo">out/2020 a dez/2024</p>
             <h2 class="subtitulo">Backend Developer e Professor de Programação</h2>
             <p class="cargo__lugar">Trybe</p>
             <p class="para-contrata">Desenvolvi APIs e dei aula ao mesmo tempo. Ajudei a formar mais de 1.000 pessoas em desenvolvimento web, do banco de dados à tela.</p>
             <p class="para-programa">APIs com Java, Spring Boot e Node.js, CI/CD e mentoria técnica. Aulas de Node.js, MySQL, React e Redux para mais de 1.000 pessoas.</p>
           </article>
+        </div>
+
+        <div class="formacao">
+          <h2 class="subtitulo">Formação</h2>
+          <dl>
+            <div><dt>Pós-graduação em Arquitetura de Software Distribuído</dt><dd>PUC Minas, 2022 a 2023</dd></div>
+            <div><dt>Desenvolvimento de Software</dt><dd>Trybe, 2019 a 2020</dd></div>
+            <div><dt>Engenharia Mecânica</dt><dd>Centro Universitário de Belo Horizonte, 2014 a 2018</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="faixa faixa--funda caixa" id="tecnologias" aria-labelledby="caixa-titulo">
+      <div class="miolo">
+        <div class="projeto__topo">
+          <h2 class="titulo" id="caixa-titulo">Minha caixa de ferramentas</h2>
+          <p class="abre">As tecnologias com que trabalho, separadas pelo que cada uma faz. Escolha uma para ver onde eu usei.</p>
+        </div>
+        <div class="caixa__grade">
+          <div class="visor tela" id="visor" role="region" aria-label="A tecnologia escolhida" aria-describedby="visor-fala" tabindex="-1" hidden>
+            <canvas class="visor__led" id="visor-led" aria-hidden="true"></canvas>
+            <div class="visor__fala" id="visor-fala" aria-live="polite"></div>
+          </div>
+          <div class="caixa__coluna">
+          <div class="gaveta">
+            <h3 class="subtitulo">Linguagens de programação</h3>
+            <p class="gaveta__oque">O idioma em que o sistema é escrito.</p>
+            <ul class="gaveta__pecas">
+              <li class="peca"><button type="button" class="peca__botao" data-peca="java"><canvas class="peca__led" data-figura="java" aria-hidden="true"></canvas><span class="peca__nome">Java</span><span class="peca__linha">A que eu mais uso, no servidor</span></button>
+                <div class="peca__sobre" id="sobre-java"><p class="peca__tipo">Linguagem de programação</p><p class="para-contrata">É nela que escrevo a maior parte do back-end. Bancos e empresas grandes usam muito, porque ela aguenta sistemas grandes por muitos anos.</p><p class="para-programa">Java 21 nos três servidores Spring da Garagem, com testes em JUnit.</p><p class="peca__onde">Usei na <a href="#trybe">Trybe</a> e na <a href="#ona">ONA</a>. Também está na <a href="https://gabrielcoruja.github.io/garagem-oficina/">Oficina</a>, na <a href="https://gabrielcoruja.github.io/garagem-loja/">Loja</a> e nos <a href="https://gabrielcoruja.github.io/garagem-encontros/">Encontros</a>.</p></div></li>
+              <li class="peca"><button type="button" class="peca__botao" data-peca="typescript"><canvas class="peca__led" data-figura="typescript" aria-hidden="true"></canvas><span class="peca__nome">TypeScript</span><span class="peca__linha">JavaScript que se confere sozinho</span></button>
+                <div class="peca__sobre" id="sobre-typescript"><p class="peca__tipo">Linguagem de programação</p><p class="para-contrata">É o JavaScript com uma conferência a mais: ele avisa do erro antes de o sistema rodar.</p><p class="para-programa">Na Locadora inteira, do servidor à tela, e nas telas da Loja, da Oficina e dos Encontros.</p><p class="peca__onde">Está na <a href="https://gabrielcoruja.github.io/garagem-locadora/">Locadora</a>, na <a href="https://gabrielcoruja.github.io/garagem-loja/">Loja</a>, na <a href="https://gabrielcoruja.github.io/garagem-oficina/">Oficina</a> e nos <a href="https://gabrielcoruja.github.io/garagem-encontros/">Encontros</a>.</p></div></li>
+              <li class="peca"><button type="button" class="peca__botao" data-peca="javascript"><canvas class="peca__led" data-figura="javascript" aria-hidden="true"></canvas><span class="peca__nome">JavaScript</span><span class="peca__linha">A linguagem de todo navegador</span></button>
+                <div class="peca__sobre" id="sobre-javascript"><p class="peca__tipo">Linguagem de programação</p><p class="para-contrata">Todo navegador entende JavaScript, então é ele que dá movimento às páginas. Meus primeiros projetos são feitos com ele.</p><p class="para-programa">Este site é JavaScript puro, sem framework e sem build. A central da Garagem também.</p><p class="peca__onde">Está <a href="https://github.com/GabrielCoruja/GabrielCoruja.github.io">neste site</a>, na <a href="https://gabrielcoruja.github.io/garagem-central/">Central</a>, nas <a href="https://github.com/GabrielCoruja/gerenciamento-obras-ambientais">Obras Ambientais</a> e nos <a href="#primeiros-projetos">primeiros projetos</a>.</p></div></li>
+            </ul>
+          </div>
+          <div class="gaveta">
+            <h3 class="subtitulo">Back-end</h3>
+            <p class="gaveta__oque">A parte de dentro, onde ficam as regras.</p>
+            <ul class="gaveta__pecas">
+              <li class="peca"><button type="button" class="peca__botao" data-peca="spring-boot"><canvas class="peca__led" data-figura="partida" aria-hidden="true"></canvas><span class="peca__nome">Spring Boot</span><span class="peca__linha">Dá a partida em servidores Java</span></button>
+                <div class="peca__sobre" id="sobre-spring-boot"><p class="peca__tipo">Framework para Java</p><p class="para-contrata">Já traz pronto o básico de um servidor em Java, e eu começo direto pelas regras do negócio.</p><p class="para-programa">APIs REST com Spring Boot 4, documentação em Swagger e verificação de saúde pelo Actuator.</p><p class="peca__onde">Usei na <a href="#trybe">Trybe</a> e na <a href="#ona">ONA</a>. Também está na <a href="https://gabrielcoruja.github.io/garagem-oficina/">Oficina</a>, na <a href="https://gabrielcoruja.github.io/garagem-loja/">Loja</a> e nos <a href="https://gabrielcoruja.github.io/garagem-encontros/">Encontros</a>.</p></div></li>
+              <li class="peca"><button type="button" class="peca__botao" data-peca="spring-security"><canvas class="peca__led" data-figura="cadeado" aria-hidden="true"></canvas><span class="peca__nome">Spring Security</span><span class="peca__linha">Cuida de quem pode fazer o quê</span></button>
+                <div class="peca__sobre" id="sobre-spring-security"><p class="peca__tipo">Framework de segurança para Java</p><p class="para-contrata">Confere quem está entrando e o que cada pessoa pode fazer. É ele que barra o aprendiz no desafio da Oficina.</p><p class="para-programa">JWT com @PreAuthorize na Oficina. Na ONA, permissões por perfil dinâmico.</p><p class="peca__onde">Usei na <a href="#ona">ONA</a>. Também está na <a href="https://gabrielcoruja.github.io/garagem-oficina/">Oficina</a>.</p></div></li>
+              <li class="peca"><button type="button" class="peca__botao" data-peca="jpa-e-hibernate"><canvas class="peca__led" data-figura="javabanco" aria-hidden="true"></canvas><span class="peca__nome">JPA e Hibernate</span><span class="peca__linha">Liga o código Java ao banco</span></button>
+                <div class="peca__sobre" id="sobre-jpa-e-hibernate"><p class="peca__tipo">Biblioteca de acesso a banco, para Java</p><p class="para-contrata">Faz o Java conversar com o banco sem precisar escrever cada consulta na mão.</p><p class="para-programa">@EntityGraph contra o N+1 nos Encontros. Na Oficina, PESSIMISTIC_WRITE para a última peça sair uma vez só.</p><p class="peca__onde">Está na <a href="https://gabrielcoruja.github.io/garagem-oficina/">Oficina</a>, na <a href="https://gabrielcoruja.github.io/garagem-loja/">Loja</a> e nos <a href="https://gabrielcoruja.github.io/garagem-encontros/">Encontros</a>.</p></div></li>
+              <li class="peca"><button type="button" class="peca__botao" data-peca="node-js"><canvas class="peca__led" data-figura="servidor" aria-hidden="true"></canvas><span class="peca__nome">Node.js</span><span class="peca__linha">Leva o JavaScript para o servidor</span></button>
+                <div class="peca__sobre" id="sobre-node-js"><p class="peca__tipo">Ambiente de execução de JavaScript</p><p class="para-contrata">O JavaScript nasceu no navegador. Com o Node.js, ele também funciona no servidor.</p><p class="para-programa">API da Locadora e servidor da central, que acompanha o RabbitMQ em tempo real.</p><p class="peca__onde">Usei na <a href="#trybe">Trybe</a>. Também está na <a href="https://gabrielcoruja.github.io/garagem-locadora/">Locadora</a>, na <a href="https://gabrielcoruja.github.io/garagem-central/">Central</a> e nas <a href="https://github.com/GabrielCoruja/gerenciamento-obras-ambientais">Obras Ambientais</a>.</p></div></li>
+              <li class="peca"><button type="button" class="peca__botao" data-peca="express"><canvas class="peca__led" data-figura="rotas" aria-hidden="true"></canvas><span class="peca__nome">Express</span><span class="peca__linha">Leva cada pedido ao lugar certo</span></button>
+                <div class="peca__sobre" id="sobre-express"><p class="peca__tipo">Framework para Node.js</p><p class="para-contrata">Define os endereços de uma API e o que cada um responde.</p><p class="para-programa">Express 5 na Locadora e na central.</p><p class="peca__onde">Está na <a href="https://gabrielcoruja.github.io/garagem-locadora/">Locadora</a>, na <a href="https://gabrielcoruja.github.io/garagem-central/">Central</a> e nas <a href="https://github.com/GabrielCoruja/gerenciamento-obras-ambientais">Obras Ambientais</a>.</p></div></li>
+              <li class="peca"><button type="button" class="peca__botao" data-peca="sequelize"><canvas class="peca__led" data-figura="nodebanco" aria-hidden="true"></canvas><span class="peca__nome">Sequelize</span><span class="peca__linha">Liga o código Node ao banco</span></button>
+                <div class="peca__sobre" id="sobre-sequelize"><p class="peca__tipo">Biblioteca de acesso a banco, para Node.js</p><p class="para-contrata">Faz pelo Node o que o Hibernate faz pelo Java: conversa com o banco.</p><p class="para-programa">Transações com LOCK.UPDATE, migrations e seeds na Locadora.</p><p class="peca__onde">Está na <a href="https://gabrielcoruja.github.io/garagem-locadora/">Locadora</a> e nas <a href="https://github.com/GabrielCoruja/gerenciamento-obras-ambientais">Obras Ambientais</a>.</p></div></li>
+            </ul>
+          </div>
+          <div class="gaveta">
+            <h3 class="subtitulo">Bancos de dados</h3>
+            <p class="gaveta__oque">Onde as informações ficam guardadas.</p>
+            <ul class="gaveta__pecas">
+              <li class="peca"><button type="button" class="peca__botao" data-peca="postgresql"><canvas class="peca__led" data-figura="bancorapido" aria-hidden="true"></canvas><span class="peca__nome">PostgreSQL</span><span class="peca__linha">Tabelas ligadas e consultas rápidas</span></button>
+                <div class="peca__sobre" id="sobre-postgresql"><p class="peca__tipo">Banco de dados relacional</p><p class="para-contrata">Guarda as informações em tabelas ligadas umas às outras. Na ONA, cuidei das consultas que demoravam.</p><p class="para-programa">Otimização de consultas na ONA. Na Oficina, estoque com trava por linha.</p><p class="peca__onde">Usei na <a href="#ona">ONA</a>. Também está na <a href="https://gabrielcoruja.github.io/garagem-oficina/">Oficina</a> e na <a href="https://gabrielcoruja.github.io/garagem-loja/">Loja</a>.</p></div></li>
+              <li class="peca"><button type="button" class="peca__botao" data-peca="mysql"><canvas class="peca__led" data-figura="tabela" aria-hidden="true"></canvas><span class="peca__nome">MySQL</span><span class="peca__linha">Tabelas ligadas, comum na web</span></button>
+                <div class="peca__sobre" id="sobre-mysql"><p class="peca__tipo">Banco de dados relacional</p><p class="para-contrata">Também guarda tudo em tabelas ligadas. É o banco da Locadora e dos Encontros.</p><p class="para-programa">MySQL 8.4 com Sequelize na Locadora e com Flyway nos Encontros.</p><p class="peca__onde">Usei na <a href="#trybe">Trybe</a>. Também está na <a href="https://gabrielcoruja.github.io/garagem-locadora/">Locadora</a>, nos <a href="https://gabrielcoruja.github.io/garagem-encontros/">Encontros</a> e nas <a href="https://github.com/GabrielCoruja/gerenciamento-obras-ambientais">Obras Ambientais</a>.</p></div></li>
+              <li class="peca"><button type="button" class="peca__botao" data-peca="mongodb"><canvas class="peca__led" data-figura="documentos" aria-hidden="true"></canvas><span class="peca__nome">MongoDB</span><span class="peca__linha">Documentos no lugar de tabelas</span></button>
+                <div class="peca__sobre" id="sobre-mongodb"><p class="peca__tipo">Banco de dados de documentos</p><p class="para-contrata">Guarda documentos inteiros, sem precisar encaixar tudo em tabelas.</p><p class="para-programa">Coleções de documentos no formato do JSON, com esquema flexível.</p><p class="peca__onde">Conheço, mas nenhum projeto daqui usa.</p></div></li>
+            </ul>
+          </div>
+          </div>
+          <div class="caixa__coluna">
+          <div class="gaveta">
+            <h3 class="subtitulo">Integração</h3>
+            <p class="gaveta__oque">Como um sistema conversa com o outro.</p>
+            <ul class="gaveta__pecas">
+              <li class="peca"><button type="button" class="peca__botao" data-peca="rabbitmq"><canvas class="peca__led" data-figura="fila" aria-hidden="true"></canvas><span class="peca__nome">RabbitMQ</span><span class="peca__linha">Fila de recados entre sistemas</span></button>
+                <div class="peca__sobre" id="sobre-rabbitmq"><p class="peca__tipo">Serviço de filas de mensagens</p><p class="para-contrata">É o correio entre os sistemas. Um manda o recado, e o outro lê quando puder, mesmo que estivesse desligado na hora.</p><p class="para-programa">Exchange topic, uma fila por sistema, três tentativas e fila de erros. Com outbox e inbox.</p><p class="peca__onde">Está nos cinco repositórios da <a href="#sistemas">Garagem Coruja</a>.</p></div></li>
+              <li class="peca"><button type="button" class="peca__botao" data-peca="soap"><canvas class="peca__led" data-figura="oficio" aria-hidden="true"></canvas><span class="peca__nome">SOAP</span><span class="peca__linha">Ligação formal entre sistemas</span></button>
+                <div class="peca__sobre" id="sobre-soap"><p class="peca__tipo">Protocolo de integração</p><p class="para-contrata">Um jeito mais antigo e mais formal de ligar sistemas, ainda comum em órgãos públicos. Usei para falar com o DATASUS.</p><p class="para-programa">Integração com os serviços do DATASUS.</p><p class="peca__onde">Usei na <a href="#ona">ONA</a>.</p></div></li>
+            </ul>
+          </div>
+          <div class="gaveta">
+            <h3 class="subtitulo">Nuvem e publicação</h3>
+            <p class="gaveta__oque">Onde o sistema roda e como ele chega lá.</p>
+            <ul class="gaveta__pecas">
+              <li class="peca"><button type="button" class="peca__botao" data-peca="aws"><canvas class="peca__led" data-figura="nuvem" aria-hidden="true"></canvas><span class="peca__nome">AWS</span><span class="peca__linha">Servidores e serviços da Amazon</span></button>
+                <div class="peca__sobre" id="sobre-aws"><p class="peca__tipo">Plataforma de nuvem</p><p class="para-contrata">Em vez de comprar servidores, a empresa aluga os da Amazon. Na ONA, os e-mails e os arquivos passavam por lá.</p><p class="para-programa">SES para e-mail, S3 para arquivos e CloudWatch para acompanhar.</p><p class="peca__onde">Usei na <a href="#ona">ONA</a>.</p></div></li>
+              <li class="peca"><button type="button" class="peca__botao" data-peca="docker"><canvas class="peca__led" data-figura="conteiner" aria-hidden="true"></canvas><span class="peca__nome">Docker</span><span class="peca__linha">Roda igual em qualquer máquina</span></button>
+                <div class="peca__sobre" id="sobre-docker"><p class="peca__tipo">Plataforma de contêineres</p><p class="para-contrata">Empacota o sistema com tudo de que ele precisa. O que funciona na minha máquina funciona no servidor.</p><p class="para-programa">Um docker compose sobe os quatro sistemas, os bancos e o RabbitMQ.</p><p class="peca__onde">Está nos cinco repositórios da <a href="#sistemas">Garagem Coruja</a> e nas <a href="https://github.com/GabrielCoruja/gerenciamento-obras-ambientais">Obras Ambientais</a>.</p></div></li>
+              <li class="peca"><button type="button" class="peca__botao" data-peca="azure-pipelines"><canvas class="peca__led" data-figura="etapas" aria-hidden="true"></canvas><span class="peca__nome">Azure Pipelines</span><span class="peca__linha">Testa e publica, passo a passo</span></button>
+                <div class="peca__sobre" id="sobre-azure-pipelines"><p class="peca__tipo">Automação de testes e publicação (CI/CD)</p><p class="para-contrata">A cada mudança no código, testa tudo e publica sem ninguém precisar apertar botão.</p><p class="para-programa">CI/CD com ambientes separados de desenvolvimento, homologação e produção.</p><p class="peca__onde">Usei na <a href="#ona">ONA</a>.</p></div></li>
+              <li class="peca"><button type="button" class="peca__botao" data-peca="github-actions"><canvas class="peca__led" data-figura="engrenagem" aria-hidden="true"></canvas><span class="peca__nome">GitHub Actions</span><span class="peca__linha">Testa e publica, dentro do GitHub</span></button>
+                <div class="peca__sobre" id="sobre-github-actions"><p class="peca__tipo">Automação de testes e publicação (CI/CD)</p><p class="para-contrata">Faz o mesmo trabalho dentro do GitHub. É ele que testa e publica os projetos da Garagem.</p><p class="para-programa">Testes com banco e fila de verdade a cada envio e, uma vez por semana, os quatro sistemas juntos.</p><p class="peca__onde">Está nos cinco repositórios da <a href="#sistemas">Garagem Coruja</a> e nas <a href="https://github.com/GabrielCoruja/gerenciamento-obras-ambientais">Obras Ambientais</a>.</p></div></li>
+              <li class="peca"><button type="button" class="peca__botao" data-peca="linux"><canvas class="peca__led" data-figura="terminal" aria-hidden="true"></canvas><span class="peca__nome">Linux</span><span class="peca__linha">O sistema de quase todo servidor</span></button>
+                <div class="peca__sobre" id="sobre-linux"><p class="peca__tipo">Sistema operacional</p><p class="para-contrata">Faz no servidor o papel que o Windows ou o macOS fazem no seu computador.</p><p class="para-programa">As imagens Docker dos projetos são baseadas em Linux.</p><p class="peca__onde">Os contêineres da <a href="#sistemas">Garagem Coruja</a> rodam nele.</p></div></li>
+            </ul>
+          </div>
+          <div class="gaveta">
+            <h3 class="subtitulo">Front-end</h3>
+            <p class="gaveta__oque">A parte de fora, que a pessoa vê e usa.</p>
+            <ul class="gaveta__pecas">
+              <li class="peca"><button type="button" class="peca__botao" data-peca="react"><canvas class="peca__led" data-figura="pecas" aria-hidden="true"></canvas><span class="peca__nome">React</span><span class="peca__linha">Monta a tela com peças</span></button>
+                <div class="peca__sobre" id="sobre-react"><p class="peca__tipo">Biblioteca para criar telas</p><p class="para-contrata">A tela vira um conjunto de peças que dá para usar de novo. Também dei aula de React na Trybe.</p><p class="para-programa">React 19 na Loja e na Locadora, com testes em Testing Library.</p><p class="peca__onde">Usei na <a href="#trybe">Trybe</a>. Também está na <a href="https://gabrielcoruja.github.io/garagem-loja/">Loja</a> e na <a href="https://gabrielcoruja.github.io/garagem-locadora/">Locadora</a>.</p></div></li>
+              <li class="peca"><button type="button" class="peca__botao" data-peca="redux"><canvas class="peca__led" data-figura="memoria" aria-hidden="true"></canvas><span class="peca__nome">Redux</span><span class="peca__linha">A memória da tela</span></button>
+                <div class="peca__sobre" id="sobre-redux"><p class="peca__tipo">Biblioteca de estado para React</p><p class="para-contrata">Guarda em um lugar só o que a tela precisa lembrar, como o carrinho da Loja.</p><p class="para-programa">Redux Toolkit no carrinho e nos pedidos da Loja.</p><p class="peca__onde">Usei na <a href="#trybe">Trybe</a>. Também está na <a href="https://gabrielcoruja.github.io/garagem-loja/">Loja</a>.</p></div></li>
+              <li class="peca"><button type="button" class="peca__botao" data-peca="angular"><canvas class="peca__led" data-figura="janela" aria-hidden="true"></canvas><span class="peca__nome">Angular</span><span class="peca__linha">Telas grandes, com tudo incluído</span></button>
+                <div class="peca__sobre" id="sobre-angular"><p class="peca__tipo">Framework para criar telas</p><p class="para-contrata">Outro jeito de montar telas, com mais coisa pronta. Está na Oficina e nos Encontros.</p><p class="para-programa">Angular 21 com signals.</p><p class="peca__onde">Está na <a href="https://gabrielcoruja.github.io/garagem-oficina/">Oficina</a> e nos <a href="https://gabrielcoruja.github.io/garagem-encontros/">Encontros</a>.</p></div></li>
+              <li class="peca"><button type="button" class="peca__botao" data-peca="html-e-css"><canvas class="peca__led" data-figura="marcacao" aria-hidden="true"></canvas><span class="peca__nome">HTML e CSS</span><span class="peca__linha">A estrutura e o visual da página</span></button>
+                <div class="peca__sobre" id="sobre-html-e-css"><p class="peca__tipo">Linguagens de marcação e de estilo</p><p class="para-contrata">O HTML diz o que tem na página, e o CSS diz como ela aparece.</p><p class="para-programa">Sem framework de CSS. As peças visuais vêm do <a href="../ninho/index.html">Ninho</a>, o sistema de design dos projetos Coruja.</p><p class="peca__onde">Está <a href="https://github.com/GabrielCoruja/GabrielCoruja.github.io">neste site</a> e nos <a href="#primeiros-projetos">primeiros projetos</a>.</p></div></li>
+            </ul>
+          </div>
+          </div>
         </div>
 
         <figure class="tela n1" id="n1">
@@ -139,19 +243,10 @@
             <div class="n1__caso"><p><span>Com a consulta reescrita</span> <strong>1 ida ao banco</strong></p><div class="n1__idas"><i></i></div></div>
           </div>
         </figure>
-
-        <div class="formacao">
-          <h2 class="subtitulo">Formação</h2>
-          <dl>
-            <div data-onde="pos"><dt>Pós-graduação em Arquitetura de Software Distribuído</dt><dd>PUC Minas, 2022 a 2023</dd></div>
-            <div data-onde="curso"><dt>Desenvolvimento de Software</dt><dd>Trybe, 2019 a 2020</dd></div>
-            <div data-onde="mecanica"><dt>Engenharia Mecânica</dt><dd>Centro Universitário de Belo Horizonte, 2014 a 2018</dd></div>
-          </dl>
-        </div>
       </div>
     </section>
 
-    <section class="faixa faixa--funda sistemas" id="sistemas">
+    <section class="faixa sistemas" id="sistemas">
       <div class="miolo">
         <div class="projeto__topo">
           <h2 class="titulo">Os projetos por dentro</h2>
@@ -168,7 +263,7 @@
       </div>
     </section>
 
-    <section class="faixa primeiros" id="primeiros-projetos">
+    <section class="faixa faixa--funda primeiros" id="primeiros-projetos">
       <div class="miolo primeiros__topo">
         <div>
           <h2 class="titulo">Onde tudo começou</h2>
@@ -190,7 +285,7 @@
       </ul>
     </section>
 
-    <section class="faixa faixa--funda chamada">
+    <section class="faixa chamada">
       <div class="miolo chamada__linha">
         <h2 class="titulo">Quer um sistema difícil de quebrar?</h2>
         <a class="botao botao--grande" href="../index.html#contato">Falar com o Gabriel</a>
@@ -207,6 +302,7 @@
 
   <script src="../assets/js/base.js" defer></script>
   <script src="../assets/js/pontos.js" defer></script>
+  <script src="../assets/js/ferramentas.js" defer></script>
   <script src="../assets/js/trajetoria.js" defer></script>
 </body>
 </html>

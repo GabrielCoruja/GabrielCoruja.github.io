@@ -5,15 +5,7 @@
   .trajetoria { padding-top: clamp(28px, 5vw, 72px); }
 
   /* ---------- Trajetória ---------- */
-  .usos { margin-top: clamp(30px, 3.6vw, 52px); display: grid; gap: 10px; }
-  .usos__lista { display: flex; flex-wrap: wrap; gap: 0 22px; }
-  .usos__lista button { min-height: 44px; padding: 6px 0; border: 0; background: linear-gradient(var(--ambar), var(--ambar)) 0 calc(100% - 7px) / 0 2.5px no-repeat; font-weight: 550; cursor: pointer; transition: background-size .2s; }
-  .usos__lista button:hover { background-size: 40% 2.5px; }
-  .usos__lista button[aria-pressed="true"] { background-size: 100% 2.5px; }
-  .usos__resposta { min-height: 1.55em; font-size: 1.125rem; }
-  .usos__resposta a { font-weight: 600; }
-
-  .tempo { --de: 2014; position: relative; margin-top: 26px; padding-bottom: 6px; }
+  .tempo { --de: 2014; position: relative; margin-top: clamp(34px, 4vw, 58px); padding-bottom: 6px; }
   .tempo > div { position: relative; }
   .tempo__anos { height: 30px; font: 600 .9375rem/1 var(--fonte-titulo); color: var(--tinta-2); }
   .tempo__anos span, .trecho { position: absolute; left: calc((var(--de) - 2014) / 14 * 100%); }
@@ -30,13 +22,12 @@
   .tempo__trilho--estudo .trecho { --cor: #7db1ff; padding-inline: 18px 12px; font-size: .9063rem; }
   .tempo__trilho--trabalho .trecho { --cor: var(--ambar); }
   .trecho--aberto { width: auto; right: calc((100% - 100vw) / 2); border-radius: 31px 0 0 31px; }
-  [data-filtrando] .trecho:not([data-aceso]) { --cor: var(--placa); color: var(--tinta-2); box-shadow: none; background: var(--cor); }
 
   .cargos { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 4fr); gap: 36px 44px; margin-top: 40px; }
-  .cargo { display: grid; gap: 8px; align-content: start; transition: opacity .15s; }
+  .cargo { display: grid; gap: 8px; align-content: start; scroll-margin-top: 120px; }
+  .cargo:target .cargo__lugar { text-decoration: underline 3px var(--ambar); text-underline-offset: .4em; }
   .cargo__periodo { color: var(--tinta-2); font-size: .9688rem; }
   .cargo__lugar { font-weight: 600; padding-bottom: 4px; }
-  [data-filtrando] .cargo:not([data-aceso]), [data-filtrando] .formacao dl > div:not([data-aceso]) { opacity: .42; }
 
   .n1 { margin-top: 56px; padding: clamp(22px, 3vw, 42px) clamp(20px, 3.4vw, 48px); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 28px 64px; }
   .n1 figcaption { display: grid; gap: 14px; align-content: start; }
@@ -69,6 +60,52 @@
     .n1 { grid-template-columns: minmax(0, 1fr); margin-top: 12px; }
     .formacao { grid-template-columns: minmax(0, 1fr); margin-top: 44px; }
     .formacao dl { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  /* ---------- Caixa de ferramentas ---------- */
+  .caixa__grade { display: grid; grid-template-columns: minmax(0, 372px) minmax(0, 1fr) minmax(0, 1fr); gap: 0 clamp(34px, 4.2vw, 62px); align-items: start; margin-top: clamp(30px, 3.8vw, 58px); }
+  .caixa__coluna { display: grid; gap: clamp(34px, 3.2vw, 46px); }
+  .gaveta__oque { margin-top: 5px; color: var(--tinta-2); line-height: 1.4; }
+  .gaveta__pecas { display: grid; gap: 2px; margin-top: 12px; }
+  .peca__botao {
+    display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 2px 14px; align-items: center; width: calc(100% + 20px); margin-inline: -10px; padding: 8px 10px;
+    border: 0; border-radius: 22px; background: none; text-align: left; cursor: pointer; transition: background-color .15s;
+  }
+  .peca__led { grid-row: 1 / span 2; display: block; width: 58px; height: 58px; padding: 5px; border-radius: 15px; background: var(--vidro); box-shadow: inset 0 0 0 1px var(--vidro-linha); transition: box-shadow .15s; }
+  .peca__nome { align-self: end; font: 600 1.125rem/1.2 var(--fonte-titulo); letter-spacing: -.014em; }
+  .peca__linha { align-self: start; color: var(--tinta-2); font-size: .9688rem; line-height: 1.3; }
+  @media (hover: hover) { .peca__botao:hover { background: light-dark(rgb(10 15 40 / .06), rgb(190 205 255 / .08)); } }
+  .peca__botao:is([aria-current], [aria-expanded="true"]) .peca__led { box-shadow: 0 0 0 2.5px var(--ambar), 0 0 24px -2px rgb(255 165 31 / .55); }
+  .peca__botao:focus-visible { outline-offset: -2px; border-radius: 22px; }
+  /* Sem o visor, a seta em pontos avisa que a peça abre. */
+  .com-js .caixa__grade:not(.com-visor) .peca__botao { grid-template-columns: 58px minmax(0, 1fr) 18px; }
+  .com-js .caixa__grade:not(.com-visor) .peca__botao::after {
+    content: ''; grid-area: 1 / 3 / span 2; width: 18px; height: 10px; background: var(--tinta-2); transition: rotate .2s;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 10'%3E%3Ccircle cx='1.7' cy='1.7' r='1.7'/%3E%3Ccircle cx='5.35' cy='5' r='1.7'/%3E%3Ccircle cx='9' cy='8.3' r='1.7'/%3E%3Ccircle cx='12.65' cy='5' r='1.7'/%3E%3Ccircle cx='16.3' cy='1.7' r='1.7'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  .com-js .caixa__grade:not(.com-visor) .peca__botao[aria-expanded="true"]::after { rotate: 180deg; }
+  .peca__sobre { display: grid; gap: 8px; padding: 2px 0 16px 72px; }
+  .peca__tipo { font-weight: 600; color: var(--azul); }
+  .peca__onde a { font-weight: 600; }
+
+  /* O visor mostra a escolhida, grande. Fica parado enquanto a lista passa. */
+  .visor { position: sticky; top: 96px; display: grid; gap: 20px; padding: 24px 26px 28px; }
+  .visor[hidden] { display: none; }
+  .visor:focus-visible { outline: 3px solid var(--ambar); outline-offset: 4px; }
+  .visor__led { display: block; width: min(100%, 36vh); aspect-ratio: 1; margin-inline: auto; }
+  .visor__fala { display: grid; gap: 10px; align-content: start; min-height: 15.4em; }
+  .visor__nome { font: 600 clamp(1.7rem, 2.3vw, 2.1rem)/1.08 var(--fonte-titulo); letter-spacing: -.024em; color: #fff; }
+  .visor .peca__tipo { margin-top: -5px; color: var(--led-azul); }
+  .visor .peca__onde { padding-top: 12px; border-top: 1.5px solid var(--vidro-linha); }
+  .com-visor .peca__sobre { display: none; }
+  .com-js .caixa__grade:not(.com-visor) .peca__botao:not([aria-expanded="true"]) + .peca__sobre { display: none; }
+
+  @media (max-width: 1240px) { .caixa__grade { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+  @media (max-width: 760px) {
+    .caixa__grade { grid-template-columns: minmax(0, 1fr); gap: 38px; }
+    .caixa__coluna { gap: 34px; }
+    .peca__botao { padding-block: 6px; }
+    .caixa .n1 { margin-top: 44px; }
   }
 
   /* ---------- Os projetos por dentro ---------- */
