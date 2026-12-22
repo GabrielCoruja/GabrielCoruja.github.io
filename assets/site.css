@@ -183,6 +183,8 @@
   .fios g:not([data-vez="sim"]) circle { opacity: 0; transition: opacity .1s; }
 
   @media (max-width: 980px), (max-aspect-ratio: 1/1) {
+    /* Aqui aparece uma legenda por vez: o menu leva à primeira. */
+    .vai-3d .quem__marco { bottom: auto; top: 43svh; }
     .quem .titulo { right: 0; font-size: clamp(1.4rem, min(6.35vw, 4.8vh), 3rem); max-width: none; }
     /* Uma legenda por vez, embaixo da coruja */
     .quem__vaga { left: -3%; right: -3%; top: calc(72px + 3.2vh + min(14.6vw, 11vh)); bottom: calc(4vh + 122px); }

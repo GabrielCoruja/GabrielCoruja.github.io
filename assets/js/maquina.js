@@ -310,17 +310,22 @@
   }
 
   // ---------- Relógio ----------
-  // Anda enquanto a aba está à vista.
+  // Anda enquanto a aba está à vista. Se ninguém mexe em nada por um tempo, desenha menos vezes por segundo: poupa bateria.
+  const DESCANSO = 12000;
+  let mexeu = 0;
+  ['pointermove', 'pointerdown', 'keydown', 'scroll'].forEach((tipo) => addEventListener(tipo, () => { mexeu = performance.now(); }, { passive: true }));
   let quadro = 0;
   let anterior = 0;
   const tempos = [];
   function passo(agora) {
     quadro = 0;
+    const parada = !ativas.length && agora - mexeu > DESCANSO;
+    if (parada && agora - anterior < 45) { acordar(); return; }
     const real = agora - anterior || 16;
     const dt = Math.min(48, real);
     anterior = agora;
     if (ativas.length) { simular(dt); acompanhar(agora); }
-    if (cena) { desenhar(agora, dt); aliviar(real); }
+    if (cena) { desenhar(agora, dt); if (!parada) aliviar(real); }
     if (ativas.length || cena) acordar();
   }
   function acordar() {
@@ -411,6 +416,7 @@
       cena.tema(estaEscuro() ? 'noite' : 'dia');
       palco.append(tela);
       raiz.classList.add('com-3d');
+      macia = scrollY; // quem chegou no meio da página já encontra a coruja no lugar
       medir();
       tela.addEventListener('webglcontextlost', desligar);
       let marcado = 0;

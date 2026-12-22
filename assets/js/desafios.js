@@ -42,6 +42,13 @@
     }
   }
 
+  // Se a coruja em 3D ainda está chegando, espera por ela para comemorar.
+  function comACoruja(fazer, tentativas = 26) {
+    const { classList } = document.documentElement;
+    if (tentativas && classList.contains('vai-3d') && !classList.contains('com-3d')) setTimeout(() => comACoruja(fazer, tentativas - 1), 150);
+    else setTimeout(fazer, 600);
+  }
+
   let vistos = ler(VISTOS);
   // Mostra o que já foi visto na hora. O que é novo espera a página estar à vista, para a coruja comemorar na frente da pessoa.
   function atualizar() {
@@ -55,14 +62,14 @@
     if (document.hidden) return;
     vistos = Object.fromEntries(Object.entries(resultados).map(([nome, r]) => [nome, r.em]));
     guardar(VISTOS, vistos);
-    setTimeout(() => {
+    comACoruja(() => {
       novos.forEach((c) => escreverCartao(c, resultados[c.dataset.desafio], true));
       escreverPlacar(contar(resultados));
       if (!movimentoReduzido.matches) { placar.setAttribute('data-virou', ''); setTimeout(() => placar.removeAttribute('data-virou'), 950); }
       const furou = novos.some((c) => resultados[c.dataset.desafio].fim === 'furou');
       maquina?.expressar(furou ? 'barrado' : 'contente', 2600);
       maquina?.espalhar(furou ? 'vermelho' : 'azul');
-    }, 700);
+    });
   }
 
   addEventListener('storage', (evento) => { if (evento.key === RESULTADOS || evento.key === null) atualizar(); });
