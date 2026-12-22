@@ -63,7 +63,7 @@ class GarageBar extends HTMLElement {
           details { display: none; }
         }
         @media (max-width: 480px) { .brand span { display: none; } .end { gap: 12px; } .row { gap: 10px 12px; } }
-        @media (max-width: 380px) { .long { display: none; } }
+        @media (max-width: 380px), (min-width: 481px) and (max-width: 600px) { .long { display: none; } }
       </style>
       <div class="bar"><div class="row">
         <a class="brand" href="${links.central}">${EYES}<span>Garagem Coruja</span></a>
