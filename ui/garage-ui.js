@@ -9,6 +9,9 @@
 import { openSource, links, repository, isDemo } from './source.js';
 import { describe, statusName, SYSTEM_NAME } from './describe.js';
 
+// Dentro da janela do portfólio ou da página lado a lado, a barra de rolagem fica fina.
+if (window !== window.parent) Object.assign(document.documentElement.style, { scrollbarWidth: 'thin', scrollbarColor: '#56639b transparent' });
+
 const EYES = `<svg viewBox="0 0 64 46" aria-hidden="true"><path fill="#eceff6" d="M5 3C14 11 23 13 32 13S50 11 59 3C62 12 62 31 57 40Q55 43 51 43H13Q9 43 7 40C2 31 2 12 5 3Z"/><path fill="#05070f" d="M19 13.5A13 13 0 0 1 32 21 13 13 0 0 1 45 13.5 13 13 0 0 1 41 38.5Q32 37 23 38.5A13 13 0 0 1 19 13.5Z"/><g fill="#ffa51f" class="eyes"><circle cx="19.5" cy="26" r="8.2"/><circle cx="44.5" cy="26" r="8.2"/></g><g fill="#05070f"><circle cx="19.5" cy="26" r="3.4"/><circle cx="44.5" cy="26" r="3.4"/></g><path fill="#ff5c1a" d="M32 25l4 4.5-4 7.5-4-7.5z"/></svg>`;
 
 const BASE = `
