@@ -21,12 +21,6 @@
     return no;
   };
 
-  const criarSvg = (etiqueta, atributos = {}) => {
-    const no = document.createElementNS('http://www.w3.org/2000/svg', etiqueta);
-    Object.entries(atributos).forEach(([nome, valor]) => no.setAttribute(nome, valor));
-    return no;
-  };
-
   // ---------- Tema ----------
   // O site abre no escuro, onde a coruja enxerga melhor. O botão do olho acende a luz.
   const botaoTema = document.getElementById('tema');
@@ -97,33 +91,5 @@
     alvos.forEach((alvo) => observador.observe(alvo));
   }
 
-  // ---------- Pedido e resposta HTTP ----------
-  const NOMES_STATUS = { 200: 'OK', 201: 'Created', 204: 'No Content', 400: 'Bad Request', 403: 'Forbidden', 404: 'Not Found', 409: 'Conflict' };
-
-  // JSON compacto: um objeto por linha dentro de listas, e preço sempre com casa decimal, como o Java escreve.
-  const emLinha = (valor, chave) => {
-    if (Array.isArray(valor)) return `[${valor.map((v) => emLinha(v)).join(', ')}]`;
-    if (valor instanceof Date) return JSON.stringify(valor.toISOString());
-    if (valor && typeof valor === 'object') return `{ ${Object.entries(valor).map(([k, v]) => `"${k}": ${emLinha(v, k)}`).join(', ')} }`;
-    if (chave === 'price' && Number.isInteger(valor)) return valor.toFixed(1);
-    return JSON.stringify(valor);
-  };
-  const emJson = (valor) => {
-    if (Array.isArray(valor) && valor.length) return `[\n${valor.map((v) => `  ${emLinha(v)}`).join(',\n')}\n]`;
-    const linha = emLinha(valor);
-    if (linha.length < 48 || !valor || typeof valor !== 'object' || Array.isArray(valor)) return linha;
-    return `{\n${Object.entries(valor).map(([k, v]) => `  "${k}": ${emLinha(v, k)}`).join(',\n')}\n}`;
-  };
-
-  const http = ({ metodo, rota, corpo, status, resposta }, { cabecalho } = {}) => {
-    const no = criar('pre', { classe: 'console', tabindex: '0', 'aria-label': 'Pedido e resposta' });
-    no.append(criar('b', {}, metodo), ` ${rota}\n`);
-    if (cabecalho) no.append(criar('i', {}, cabecalho), '\n');
-    if (corpo) no.append(`${emJson(corpo)}\n`);
-    no.append('\n', criar(status < 400 ? 'u' : 's', {}, `${status} ${NOMES_STATUS[status] || ''}`), '\n');
-    no.append(resposta ? emJson(resposta) : criar('i', {}, 'sem corpo'));
-    return no;
-  };
-
-  window.Coruja = { criar, criarSvg, guardar, movimentoReduzido, estaEscuro, http };
+  window.Coruja = { criar, guardar, movimentoReduzido, estaEscuro };
 })();

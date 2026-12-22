@@ -1,6 +1,6 @@
 /*
   Matriz de pontos: telas de LED desenhadas em canvas, com a mesma luz dos olhos da coruja.
-  Usada nos ícones do índice e nos cartazes dos Eventos Culturais.
+  Usada nos ícones do índice de projetos.
 */
 (function () {
   'use strict';
@@ -75,14 +75,18 @@
   // ---------- Ícones do índice ----------
   // t é o tempo com o ponteiro em cima; em repouso, t = 0.
   const FIGURAS = {
-    // O cadeado abre para quem tem permissão.
-    cadeado(t) {
-      const abre = t > 0 && t % 2.4 < 1.7;
-      const c = abre ? 'b' : 'a';
-      const haste = abre
-        ? ['...ggggg.....', '..gg...gg....', '..g.....g....', '..g..........']
-        : ['.............', '....ggggg....', '...gg...gg...', '...g.....g...'];
-      return [...haste, abre ? '..g..........' : '...g.....g...', '..ccccccccc..', '..ccccccccc..', '..cccc.cccc..', '..ccc...ccc..', '..cccc.cccc..', '..cccc.cccc..', '..ccccccccc..', '.............'].map((l) => l.replace(/c/g, c));
+    // O elevador sobe com o carro e desce de novo.
+    elevador(t) {
+      const altura = t > 0 ? Math.round(3 - 2 * Math.cos(t * 2.4)) : 4;
+      const linhas = Array.from({ length: 13 }, () => Array(13).fill('.'));
+      ['...aaaaaa....', '..aa.a..aa...', '.aaaaaaaaaaa.', '.aagaaaaagaa.', 'ggggggggggggg'].forEach((linha, i) => { linhas[7 - altura + i] = [...linha]; });
+      for (let i = 0; i < altura; i += 1) {
+        const x = altura > 1 ? Math.round((i * 6) / (altura - 1)) : 0;
+        linhas[12 - altura + i][3 + x] = 'b';
+        linhas[12 - altura + i][9 - x] = 'b';
+      }
+      linhas[12] = [...'.ggggggggggg.'];
+      return linhas.map((linha) => linha.join(''));
     },
     // O carro anda e a faixa da rua corre.
     carro(t) {
@@ -92,13 +96,16 @@
       const vazia = '.............';
       return [vazia, ...(pulo ? [] : [vazia]), ...corpo, ...(pulo ? [vazia] : []), vazia, 'bb..bb..bb..bb..bb'.slice(n, n + 13), vazia];
     },
-    // A agenda só marca depois de conferir.
-    agenda(t) {
-      const visto = [[3, 8], [4, 9], [5, 10], [6, 9], [7, 8], [8, 7], [9, 6]];
-      const ate = t > 0 ? Math.min(visto.length, Math.floor((t % 1.8) * 9)) : visto.length;
-      const linhas = ['.............', '...g.....g...', '.aaaaaaaaaaa.', '.aaaaaaaaaaa.', '.g.........g.', '.g.........g.', '.g.........g.', '.g.........g.', '.g.........g.', '.g.........g.', '.g.........g.', '.ggggggggggg.', '.............'].map((l) => [...l]);
-      visto.slice(0, ate).forEach(([x, y]) => { linhas[y][x] = 'b'; });
-      return linhas.map((l) => l.join(''));
+    // A bandeira quadriculada balança na chegada.
+    bandeira(t) {
+      const linhas = Array.from({ length: 13 }, (_, y) => Array.from({ length: 13 }, (_, x) => {
+        if (x === 1) return 'a';
+        const onda = t > 0 ? Math.round(Math.sin(x * 0.75 - t * 6) * 0.9) : 0;
+        const [coluna, linha] = [x - 2, y - 2 - onda];
+        if (coluna < 0 || coluna > 9 || linha < 0 || linha > 5) return '.';
+        return (Math.floor(coluna / 2) + Math.floor(linha / 2)) % 2 ? 'n' : 'g';
+      }));
+      return linhas.map((linha) => linha.join(''));
     },
     // As compras caem na sacola.
     sacola(t) {

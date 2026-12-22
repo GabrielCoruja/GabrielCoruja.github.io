@@ -11,16 +11,13 @@ Feito com **HTML, CSS e JavaScript**, sem framework e sem etapa de build. A úni
 | Parte | O que acontece |
 | :-- | :-- |
 | Abertura | Um botão manda um pedido para dentro da coruja, que confere a permissão, aplica a regra, grava e devolve a resposta. Dá para testar sem permissão, com pedido repetido e enchendo a fila. Um clique na coruja faz a cabeça dar a volta |
-| SpringMarket | Painel com 12 rotas e 4 perfis: cada luz faz a chamada e mostra onde ela parou |
-| Locadora de Carros | Pátio visto de cima, com a regra de um carro por motorista |
-| Eventos Culturais | Um cartaz de LED editável, com as validações da API e arte gerada pelo nome do evento |
-| Loja Coruja | Etiquetas de papel digital e um caixa que soma em centavos |
+| Garagem Coruja | Cinco janelas com os sistemas de verdade. Cada uma começa como uma foto e liga no lugar, e o que acontece em uma aparece nas outras: a peça comprada na Loja sai da gaveta da Oficina |
 | Trajetória | Linha do tempo em escala e onde cada tecnologia foi usada |
 | Contato | A coruja espia e acompanha o que a pessoa escreve |
 
 O seletor **Explicar para** troca os textos da página inteira entre "quem contrata" e "quem programa".
 
-As demonstrações rodam no navegador. As regras foram reproduzidas do código de cada projeto e ficam em [`assets/js/regras`](assets/js/regras), separadas da tela e cobertas por testes.
+Os quatro projetos conversam por mensagens no RabbitMQ e ficam em repositórios próprios, reunidos no [garagem-central](https://github.com/GabrielCoruja/garagem-central). Aqui eles rodam em modo demonstração, com os servidores simulados no navegador. Quem liga cada janela é o [`assets/js/janelas.js`](assets/js/janelas.js).
 
 ## A coruja em 3D
 
@@ -47,20 +44,18 @@ index.html            página principal
 404.html              página não encontrada
 ninho/                sistema de design e guia
 assets/site.css       estilos só do portfólio
-assets/js/            um arquivo por demonstração
-assets/js/regras/     regras de negócio, sem tela
+assets/js/            a máquina da abertura, as janelas dos projetos e a trajetória
 assets/js/vendor/     three.js (licença MIT)
 assets/fonts/         Saira, Hubot Sans, Mona Sans, Doto e B612 Mono (licença OFL)
 ferramentas/          script que empacota o three.js
 projetos/             meus primeiros projetos, de 2019 e 2020
-testes/               testes das regras
+shopping_cart/        leva quem tem o link antigo para a Loja nova
 ```
 
 ## Como executar
 
 ```sh
 python3 -m http.server 8000   # abra http://localhost:8000
-node --test                   # testes das regras (Node.js 22 ou superior)
 ```
 
 ## Primeiros projetos
@@ -79,10 +74,13 @@ Projetos do início da minha jornada, revisitados em 2026. Continuam simples com
 
 ## Projetos atuais
 
-- [SpringMarket](https://github.com/GabrielCoruja/java-spring-ecommerce-api): Spring Boot, Spring Security e JWT
-- [Locadora de Carros](https://github.com/GabrielCoruja/drive-rental-control): Node.js, TypeScript e Express
-- [Eventos Culturais](https://github.com/GabrielCoruja/cultural-events): Spring Boot e Angular
-- [Loja Coruja](https://github.com/GabrielCoruja/shopping_cart): React, TypeScript e Redux Toolkit ([online](https://gabrielcoruja.github.io/shopping_cart/))
+| Projeto | Feito com | Online |
+| :-- | :-- | :-- |
+| [Central da coruja](https://github.com/GabrielCoruja/garagem-central) | Node.js, RabbitMQ e Docker Compose | [ver](https://gabrielcoruja.github.io/garagem-central/) |
+| [Locadora](https://github.com/GabrielCoruja/garagem-locadora) | Node.js, Express, TypeScript, MySQL e React | [ver](https://gabrielcoruja.github.io/garagem-locadora/) |
+| [Oficina](https://github.com/GabrielCoruja/garagem-oficina) | Java, Spring Boot, Spring Security, PostgreSQL e Angular | [ver](https://gabrielcoruja.github.io/garagem-oficina/) |
+| [Loja](https://github.com/GabrielCoruja/garagem-loja) | Java, Spring Boot, PostgreSQL, React e Redux Toolkit | [ver](https://gabrielcoruja.github.io/garagem-loja/) |
+| [Encontros](https://github.com/GabrielCoruja/garagem-encontros) | Java, Spring Boot, MySQL e Angular | [ver](https://gabrielcoruja.github.io/garagem-encontros/) |
 
 ---
 

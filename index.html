@@ -136,98 +136,133 @@
     <section class="faixa indice" id="projetos">
       <div class="miolo">
         <div class="indice__topo">
-          <h2 class="titulo">Quatro projetos para usar aqui mesmo</h2>
+          <h2 class="titulo">Quatro sistemas que conversam entre si</h2>
           <div>
-            <p class="abre para-contrata">Back-end quase nunca tem tela para mostrar. Então montei um painel para cada projeto, com as mesmas regras do original. Pode clicar em tudo.</p>
-            <p class="abre para-programa">Cada painel roda no navegador e reproduz rotas, validações, mensagens e códigos de resposta do código-fonte. Nenhuma chamada sai desta página.</p>
+            <p class="abre para-contrata">Uma locadora, uma oficina, uma loja e uma agenda de encontros, em torno do assunto de que eu mais gosto: carros. Cada sistema funciona sozinho. Quando algo acontece em um, ele manda um recado, e os outros fazem a parte deles. Todos estão no ar: é só abrir e usar.</p>
+            <p class="abre para-programa">Cada um com repositório, banco e deploy próprios. Nenhum chama a API do outro: eles publicam eventos no RabbitMQ, com outbox, consumidores idempotentes, três tentativas e fila de erros. Aqui os servidores e a fila são simulados no navegador. Com o Docker, sobe tudo de verdade.</p>
           </div>
         </div>
         <ul class="indice__lista">
-          <li><a href="#springmarket" class="indice__item"><canvas class="indice__led" data-figura="cadeado" aria-hidden="true"></canvas><strong>SpringMarket</strong><span>Quem pode fazer o quê dentro de uma loja</span><small>Java, Spring Boot, PostgreSQL</small></a></li>
-          <li><a href="#locadora" class="indice__item"><canvas class="indice__led" data-figura="carro" aria-hidden="true"></canvas><strong>Locadora de Carros</strong><span>Um motorista por carro, um carro por motorista</span><small>Node.js, TypeScript, MySQL</small></a></li>
-          <li><a href="#eventos" class="indice__item"><canvas class="indice__led" data-figura="agenda" aria-hidden="true"></canvas><strong>Eventos Culturais</strong><span>Uma agenda que confere tudo antes de publicar</span><small>Java, Spring Boot, Angular</small></a></li>
-          <li><a href="#loja" class="indice__item"><canvas class="indice__led" data-figura="sacola" aria-hidden="true"></canvas><strong>Loja Coruja</strong><span>Carrinho, cupom e frete sem errar um centavo</span><small>React, TypeScript, Redux</small></a></li>
+          <li><a href="#locadora" class="indice__item"><canvas class="indice__led" data-figura="carro" aria-hidden="true"></canvas><strong>Locadora</strong><span>Quem está com qual carro, visto de cima</span><small>Node.js, React, MySQL</small></a></li>
+          <li><a href="#oficina" class="indice__item"><canvas class="indice__led" data-figura="elevador" aria-hidden="true"></canvas><strong>Oficina</strong><span>Um elevador, doze gavetas e três crachás</span><small>Java, Angular, PostgreSQL</small></a></li>
+          <li><a href="#loja" class="indice__item"><canvas class="indice__led" data-figura="sacola" aria-hidden="true"></canvas><strong>Loja</strong><span>Um carro que se monta com o carrinho</span><small>Java, React, PostgreSQL</small></a></li>
+          <li><a href="#encontros" class="indice__item"><canvas class="indice__led" data-figura="bandeira" aria-hidden="true"></canvas><strong>Encontros</strong><span>Uma temporada em forma de circuito</span><small>Java, Angular, MySQL</small></a></li>
         </ul>
       </div>
     </section>
 
-    <section class="faixa faixa--noite projeto" id="springmarket" aria-labelledby="springmarket-nome">
+    <section class="faixa faixa--funda projeto" id="central" aria-labelledby="central-nome">
       <div class="miolo">
         <div class="projeto__topo">
-          <h2 class="titulo" id="springmarket-nome">SpringMarket</h2>
+          <h2 class="titulo" id="central-nome">Central da coruja</h2>
           <div class="projeto__texto">
-            <p class="abre para-contrata">A parte de trás de uma loja: usuários, produtos e vendas. Cada pessoa entra com um perfil, e o perfil decide o que ela pode fazer. É isso que impede um cliente de mudar o preço de um produto.</p>
-            <p class="abre para-programa">API REST em Java 21 e Spring Boot 4.2. Login com JWT, sessão stateless, autorização por perfil com <code>@PreAuthorize</code>, PostgreSQL no Docker e H2 em memória no desenvolvimento e nos testes. Checkstyle, JUnit e MockMvc rodam no CI.</p>
-            <p class="projeto__links"><a href="https://github.com/GabrielCoruja/java-spring-ecommerce-api">Ver o código do SpringMarket</a></p>
+            <p class="abre para-contrata">Todo recado passa por aqui. Se um sistema está desligado, o recado espera na fila e é entregue quando ele volta. Nenhuma venda se perde.</p>
+            <p class="abre para-programa">A central só escuta: recebe uma cópia de cada evento e mostra filas, tentativas e conversas inteiras pelo <code>correlationid</code>. No CI, nove cenas de ponta a ponta rodam com os quatro sistemas, os dois bancos e o RabbitMQ de verdade.</p>
+            <p class="projeto__links"><a href="https://gabrielcoruja.github.io/garagem-central/">Abrir em tela cheia</a> <a href="https://github.com/GabrielCoruja/garagem-central">Ver o código</a></p>
           </div>
         </div>
-        <p class="projeto__dica">Cada luz é um perfil tentando usar uma rota. <strong>Clique em uma luz para fazer a chamada.</strong></p>
-        <div class="acesso" id="acesso">
-          <div class="tela acesso__quadro"></div>
-          <div class="acesso__resultado" aria-live="polite"></div>
+        <p class="projeto__dica"><strong>Experimente:</strong> desligue a Oficina e venda uma peça. Depois ligue de novo e veja o recado seguir viagem.</p>
+        <div class="janela" data-nome="a central" data-titulo="Central da coruja">
+          <a class="janela__capa" href="https://gabrielcoruja.github.io/garagem-central/">
+            <picture>
+              <source media="(max-width: 899px)" srcset="assets/img/tela-central-celular.webp" width="780" height="1200">
+              <img src="assets/img/tela-central.webp" width="1980" height="1223" loading="lazy" alt="A coruja no centro, ligada por tubos a quatro sistemas. A Oficina está desligada, com quatro recados esperando no tubo.">
+            </picture>
+            <span class="botao botao--grande">Abrir a central</span>
+          </a>
         </div>
-        <noscript><p>Este painel precisa de JavaScript. As rotas e os perfis também estão no README do projeto.</p></noscript>
       </div>
     </section>
 
     <section class="faixa faixa--ambar projeto" id="locadora" aria-labelledby="locadora-nome">
-      <div class="miolo locadora">
-        <div class="locadora__fala">
-          <h2 class="titulo" id="locadora-nome">Locadora de Carros</h2>
-          <p class="abre para-contrata">Controle de frota: quem está com qual carro. A regra é simples e não abre exceção: cada motorista usa um carro por vez, e cada carro sai com um motorista só.</p>
-          <p class="abre para-programa">API em Node.js, TypeScript e Express 5, em camadas: o domínio não conhece Express nem Sequelize, só interfaces. MySQL no Docker, SQLite local, testes de integração com Jest e Supertest.</p>
-          <p class="projeto__links"><a href="https://github.com/GabrielCoruja/drive-rental-control">Ver o código da Locadora</a></p>
+      <div class="miolo">
+        <div class="projeto__topo">
+          <h2 class="titulo" id="locadora-nome">Locadora</h2>
+          <div class="projeto__texto">
+            <p class="abre para-contrata">Dez clássicos brasileiros convertidos para elétricos e um pátio visto de cima. Cada motorista sai com um carro por vez. Quem rodou demais volta direto para a revisão.</p>
+            <p class="abre para-programa">Node.js, TypeScript e Express 5 em camadas: o domínio não conhece Express, Sequelize nem RabbitMQ. As linhas do carro e do motorista ficam travadas durante o aluguel, e dois pedidos ao mesmo tempo não levam o mesmo carro. Tela em React.</p>
+            <p class="projeto__links"><a href="https://gabrielcoruja.github.io/garagem-locadora/">Abrir em tela cheia</a> <a href="https://github.com/GabrielCoruja/garagem-locadora">Ver o código</a></p>
+          </div>
         </div>
-        <div class="locadora__quadro">
-          <p><strong>Escolha um motorista e clique em um carro.</strong> Depois tente dar dois carros para a mesma pessoa.</p>
-          <ul class="chaves" id="motoristas" aria-label="Motoristas"></ul>
+        <p class="projeto__dica"><strong>Experimente:</strong> entregue o Maverick para a Maria e devolva com mais de 440 km rodados. A Oficina chama o carro.</p>
+        <div class="janela" data-nome="a Locadora" data-titulo="Locadora">
+          <a class="janela__capa" href="https://gabrielcoruja.github.io/garagem-locadora/">
+            <picture>
+              <source media="(max-width: 899px)" srcset="assets/img/tela-locadora-celular.webp" width="780" height="1200">
+              <img src="assets/img/tela-locadora.webp" width="1980" height="1223" loading="lazy" alt="Pátio com dez vagas visto de cima e, ao lado, a ficha do Maverick com a lista de motoristas.">
+            </picture>
+            <span class="botao botao--grande">Abrir a Locadora</span>
+          </a>
         </div>
-        <div class="patio" id="patio" role="group" aria-label="Pátio com dez carros"></div>
-        <div class="locadora__resposta" id="locadora-resposta" aria-live="polite"></div>
-        <noscript><p>Este painel precisa de JavaScript. As rotas também estão no README do projeto.</p></noscript>
       </div>
     </section>
 
-    <section class="faixa projeto" id="eventos" aria-labelledby="eventos-nome">
+    <section class="faixa faixa--noite projeto" id="oficina" aria-labelledby="oficina-nome">
       <div class="miolo">
         <div class="projeto__topo">
-          <h2 class="titulo" id="eventos-nome">Eventos Culturais</h2>
+          <h2 class="titulo" id="oficina-nome">Oficina</h2>
           <div class="projeto__texto">
-            <p class="abre para-contrata">Uma agenda de cultura com categorias. Antes de publicar, a API confere tudo: nome, local, categoria e se a data ainda não passou. Aqui, cada evento aprovado vira um cartaz.</p>
-            <p class="abre para-programa">Full stack: Spring Boot 4.2 com Bean Validation e relação muitos-para-muitos entre eventos e categorias, front em Angular 21 e MySQL 8.4. Um <code>docker compose up</code> sobe os três.</p>
-            <p class="projeto__links"><a href="https://github.com/GabrielCoruja/cultural-events">Ver o código dos Eventos Culturais</a></p>
+            <p class="abre para-contrata">A dona das peças. Ela revisa os carros da Locadora e separa o que a Loja vende. Cada pessoa tem um crachá, e o crachá decide o que ela pode fazer.</p>
+            <p class="abre para-programa">Java 21, Spring Boot 4.2 e PostgreSQL, com login JWT e permissão por perfil. Um pedido é separado inteiro ou recusado inteiro, com as peças travadas sempre na mesma ordem, sem estoque negativo. Tela em Angular 21, sem Zone.js.</p>
+            <p class="projeto__links"><a href="https://gabrielcoruja.github.io/garagem-oficina/">Abrir em tela cheia</a> <a href="https://github.com/GabrielCoruja/garagem-oficina">Ver o código</a></p>
           </div>
         </div>
-        <div class="eventos">
-          <form class="eventos__novo" id="novo-evento" novalidate aria-label="Criar um evento"></form>
-          <div class="eventos__muro">
-            <div class="filtro" id="filtro-eventos" role="group" aria-label="Filtrar por categoria"></div>
-            <p class="filtro__conta para-programa" id="filtro-rota"></p>
-            <div class="muro" id="muro"></div>
-          </div>
+        <p class="projeto__dica"><strong>Experimente:</strong> suba a Kombi, troque as três peças e libere o carro. Depois passe o crachá do Beto e tente repor uma gaveta.</p>
+        <div class="janela" data-nome="a Oficina" data-titulo="Oficina">
+          <a class="janela__capa" href="https://gabrielcoruja.github.io/garagem-oficina/">
+            <picture>
+              <source media="(max-width: 899px)" srcset="assets/img/tela-oficina-celular.webp" width="780" height="1200">
+              <img src="assets/img/tela-oficina.webp" width="1980" height="1223" loading="lazy" alt="Uma Kombi no elevador da oficina e doze gavetas de peças com contadores de LED.">
+            </picture>
+            <span class="botao botao--grande">Abrir a Oficina</span>
+          </a>
         </div>
-        <noscript><p>Este painel precisa de JavaScript. As rotas também estão no README do projeto.</p></noscript>
       </div>
     </section>
 
     <section class="faixa faixa--ceramica projeto" id="loja" aria-labelledby="loja-nome">
-      <div class="miolo loja">
-        <div class="loja__fala">
-          <h2 class="titulo" id="loja-nome">Loja Coruja</h2>
+      <div class="miolo">
+        <div class="projeto__topo">
+          <h2 class="titulo" id="loja-nome">Loja</h2>
           <div class="projeto__texto">
-            <p class="abre para-contrata">Uma loja virtual completa, do catálogo ao pedido confirmado, com cupom de desconto e frete grátis. Esta está no ar: dá para visitar e fazer uma compra de mentira.</p>
-            <p class="abre para-programa">React 19, TypeScript em modo strict e Redux Toolkit. O estado guarda só o id e a quantidade, e os totais saem de selectors. Frete e cupons são funções puras, com testes e deploy automático a cada merge.</p>
-            <p class="loja__acoes"><a class="botao" href="https://gabrielcoruja.github.io/shopping_cart/">Abrir a loja</a> <a class="loja__codigo" href="https://github.com/GabrielCoruja/shopping_cart">Ver o código da Loja Coruja</a></p>
+            <p class="abre para-contrata">O carro da vitrine começa vazio, e cada peça do carrinho voa para o lugar dela. O pedido é aceito na hora, e você acompanha enquanto a Oficina separa tudo.</p>
+            <p class="abre para-programa">Java 21, Spring Boot 4.2 e PostgreSQL. O <code>POST /orders</code> responde 202 e espera o evento da Oficina. O preço é calculado no servidor, a <code>Idempotency-Key</code> impede compra repetida e o pedido sem resposta vence em 10 minutos. Tela em React 19 com Redux Toolkit.</p>
+            <p class="projeto__links"><a href="https://gabrielcoruja.github.io/garagem-loja/">Abrir em tela cheia</a> <a href="https://github.com/GabrielCoruja/garagem-loja">Ver o código</a></p>
           </div>
         </div>
-        <div class="loja__gondola">
-          <p><strong>Toque nas etiquetas</strong> e acompanhe a conta no cupom.</p>
-          <div class="etiquetas" id="etiquetas"></div>
+        <p class="projeto__dica"><strong>Experimente:</strong> monte o carro inteiro e feche o pedido. Se a Oficina estiver ligada, as gavetas de lá baixam na mesma hora.</p>
+        <div class="janela" data-nome="a Loja" data-titulo="Loja">
+          <a class="janela__capa" href="https://gabrielcoruja.github.io/garagem-loja/">
+            <picture>
+              <source media="(max-width: 899px)" srcset="assets/img/tela-loja-celular.webp" width="780" height="1200">
+              <img src="assets/img/tela-loja.webp" width="1980" height="1223" loading="lazy" alt="Prateleira com peças e etiquetas de LED e, ao lado, um cupê completo com o carrinho cheio.">
+            </picture>
+            <span class="botao botao--grande">Abrir a Loja</span>
+          </a>
         </div>
-        <div class="loja__caixa">
-          <div class="tela cupom" id="cupom" role="group" aria-label="Cupom da compra"></div>
+      </div>
+    </section>
+
+    <section class="faixa faixa--vidro projeto" id="encontros" aria-labelledby="encontros-nome">
+      <div class="miolo">
+        <div class="projeto__topo">
+          <h2 class="titulo" id="encontros-nome">Encontros</h2>
+          <div class="projeto__texto">
+            <p class="abre para-contrata">Track day, arrancada, passeio e exposição, na ordem do calendário e ao longo de uma pista. Quem não tem carro pode pedir um, e a Locadora responde.</p>
+            <p class="abre para-programa">Java 21, Spring Boot 4.2 e MySQL 8.4. A última vaga é disputada com a linha travada no banco, e uma resposta atrasada da Locadora não estraga uma inscrição cancelada. Tela em Angular 21.</p>
+            <p class="projeto__links"><a href="https://gabrielcoruja.github.io/garagem-encontros/">Abrir em tela cheia</a> <a href="https://github.com/GabrielCoruja/garagem-encontros">Ver o código</a></p>
+          </div>
         </div>
-        <noscript><p>Este painel precisa de JavaScript. A loja completa está em gabrielcoruja.github.io/shopping_cart.</p></noscript>
+        <p class="projeto__dica"><strong>Experimente:</strong> aperte Quero ir e peça um cupê. O carro aparece na credencial quando a Locadora responde.</p>
+        <div class="janela" data-nome="os Encontros" data-titulo="Encontros">
+          <a class="janela__capa" href="https://gabrielcoruja.github.io/garagem-encontros/">
+            <picture>
+              <source media="(max-width: 899px)" srcset="assets/img/tela-encontros-celular.webp" width="780" height="1200">
+              <img src="assets/img/tela-encontros.webp" width="1980" height="1223" loading="lazy" alt="Um circuito com seis paradas e, no centro, um painel de LED anunciando o track day de verão.">
+            </picture>
+            <span class="botao botao--grande">Abrir os Encontros</span>
+          </a>
+        </div>
       </div>
     </section>
 
@@ -369,14 +404,7 @@
   <script src="assets/js/base.js" defer></script>
   <script src="assets/js/pontos.js" defer></script>
   <script src="assets/js/maquina.js" defer></script>
-  <script src="assets/js/regras/springmarket.js" defer></script>
-  <script src="assets/js/regras/locadora.js" defer></script>
-  <script src="assets/js/regras/eventos.js" defer></script>
-  <script src="assets/js/regras/loja.js" defer></script>
-  <script src="assets/js/springmarket.js" defer></script>
-  <script src="assets/js/locadora.js" defer></script>
-  <script src="assets/js/eventos.js" defer></script>
-  <script src="assets/js/loja.js" defer></script>
+  <script src="assets/js/janelas.js" defer></script>
   <script src="assets/js/trajetoria.js" defer></script>
   <script src="assets/js/contato.js" defer></script>
 </body>

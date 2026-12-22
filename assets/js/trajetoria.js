@@ -6,27 +6,36 @@
 
   // ---------- Tecnologias ----------
   const LUGARES = { trybe: 'na Trybe', ona: 'na ONA' };
-  const PROJETOS = { springmarket: 'SpringMarket', locadora: 'Locadora de Carros', eventos: 'Eventos Culturais', loja: 'Loja Coruja', obras: 'Obras Ambientais' };
-  const ENDERECOS = { springmarket: '#springmarket', locadora: '#locadora', eventos: '#eventos', loja: '#loja', obras: 'https://github.com/GabrielCoruja/gerenciamento-obras-ambientais' };
+  const PROJETOS = {
+    locadora: ['na', 'Locadora', '#locadora'],
+    oficina: ['na', 'Oficina', '#oficina'],
+    loja: ['na', 'Loja', '#loja'],
+    encontros: ['nos', 'Encontros', '#encontros'],
+    central: ['na', 'Central da coruja', '#central'],
+    obras: ['em', 'Obras Ambientais', 'https://github.com/GabrielCoruja/gerenciamento-obras-ambientais'],
+  };
+  const JAVA = ['oficina', 'loja', 'encontros'];
+  const GARAGEM = ['locadora', ...JAVA, 'central'];
   const USOS = {
-    Java: ['trybe', 'ona', 'springmarket', 'eventos'],
-    'Spring Boot': ['trybe', 'ona', 'springmarket', 'eventos'],
-    'Spring Security': ['ona', 'springmarket'],
-    'JPA / Hibernate': ['springmarket', 'eventos'],
-    PostgreSQL: ['ona', 'springmarket'],
-    MySQL: ['trybe', 'locadora', 'eventos', 'obras'],
+    Java: ['trybe', 'ona', ...JAVA],
+    'Spring Boot': ['trybe', 'ona', ...JAVA],
+    'Spring Security': ['ona', 'oficina'],
+    'JPA / Hibernate': JAVA,
+    RabbitMQ: GARAGEM,
+    PostgreSQL: ['ona', 'oficina', 'loja'],
+    MySQL: ['trybe', 'locadora', 'encontros', 'obras'],
     AWS: ['ona'],
     SOAP: ['ona'],
     'Azure Pipelines': ['ona'],
-    'GitHub Actions': ['springmarket', 'locadora', 'eventos', 'loja', 'obras'],
-    Docker: ['springmarket', 'locadora', 'eventos', 'obras'],
-    'Node.js': ['trybe', 'locadora', 'obras'],
-    TypeScript: ['locadora', 'loja'],
-    Express: ['locadora', 'obras'],
+    'GitHub Actions': [...GARAGEM, 'obras'],
+    Docker: [...GARAGEM, 'obras'],
+    'Node.js': ['trybe', 'locadora', 'central', 'obras'],
+    TypeScript: ['locadora', ...JAVA],
+    Express: ['locadora', 'central', 'obras'],
     Sequelize: ['locadora', 'obras'],
-    React: ['trybe', 'loja'],
+    React: ['trybe', 'locadora', 'loja'],
     Redux: ['trybe', 'loja'],
-    Angular: ['eventos'],
+    Angular: ['oficina', 'encontros'],
   };
 
   const lista = document.getElementById('tecnologias');
@@ -34,7 +43,7 @@
   const secao = document.getElementById('trajetoria');
   if (lista) {
     const repouso = resposta.textContent;
-    const juntar = (nos) => nos.flatMap((no, i) => [i === 0 ? '' : i === nos.length - 1 ? ' e ' : ', ', no]);
+    const juntar = (partes) => partes.flatMap((parte, i) => [i === 0 ? '' : i === partes.length - 1 ? ' e ' : ', ', ...[parte].flat()]);
     let escolhida = null;
 
     const escolher = (nome) => {
@@ -45,10 +54,13 @@
       secao.querySelectorAll('[data-onde]').forEach((no) => no.toggleAttribute('data-aceso', onde.includes(no.dataset.onde)));
       if (!escolhida) { resposta.textContent = repouso; return; }
       const trabalho = onde.filter((o) => LUGARES[o]).map((o) => LUGARES[o]);
-      const projetos = onde.filter((o) => PROJETOS[o]).map((o) => criar('a', { href: ENDERECOS[o] }, PROJETOS[o]));
+      const projetos = onde.filter((o) => PROJETOS[o]).map((o) => {
+        const [preposicao, nome, endereco] = PROJETOS[o];
+        return [`${preposicao} `, criar('a', { href: endereco }, nome)];
+      });
       const frases = [];
       if (trabalho.length) frases.push(`Usei ${escolhida} `, ...juntar(trabalho), '. ');
-      if (projetos.length) frases.push(trabalho.length ? 'Também está em ' : `Usei ${escolhida} em `, ...juntar(projetos), '.');
+      if (projetos.length) frases.push(trabalho.length ? 'Também está ' : `Usei ${escolhida} `, ...juntar(projetos), '.');
       resposta.replaceChildren(...frases);
     };
 
