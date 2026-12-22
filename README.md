@@ -20,7 +20,22 @@ A página roda sem instalar nada. Nela, os quatro back-ends e a fila são simula
 1. Aperte **Vender uma peça** e siga a cápsula até a Oficina. A resposta volta pelo outro tubo.
 2. Desligue a **Oficina** na chave e venda de novo. A Loja continua aceitando pedidos, e os recados se juntam no tubo. Ligue e veja a fila andar em ordem.
 3. Mande um **Recado estragado**. A Oficina tenta três vezes, ele vai para a fila de erros e os outros recados passam na frente.
-4. Abra [dois sistemas lado a lado](https://gabrielcoruja.github.io/garagem-central/lado-a-lado/) e compre uma peça na Loja. A gaveta da Oficina baixa na hora.
+4. Tente perder um pedido: o [desafio da coruja](https://gabrielcoruja.github.io/garagem-central/?desafio) assiste e diz se você conseguiu.
+5. Abra [dois sistemas lado a lado](https://gabrielcoruja.github.io/garagem-central/lado-a-lado/) e compre uma peça na Loja. A gaveta da Oficina baixa na hora.
+
+## Os desafios
+
+O [portfólio](https://gabrielcoruja.github.io/#projetos) convida a quebrar uma regra de cada sistema. Com `?desafio` no endereço, a demonstração recomeça do zero só na memória da aba, e um juiz assiste às respostas da API:
+
+| Desafio | Quem segura |
+| :-- | :-- |
+| [Comprar duas vezes o último motor](https://gabrielcoruja.github.io/garagem-loja/?desafio) | A linha da peça fica travada na Oficina até o fim da transação |
+| [Repor uma gaveta com o crachá do aprendiz](https://gabrielcoruja.github.io/garagem-oficina/?desafio) | O perfil vem no token, e a rota só abre para quem pode |
+| [Sair com dois carros no mesmo nome](https://gabrielcoruja.github.io/garagem-locadora/?desafio) | Carro e motorista ficam travados na mesma transação |
+| [Entrar em um encontro lotado](https://gabrielcoruja.github.io/garagem-encontros/?desafio) | As vagas são contadas de novo na hora de gravar |
+| [Perder um pedido desligando a Oficina](https://gabrielcoruja.github.io/garagem-central/?desafio) | Caixa de saída, fila durável e caixa de entrada |
+
+Os textos e o juiz de cada um ficam em [`ui/dares.js`](ui/dares.js), com testes em [`testes/desafio.test.js`](testes/desafio.test.js). Se a regra cair de verdade, o ponto é da pessoa.
 
 ## Os quatro sistemas
 
@@ -107,7 +122,7 @@ docker compose -f docker-compose.yml -f docker-compose.local.yml up --build
 
 ```sh
 npm ci
-npm test                    # contratos, demonstração e diário da central
+npm test                    # contratos, demonstração, desafios e diário da central
 npm run test:ponta-a-ponta  # com a garagem no ar
 ```
 
@@ -128,7 +143,7 @@ O segundo comando usa os quatro sistemas, os dois bancos e o RabbitMQ de verdade
 ```
 contratos/       # o formato das mensagens
 demo/            # os quatro back-ends e a fila, simulados no navegador
-ui/              # a barra e o correio que aparecem nos quatro sistemas
+ui/              # a barra, o correio e a faixa do desafio, que aparecem nos quatro sistemas
 painel/          # a tela da central
 lado-a-lado/     # dois sistemas na mesma janela
 servidor/        # acompanha o RabbitMQ e entrega o painel no Docker

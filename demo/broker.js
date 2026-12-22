@@ -27,10 +27,14 @@ export const newId = () => (globalThis.crypto?.randomUUID
   ? crypto.randomUUID()
   : 'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx'.replace(/x/g, () => Math.floor(Math.random() * 16).toString(16)));
 
-export function createBroker(services, { storage = safeStorage(), travel = TRAVEL_MS, clock = Date.now } = {}) {
+/**
+ * storage: onde o estado fica guardado (null deixa só na memória). shared: avisa as outras abas a cada mudança.
+ * prepare: arruma o estado inicial, para o desafio do portfólio.
+ */
+export function createBroker(services, { storage = safeStorage(), shared = true, travel = TRAVEL_MS, clock = Date.now, prepare } = {}) {
   let memory = null; // cópia em texto, usada quando o navegador não deixa guardar nada
   const listeners = new Set();
-  const channel = openChannel(() => notify(false));
+  const channel = shared ? openChannel(() => notify(false)) : null;
 
   // ---------- Estado ----------
   function fresh() {
@@ -43,6 +47,7 @@ export function createBroker(services, { storage = safeStorage(), travel = TRAVE
       messages: [],
     };
     SYSTEMS.forEach((name) => { state[name] = services[name].seed(now); });
+    prepare?.(state);
     return state;
   }
 

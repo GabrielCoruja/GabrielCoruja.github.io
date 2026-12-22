@@ -6,7 +6,7 @@
 
   Usam as cores e as letras do Ninho, que a página já carrega.
 */
-import { openSource, links, repository, isDemo } from './source.js';
+import { openSource, links, repository, isDare, isDemo } from './source.js';
 import { describe, statusName, SYSTEM_NAME } from './describe.js';
 
 // Dentro da janela do portfólio ou da página lado a lado, a barra de rolagem fica fina.
@@ -81,6 +81,15 @@ class GarageBar extends HTMLElement {
     const menu = this.shadowRoot.querySelector('.menu');
     menu.addEventListener('click', () => { menu.setAttribute('aria-expanded', String(this.toggleAttribute('open'))); });
     this.follow();
+    if (isDare) this.dare(current);
+  }
+
+  /** Desafio do portfólio: a faixa entra logo abaixo da barra. */
+  async dare(system) {
+    await import('./owl-dare.js');
+    const strip = document.createElement('owl-dare');
+    strip.setAttribute('system', system);
+    this.after(strip);
   }
 
   async follow() {

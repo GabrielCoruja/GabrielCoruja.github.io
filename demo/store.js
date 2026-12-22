@@ -80,7 +80,7 @@ function createOrder({ own, now, publish }, { body, headers }) {
     ...totals(lines.reduce((sum, line) => sum + line.unitPriceCents * line.quantity, 0), couponCode),
   };
   own.orders.unshift(order);
-  own.orders = own.orders.slice(0, 30);
+  own.orders = own.orders.filter(({ status }, i) => i < 30 || status === 'PENDING'); // quem ainda espera resposta não sai da lista
   publish('order.created', { orderId: order.id, items: lines.map(({ sku, quantity }) => ({ sku, quantity })) });
   return [202, view(order)];
 }
