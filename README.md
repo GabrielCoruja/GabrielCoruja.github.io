@@ -1,6 +1,6 @@
 # 🦉 Garagem Coruja
 
-[![CI](https://github.com/GabrielCoruja/garagem-central/actions/workflows/ci.yml/badge.svg)](https://github.com/GabrielCoruja/garagem-central/actions/workflows/ci.yml)
+[![CI](https://github.com/GabrielCoruja/GabrielCoruja.github.io/actions/workflows/central.yml/badge.svg)](https://github.com/GabrielCoruja/GabrielCoruja.github.io/actions/workflows/central.yml)
 ![RabbitMQ](https://img.shields.io/badge/RabbitMQ_4-FF6600?style=flat-square&logo=rabbitmq&logoColor=white)
 ![CloudEvents](https://img.shields.io/badge/CloudEvents_1.0-1A6BFF?style=flat-square)
 ![AsyncAPI](https://img.shields.io/badge/AsyncAPI_3-4F2CB3?style=flat-square&logo=asyncapi&logoColor=white)
@@ -41,10 +41,10 @@ Os textos e o juiz de cada um ficam em [`ui/dares.js`](ui/dares.js), com testes 
 
 | Sistema | O que faz | Servidor | Tela | Banco |
 | :-- | :-- | :-- | :-- | :-- |
-| 🚗 [Locadora](https://github.com/GabrielCoruja/garagem-locadora) | Aluga os carros e reserva para os encontros | Node.js, Express, TypeScript | React | MySQL |
-| 🔧 [Oficina](https://github.com/GabrielCoruja/garagem-oficina) | Revisa os carros e cuida do estoque de peças | Java, Spring Boot, Spring Security | Angular | PostgreSQL |
-| 🛒 [Loja](https://github.com/GabrielCoruja/garagem-loja) | Vende as peças | Java, Spring Boot | React, Redux | PostgreSQL |
-| 🏁 [Encontros](https://github.com/GabrielCoruja/garagem-encontros) | Organiza a temporada e as inscrições | Java, Spring Boot | Angular | MySQL |
+| 🚗 [Locadora](https://github.com/GabrielCoruja/drive-rental-control) | Aluga os carros e reserva para os encontros | Node.js, Express, TypeScript | React | MySQL |
+| 🔧 [Oficina](https://github.com/GabrielCoruja/java-spring-ecommerce-api) | Revisa os carros e cuida do estoque de peças | Java, Spring Boot, Spring Security | Angular | PostgreSQL |
+| 🛒 [Loja](https://github.com/GabrielCoruja/shopping_cart) | Vende as peças | Java, Spring Boot | React, Redux | PostgreSQL |
+| 🏁 [Encontros](https://github.com/GabrielCoruja/cultural-events) | Organiza a temporada e as inscrições | Java, Spring Boot | Angular | MySQL |
 
 ## As mensagens
 
@@ -89,8 +89,8 @@ O contrato de cada uma está em [`contratos/eventos.schema.json`](contratos/even
 Só precisa do Docker. Não é preciso clonar os outros repositórios.
 
 ```sh
-git clone https://github.com/GabrielCoruja/garagem-central.git
-cd garagem-central
+git clone https://github.com/GabrielCoruja/GabrielCoruja.github.io.git
+cd GabrielCoruja.github.io/garagem-central
 docker compose up --build
 ```
 
@@ -112,7 +112,7 @@ docker compose stop oficina-api
 docker compose start oficina-api
 ```
 
-Se você clonou os cinco repositórios lado a lado e quer usar as suas mudanças:
+Se você clonou os quatro sistemas ao lado deste repositório e quer usar as suas mudanças:
 
 ```sh
 docker compose -f docker-compose.yml -f docker-compose.local.yml up --build
@@ -138,7 +138,7 @@ O segundo comando usa os quatro sistemas, os dois bancos e o RabbitMQ de verdade
 8. Um recado estragado falha três vezes e vai para a fila de erros, sem segurar os outros.
 9. As telas abrem com o endereço da API de verdade.
 
-## O que há neste repositório
+## O que há nesta pasta
 
 ```
 contratos/       # o formato das mensagens

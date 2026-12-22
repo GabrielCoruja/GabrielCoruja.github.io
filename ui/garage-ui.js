@@ -6,7 +6,8 @@
 
   Usam as cores e as letras do Ninho, que a página já carrega.
 */
-import { openSource, links, repository, isDare, isDemo } from './source.js';
+import { openSource, links, isDare, isDemo } from './source.js';
+import { repository } from './repositories.js';
 import { describe, statusName, SYSTEM_NAME } from './describe.js';
 
 // Dentro da janela do portfólio ou da página lado a lado, a barra de rolagem fica fina.

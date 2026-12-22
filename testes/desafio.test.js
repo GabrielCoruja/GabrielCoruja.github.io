@@ -130,6 +130,6 @@ test('todo desafio tem texto para a faixa, para a explicação e o endereço da 
   assert.deepEqual(Object.keys(DARES), ['store', 'workshop', 'rental', 'meets', 'central']);
   for (const { key, title, hint, why, code, source } of Object.values(DARES)) {
     assert.ok([key, title, hint, why, code].every((text) => typeof text === 'string' && text.length > 3));
-    assert.match(source, /^https:\/\/github\.com\/GabrielCoruja\/garagem-[a-z]+\/blob\/main\//);
+    assert.match(source, /^https:\/\/github\.com\/GabrielCoruja\/[\w.-]+\/blob\/main\/[\w/.-]+\.(java|ts|mjs)$/);
   }
 });

@@ -18,7 +18,6 @@ export const links = {
   central: CENTRAL.href,
   ...config.links,
 };
-export const repository = (name) => `https://github.com/GabrielCoruja/${FOLDERS[name] ?? 'garagem-central'}`;
 
 async function demoSource() {
   const garage = await import(new URL('demo/garage.js', CENTRAL).href);

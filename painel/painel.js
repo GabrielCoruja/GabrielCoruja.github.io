@@ -3,7 +3,8 @@
   cartões dos sistemas, cápsulas nos tubos, conversas e fila de erros.
 */
 import { describe, statusName, SYSTEM_NAME } from '../ui/describe.js';
-import { config, isDemo, links, openSource, repository } from '../ui/source.js';
+import { repository } from '../ui/repositories.js';
+import { config, isDemo, links, openSource } from '../ui/source.js';
 import { createAsk, Impossible, SCENES } from './cenas.js';
 import { openOwl } from './coruja.js';
 import { Tubes } from './tubos.js';

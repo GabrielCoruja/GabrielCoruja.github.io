@@ -7,8 +7,8 @@
     { tries, held, note }           fim: a regra segurou (true) ou caiu (false)
 */
 import { DARED_DRIVER, FULL_MEET } from '../demo/dare.js';
+import { sourceFile } from './repositories.js';
 
-const code = (repository, path) => `https://github.com/GabrielCoruja/${repository}/blob/main/${path}`;
 const ENGINE = 'MOT-120';
 const firstName = (fullname) => fullname.split(' ')[0];
 
@@ -20,7 +20,7 @@ export const DARES = {
     side: 'left',
     why: 'A Loja não separa nada sozinha. Quem abre a gaveta é a Oficina, um pedido por vez: o primeiro leva, os outros recebem um não.',
     code: 'A linha da peça fica travada até o fim da transação, com PESSIMISTIC_WRITE (o SELECT FOR UPDATE do banco).',
-    source: code('garagem-oficina', 'backend/src/main/java/com/gabriel/workshop/service/StockService.java'),
+    source: sourceFile('workshop', 'backend/src/main/java/com/gabriel/workshop/service/StockService.java'),
     watch({ subscribe, snapshot }, tell) {
       const orders = new Map(); // a Loja guarda só os últimos pedidos, o juiz lembra de todos
       return subscribe(() => {
@@ -43,7 +43,7 @@ export const DARES = {
     hint: 'O crachá no leitor é o do Beto. Escolha uma gaveta e aperte "Repor a gaveta".',
     why: 'O botão aparece para todo mundo, mas quem decide é o servidor. Crachá de aprendiz só consulta.',
     code: '403 Forbidden: o perfil vem dentro do token JWT, e o @PreAuthorize barra a chamada antes de a regra rodar.',
-    source: code('garagem-oficina', 'backend/src/main/java/com/gabriel/workshop/controller/PartController.java'),
+    source: sourceFile('workshop', 'backend/src/main/java/com/gabriel/workshop/controller/PartController.java'),
     watch({ witness }, tell) {
       let tries = 0;
       return witness(({ system, method, path, status, headers }) => {
@@ -63,7 +63,7 @@ export const DARES = {
     pause: 2900, // o carro ainda vai até a cancela e volta
     why: 'Antes de abrir a cancela, o servidor confere se a pessoa já está com um carro.',
     code: '400: as linhas do carro e do motorista ficam travadas na mesma transação, com LOCK.UPDATE no Sequelize. Dois pedidos juntos também não passam.',
-    source: code('garagem-locadora', 'backend/src/domain/usecase/RentalCarUseCase.ts'),
+    source: sourceFile('rental', 'backend/src/domain/usecase/RentalCarUseCase.ts'),
     watch({ witness, snapshot }, tell) {
       let tries = 0;
       return witness(({ system, method, path, status, body }) => {
@@ -88,7 +88,7 @@ export const DARES = {
     pause: 1500, // o carimbo cai na credencial antes do resultado
     why: 'A vaga é contada de novo na hora de gravar. A tela pode estar atrasada, o servidor não.',
     code: '409 Conflict: a linha do encontro fica travada enquanto as vagas são contadas, então a última também não sai duas vezes.',
-    source: code('garagem-encontros', 'backend/src/main/java/com/gabriel/meets/service/RegistrationService.java'),
+    source: sourceFile('meets', 'backend/src/main/java/com/gabriel/meets/service/RegistrationService.java'),
     watch({ witness, snapshot }, tell) {
       let tries = 0;
       return witness(({ system, method, path, status }) => {
@@ -111,7 +111,7 @@ export const DARES = {
     hint: 'Venda uma peça e desligue a Oficina antes de o recado chegar. Ou desligue primeiro.',
     why: 'O recado ficou guardado na fila até a Oficina voltar. A Loja vendeu sem precisar dela de pé.',
     code: 'O recado é gravado junto com a venda (outbox), espera em uma fila durável do RabbitMQ e só é lido uma vez (inbox). Esta mesma cena roda no GitHub Actions, com tudo de verdade.',
-    source: code('garagem-central', 'testes/ponta-a-ponta.mjs'),
+    source: sourceFile('central', 'testes/ponta-a-ponta.mjs'),
     watch({ subscribe, snapshot }, tell) {
       const atRisk = new Set(); // pedidos que pegaram a Oficina desligada
       return subscribe(() => {
