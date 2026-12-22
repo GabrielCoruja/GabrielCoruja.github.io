@@ -4,14 +4,9 @@
 set -e
 cd "$(dirname "$0")/.."
 
-copiar() { # pasta publicada, repositório
-  (cd "../$2/frontend" && npm ci --silent && npm run build)
-  rm -rf "$1"
-  cp -r "../$2/frontend/dist" "$1"
-  echo "$1: pronta"
-}
-
-copiar garagem-loja shopping_cart
-copiar garagem-oficina java-spring-ecommerce-api
-copiar garagem-locadora drive-rental-control
-copiar garagem-encontros cultural-events
+for tela in garagem-loja garagem-oficina garagem-locadora garagem-encontros; do
+  (cd "../$tela/frontend" && npm ci --silent && npm run build)
+  rm -rf "$tela"
+  cp -r "../$tela/frontend/dist" "$tela"
+  echo "$tela: pronta"
+done

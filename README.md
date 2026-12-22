@@ -91,10 +91,10 @@ Projetos do início da minha jornada, revisitados em 2026. Continuam simples com
 | Projeto | Feito com | Online |
 | :-- | :-- | :-- |
 | [Central da coruja](garagem-central) | Node.js, RabbitMQ e Docker Compose | [ver](https://gabrielcoruja.github.io/garagem-central/) |
-| [Locadora](https://github.com/GabrielCoruja/drive-rental-control) | Node.js, Express, TypeScript, MySQL e React | [ver](https://gabrielcoruja.github.io/garagem-locadora/) |
-| [Oficina](https://github.com/GabrielCoruja/java-spring-ecommerce-api) | Java, Spring Boot, Spring Security, PostgreSQL e Angular | [ver](https://gabrielcoruja.github.io/garagem-oficina/) |
-| [Loja](https://github.com/GabrielCoruja/shopping_cart) | Java, Spring Boot, PostgreSQL, React e Redux Toolkit | [ver](https://gabrielcoruja.github.io/garagem-loja/) |
-| [Encontros](https://github.com/GabrielCoruja/cultural-events) | Java, Spring Boot, MySQL e Angular | [ver](https://gabrielcoruja.github.io/garagem-encontros/) |
+| [Locadora](https://github.com/GabrielCoruja/garagem-locadora) | Node.js, Express, TypeScript, MySQL e React | [ver](https://gabrielcoruja.github.io/garagem-locadora/) |
+| [Oficina](https://github.com/GabrielCoruja/garagem-oficina) | Java, Spring Boot, Spring Security, PostgreSQL e Angular | [ver](https://gabrielcoruja.github.io/garagem-oficina/) |
+| [Loja](https://github.com/GabrielCoruja/garagem-loja) | Java, Spring Boot, PostgreSQL, React e Redux Toolkit | [ver](https://gabrielcoruja.github.io/garagem-loja/) |
+| [Encontros](https://github.com/GabrielCoruja/garagem-encontros) | Java, Spring Boot, MySQL e Angular | [ver](https://gabrielcoruja.github.io/garagem-encontros/) |
 
 O código de cada sistema fica no repositório dele. As pastas `garagem-loja`, `garagem-oficina`, `garagem-locadora` e `garagem-encontros` daqui guardam só a tela pronta, que o GitHub Pages publica. Mudou uma tela? Com os quatro repositórios clonados ao lado deste, rode [`ferramentas/copiar-telas.sh`](ferramentas/copiar-telas.sh) e envie o resultado.
 
