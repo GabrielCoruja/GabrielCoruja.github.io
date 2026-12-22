@@ -1,6 +1,6 @@
 /*
   Matriz de pontos: telas de LED desenhadas em canvas, com a mesma luz dos olhos da coruja.
-  Usada nos ícones do índice de projetos.
+  Usada nos ícones da lista de projetos.
 */
 (function () {
   'use strict';
@@ -72,7 +72,7 @@
   };
   window.Coruja.pararMatriz = (chave) => vivas.delete(chave);
 
-  // ---------- Ícones do índice ----------
+  // ---------- Ícones ----------
   // t é o tempo com o ponteiro em cima; em repouso, t = 0.
   const FIGURAS = {
     // O elevador sobe com o carro e desce de novo.
@@ -106,6 +106,12 @@
         return (Math.floor(coluna / 2) + Math.floor(linha / 2)) % 2 ? 'n' : 'g';
       }));
       return linhas.map((linha) => linha.join(''));
+    },
+    // O recado entra na caixa, e a coruja pisca.
+    recado(t) {
+      const linhas = ['.............', 'aaaaaaaaaaaaa', 'aa.........aa', 'a.a.......a.a', 'a..a.....a..a', 'a...a...a...a', 'a....a.a....a', 'a.....a.....a', 'a...........a', 'a...........a', 'aaaaaaaaaaaaa', '.............', '.............'].map((l) => [...l]);
+      if (t > 0) { const n = Math.floor(t * 8) % 13; for (let x = 0; x < 13; x += 1) if (x <= n && x > n - 4) linhas[12][x] = 'b'; } else linhas[12][6] = 'b';
+      return linhas.map((l) => l.join(''));
     },
     // As compras caem na sacola.
     sacola(t) {

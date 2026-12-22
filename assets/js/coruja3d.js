@@ -1,5 +1,5 @@
 /*
-  A coruja em 3D da abertura.
+  A coruja em 3D que acompanha a página inteira.
 
   Nada aqui é modelo pronto: casca, visor, olhos, engrenagens e canos são calculados neste arquivo
   e desenhados com o three.js. Este arquivo só sabe desenhar. Quem decide o que acontece com cada
@@ -303,6 +303,7 @@
   // Riscos finos de emenda na cerâmica, como em uma peça montada.
   function comEmendas(material, glsl, recorte = '') {
     const m = material.clone();
+    m.customProgramCacheKey = () => glsl + recorte; // sem isto o three.js reaproveita o desenho de outra peça
     m.onBeforeCompile = (s) => {
       s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vLugar;')
         .replace('#include <begin_vertex>', '#include <begin_vertex>\nvLugar = position;');
@@ -327,18 +328,22 @@
         uLuz: { value: 1 },
       },
       vertexShader: `
+        #include <clipping_planes_pars_vertex>
         varying float vS; varying vec3 vN; varying vec3 vV; uniform float uL;
         void main() {
           vS = uv.x * uL;
           vN = normalize(normalMatrix * normal);
-          vec4 p = modelViewMatrix * vec4(position, 1.);
-          vV = normalize(-p.xyz);
-          gl_Position = projectionMatrix * p;
+          vec4 mvPosition = modelViewMatrix * vec4(position, 1.);
+          vV = normalize(-mvPosition.xyz);
+          gl_Position = projectionMatrix * mvPosition;
+          #include <clipping_planes_vertex>
         }`,
       fragmentShader: `
+        #include <clipping_planes_pars_fragment>
         varying float vS; varying vec3 vN; varying vec3 vV;
         uniform vec4 uP[${PULSOS}]; uniform vec3 uTinta, uBase; uniform float uForcaTinta, uForcaBase, uLuz;
         void main() {
+          #include <clipping_planes_fragment>
           float f = 1. - abs(dot(normalize(vN), normalize(vV)));
           float a = clamp(.12 + .88 * pow(f, 1.8), 0., 1.) * uForcaTinta;
           vec3 luz = uBase * uForcaBase;
@@ -353,7 +358,7 @@
           gl_FragColor = vec4(uTinta * a + luz, max(a, cobre * (1. - uLuz)));
           #include <colorspace_fragment>
         }`,
-      transparent: true, depthWrite: false,
+      transparent: true, depthWrite: false, clipping: true,
       blending: T.CustomBlending, blendSrc: T.OneFactor, blendDst: T.OneMinusSrcAlphaFactor,
     });
   }
@@ -455,6 +460,7 @@
 
   // ---------- Montagem da coruja ----------
   // Feita em partes, com uma pausa entre elas, para a página não travar enquanto monta.
+  // Cada peça fica em um grupo com nome, para a coruja poder se abrir.
   async function criarCoruja(descansar) {
     const grupo = new T.Group();
     const pivo = PESCOCO + 0.3;
@@ -472,31 +478,39 @@
     const cobre = new T.MeshStandardMaterial({ color: '#ffa04a', roughness: 0.3, metalness: 0.7, envMapIntensity: 1.6, emissive: '#ff6a00', emissiveIntensity: 0.16 });
     const escuro = new T.MeshStandardMaterial({ color: '#0d1436', roughness: 0.55, side: T.DoubleSide });
     const peca = (g, m, pai = grupo) => { const no = new T.Mesh(g, m); pai.add(no); return no; };
+    const pecas = {};
+    const nova = (nome, pai = grupo) => { pecas[nome] = new T.Group(); pai.add(pecas[nome]); return pecas[nome]; };
 
-    // Cascas
+    // Cascas: metade da frente e metade de trás, divididas na emenda
+    const metade = (frente) => `if (vLugar.z ${frente ? '<' : '>'} 0.) discard;`;
     const janela = `vLugar.z > 0. && pow(abs(vLugar.x / ${JANELA.x}), 4.) + pow(abs((vLugar.y - ${JANELA.cy}) / ${JANELA.y.toFixed(2)}), 4.) < 1.`;
-    const casca = comEmendas(ceramica, 'emenda = max(risco(vLugar.z, .004), risco(vLugar.y - .2, .004));', `if (${janela}) discard;`);
-    casca.side = T.DoubleSide;
-    peca(enrolar(64, 144, pontoCorpo), casca);
-    peca(enrolar(72, 144, pontoCabeca), comEmendas(ceramica, 'emenda = risco(vLugar.z, .004); if (vLugar.z > 0.) emenda = max(emenda, risco(dVisor(vLugar.xy) - .058, .0045));'), cranio);
-    [1, -1].forEach((l) => peca(geometriaAsa(l), comEmendas(ceramica, 'emenda = step(vLugar.y, .86) * max(risco(vLugar.y - .74, .006), max(risco(vLugar.y - .62, .006), risco(vLugar.y - .5, .006))) * step(vLugar.z, .2);')));
+    const riscosCorpo = 'emenda = max(risco(vLugar.z, .004), risco(vLugar.y - .2, .004));';
+    const riscosCabeca = 'emenda = risco(vLugar.z, .004); if (vLugar.z > 0.) emenda = max(emenda, risco(dVisor(vLugar.xy) - .058, .0045));';
+    const [formaCorpo, formaCabeca] = [enrolar(64, 144, pontoCorpo), enrolar(72, 144, pontoCabeca)];
+    [['peito', formaCorpo, riscosCorpo, true, grupo], ['costas', formaCorpo, riscosCorpo, false, grupo],
+      ['rosto', formaCabeca, riscosCabeca, true, cranio], ['nuca', formaCabeca, riscosCabeca, false, cranio]].forEach(([nome, forma, riscos, frente, pai]) => {
+      const m = comEmendas(ceramica, riscos, (nome === 'peito' ? `if (${janela}) discard;` : '') + metade(frente));
+      m.side = T.DoubleSide;
+      peca(forma, m, nova(nome, pai));
+    });
+    [1, -1].forEach((l) => peca(geometriaAsa(l), comEmendas(ceramica, 'emenda = step(vLugar.y, .86) * max(risco(vLugar.y - .74, .006), max(risco(vLugar.y - .62, .006), risco(vLugar.y - .5, .006))) * step(vLugar.z, .2);'), nova(l > 0 ? 'asaD' : 'asaE')));
 
     await descansar();
 
     // Pescoço, com um anel de luz
-    const pescoco = peca(new T.CylinderGeometry(0.9, 0.9, 0.16, 96, 1, true), escuro);
+    const pescoco = peca(new T.CylinderGeometry(0.9, 0.9, 0.16, 96, 1, true), escuro, nova('gola'));
     pescoco.scale.z = FUNDO;
     pescoco.position.y = PESCOCO + 0.01;
-    const anel = peca(new T.TorusGeometry(0.905, 0.012, 8, 128), new T.MeshBasicMaterial({ color: CORES.ambar, toneMapped: false }));
+    const anel = peca(new T.TorusGeometry(0.905, 0.012, 8, 128), new T.MeshBasicMaterial({ color: CORES.ambar, toneMapped: false }), pecas.gola);
     anel.rotation.x = PI / 2;
     anel.scale.y = FUNDO;
     anel.position.y = PESCOCO + 0.008;
 
     // Peito: aro, luz do desvio e o vão com a mecânica
-    peca(new T.TubeGeometry(curvaJanela(1, 0.004), 220, 0.036, 14, true), grafite);
+    peca(new T.TubeGeometry(curvaJanela(1, 0.004), 220, 0.036, 14, true), grafite, pecas.peito);
     const curvaAro = curvaJanela(0.935, 0.018);
     const voltaAro = curvaAro.getLength();
-    const aro = peca(new T.TubeGeometry(curvaAro, 220, 0.0105, 8, true), criarBrilho(voltaAro, { tinta: 0.9, base: 0.35 }));
+    const aro = peca(new T.TubeGeometry(curvaAro, 220, 0.0105, 8, true), criarBrilho(voltaAro, { tinta: 0.9, base: 0.35 }), pecas.peito);
     const vao = [];
     const faces = [];
     for (let j = 0; j < 160; j += 1) {
@@ -506,8 +520,9 @@
       const b = ((j + 1) % 160) * 2;
       faces.push(a, b, a + 1, b, b + 1, a + 1);
     }
-    peca(geometria(vao, faces), escuro);
-    peca(new T.PlaneGeometry(1.4, 1.2), escuro).position.set(0, JANELA.cy, 0.08);
+    const nicho = escuro.clone(); // o fundo do vão some quando ela se abre
+    peca(geometria(vao, faces), nicho, nova('vao'));
+    peca(new T.PlaneGeometry(1.4, 1.2), nicho, pecas.vao).position.set(0, JANELA.cy, 0.08);
     const luzInterna = new T.PointLight('#7aa7ff', 1.5, 2.4, 1.4);
     luzInterna.position.set(0, 1.0, 0.74);
     grupo.add(luzInterna);
@@ -518,12 +533,13 @@
     const RAIOS = [0.246, 0.246 * (12 / 14)];
     const rodas = [14, 12].map((dentes, i) => {
       const x = i ? -0.225 + RAIOS[0] + RAIOS[1] : -0.225;
-      const g = peca(geometriaEngrenagem(dentes, RAIOS[i], 0.09), cobre);
+      const conjunto = nova(`roda${i}`);
+      const g = peca(geometriaEngrenagem(dentes, RAIOS[i], 0.09), cobre, conjunto);
       g.position.set(x, 1.042, 0.47);
-      const eixo = peca(new T.CylinderGeometry(RAIOS[i] * 0.3, RAIOS[i] * 0.3, 0.05, 32), grafite);
+      const eixo = peca(new T.CylinderGeometry(RAIOS[i] * 0.3, RAIOS[i] * 0.3, 0.05, 32), grafite, conjunto);
       eixo.rotation.x = PI / 2;
       eixo.position.set(x, 1.042, 0.52);
-      const miolo = peca(new T.CircleGeometry(RAIOS[i] * 0.13, 20), new T.MeshBasicMaterial({ color: '#28304f', toneMapped: false }));
+      const miolo = peca(new T.CircleGeometry(RAIOS[i] * 0.13, 20), new T.MeshBasicMaterial({ color: '#28304f', toneMapped: false }), conjunto);
       miolo.position.set(x, 1.042, 0.5475);
       g.userData.miolo = miolo;
       return g;
@@ -537,15 +553,14 @@
       peca(geometriaCaixa(0.252, 0.15, 0.34, 0.016), vidroPreto, g);
       const leds = [];
       for (let j = 0; j < 12; j += 1) leds.push({ p: [-0.09 + (j % 6) * 0.036, 0.02 - Math.floor(j / 6) * 0.04, 0.0095], n: [0, 0, 1] });
-      g.userData.leds = criarFita(leds, 0.0105);
+      g.userData = { leds: criarFita(leds, 0.0105), lugar: g.position.clone(), fora: new T.Vector3() };
       g.add(g.userData.leds);
-      g.userData.z = 0.5;
       grupo.add(g);
       modulos.push(g);
     }
 
     // Visor e fita de LEDs da testa: é por ela que o pedido desce da coroa até o bico.
-    peca(geometriaVisor(), vidroPreto, cranio);
+    peca(geometriaVisor(), vidroPreto, pecas.rosto);
     const trilha = [];
     for (let i = 0; i <= 30; i += 1) {
       const v = misturar(0.93, 0.34, i / 30);
@@ -563,13 +578,12 @@
     });
     const faixa = vidroPreto.clone();
     faixa.side = T.DoubleSide;
-    peca(geometria(faixaPos, faixaIdx), faixa, cranio);
+    peca(geometria(faixaPos, faixaIdx), faixa, pecas.rosto);
     const fita = criarFita(trilha.filter((_, i) => i % 2 === 0 && i > 0).map(({ p, n }) => ({ p: [0, p[1] + n[1] * 0.016, p[2] + n[2] * 0.016], n })), 0.0135);
-    cranio.add(fita);
-    const colar = peca(new T.CylinderGeometry(0.175, 0.2, 0.12, 48, 1, true), grafite, cranio);
-    colar.material = grafite;
+    pecas.rosto.add(fita);
+    const colar = peca(new T.CylinderGeometry(0.175, 0.2, 0.12, 48, 1, true), grafite, nova('coroa', cranio));
     colar.position.y = TOPO + 0.045;
-    const bocal = peca(new T.TorusGeometry(0.175, 0.022, 12, 48), grafite, cranio);
+    const bocal = peca(new T.TorusGeometry(0.175, 0.022, 12, 48), grafite, pecas.coroa);
     bocal.rotation.x = PI / 2;
     bocal.position.y = TOPO + 0.105;
 
@@ -596,11 +610,12 @@
       domo.position.z = 0.004 - R * cos(abertura);
       const halo = peca(new T.PlaneGeometry(2.4, 2.4), criarHalo(CORES.ambar, OLHO.r / 1.2), g);
       halo.position.z = 0.12;
-      cranio.add(g);
+      nova(lado < 0 ? 'olhoE' : 'olhoD', cranio).add(g);
       return { u, halo: halo.material.uniforms };
     });
 
     // Bico
+    nova('bico', cranio);
     const bico = [-1, 1].map((l) => {
       const m = laranja.clone();
       m.side = T.DoubleSide;
@@ -608,7 +623,7 @@
       m.envMapIntensity = 0.2; // pouco reflexo: o azul do estúdio deixaria o bico roxo
       m.clearcoat = 0.25;
       m.emissiveIntensity = 0.5;
-      const no = peca(geometriaBico(l), m, cranio);
+      const no = peca(geometriaBico(l), m, pecas.bico);
       no.position.set(0, 1.925, frente(0, 1.925) + 0.03);
       return no;
     });
@@ -628,8 +643,31 @@
       });
     });
 
-    return { grupo, cabeca, cranio, olhos, bico, rodas, modulos, fita, aro, voltaAro, anel, luzInterna };
+    return { grupo, cabeca, olhos, bico, rodas, modulos, fita, aro, voltaAro, anel, luzInterna, pecas, nicho };
   }
+
+  // ---------- A coruja aberta ----------
+  // Para onde cada peça vai: [x, y, z, começo]. O começo faz uma peça sair depois da outra.
+  // limites: o desenho aberto em volta do centro da cena, em unidades [esquerda, direita, baixo, cima].
+  const ABERTA = {
+    deitada: {
+      giro: -0.86, inclinacao: 14, engrenagem: 1.75, limites: [-4.02, 2.44, -2.35, 2.67],
+      pecas: {
+        bico: [0, 0.62, 3.05, 0], olhoE: [-0.05, 0.62, 2.55, 0.04], olhoD: [0.05, 0.62, 2.55, 0.04], rosto: [0, 0.62, 1.3, 0.1], coroa: [0, 1.05, -0.15, 0.2], nuca: [0, 0.62, -1.5, 0.12],
+        gola: [0, 0.34, -0.5, 0.2], peito: [0, 0, 3.1, 0.06], costas: [0, 0, -1.5, 0.14], asaE: [-0.75, 0.05, -1.2, 0.14], asaD: [0.75, 0.05, -1.2, 0.14],
+        roda0: [-0.25, 0.3, 1.55, 0.26], roda1: [0, 0.22, 0.75, 0.3], modulos: [0.1, -0.16, -0.35, 0.34],
+      },
+    },
+    emPe: {
+      giro: -0.7, inclinacao: 18, engrenagem: 1.5, limites: [-2.3, 1.85, -2.35, 3.1],
+      pecas: {
+        bico: [0, 1.0, 1.5, 0], olhoE: [-0.05, 1.0, 1.2, 0.04], olhoD: [0.05, 1.0, 1.2, 0.04], rosto: [0, 1.0, 0.5, 0.1], coroa: [0, 1.4, -0.2, 0.2], nuca: [0, 1.0, -0.9, 0.12],
+        gola: [0, 0.62, -0.2, 0.2], peito: [0, -0.3, 1.5, 0.06], costas: [0, 0, -0.9, 0.14], asaE: [-0.3, 0.05, -0.8, 0.14], asaD: [0.3, 0.05, -0.8, 0.14],
+        roda0: [-0.1, 0.62, 0.6, 0.26], roda1: [0.1, 0.57, 0.3, 0.3], modulos: [0.05, 0.16, -0.62, 0.34],
+      },
+    },
+  };
+  const GALHO = 1.16; // metade do poleiro quando os canos se recolhem
 
   // ---------- Canos ----------
 
@@ -670,7 +708,7 @@
       b.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), d);
       g.add(b);
     });
-    g.userData = { brilho, caminho };
+    g.userData = { brilho, caminho, materiais: [brilho, fora.material] };
     return g;
   }
 
@@ -689,18 +727,18 @@
     g.setAttribute('position', new T.BufferAttribute(pos, 3));
     const m = new T.ShaderMaterial({
       uniforms: {
-        uEscala: { value: 100 }, uCor: { value: new T.Color('#5f7dd8') }, uForca: { value: 1 }, uLuz: { value: 0 },
+        uEscala: { value: 100 }, uCor: { value: new T.Color('#5f7dd8') }, uForca: { value: 1 }, uAlcance: { value: 12.4 }, uLuz: { value: 0 },
         uOnda: { value: Array.from({ length: ONDAS }, () => new T.Vector4(0, 0, 0, -9)) },
         uPonteiro: { value: new T.Vector3(0, 0, -99) },
       },
       vertexShader: `
-        uniform float uEscala; uniform vec4 uOnda[${ONDAS}]; uniform vec3 uPonteiro; uniform vec3 uCor; uniform float uForca;
+        uniform float uEscala, uAlcance; uniform vec4 uOnda[${ONDAS}]; uniform vec3 uPonteiro; uniform vec3 uCor; uniform float uForca;
         varying vec3 vCor; varying float vA;
         void main() {
           vec3 p = position;
           float r = length(p.xz);
           vec3 cor = uCor;
-          float a = .5 * smoothstep(12.4, 3., r) * smoothstep(.75, 1.5, r) + .02;
+          float a = .5 * smoothstep(uAlcance, uAlcance * .24, r) * smoothstep(.75, 1.5, r) + .02 * smoothstep(5., 12.4, uAlcance);
           float alto = 0.;
           for (int i = 0; i < ${ONDAS}; i++) {
             float d = r - uOnda[i].w;
@@ -766,6 +804,7 @@
   window.Coruja.criarCena3d = async function criarCena3d(tela, { fundo = true, descansar = async () => {} } = {}) {
     const desenhista = new T.WebGLRenderer({ canvas: tela, antialias: true, alpha: !fundo, powerPreference: 'high-performance' });
     desenhista.toneMapping = T.NeutralToneMapping;
+    desenhista.localClippingEnabled = true; // o poleiro encolhe cortado por dois planos
     if (!fundo) desenhista.setClearColor(0, 0);
 
     const cena = new T.Scene();
@@ -808,6 +847,18 @@
     cena.add(canos);
     let entrada = null;
     let saida = null;
+    const cortes = [new T.Plane(new T.Vector3(1, 0, 0), 99), new T.Plane(new T.Vector3(-1, 0, 0), 99)];
+    const ceramicaPoleiro = ceramicaCano.clone();
+    ceramicaPoleiro.clippingPlanes = cortes;
+    const ponteiras = [-1, 1].map(() => {
+      const no = new T.Mesh(new T.CylinderGeometry(RAIO_CANO + 0.024, RAIO_CANO + 0.024, 0.055, 36), ceramicaCano);
+      no.rotation.z = PI / 2;
+      no.visible = false;
+      canos.add(no);
+      return no;
+    });
+    let extremos = [-9, 9]; // de onde a onde o poleiro vai na abertura
+    let tomada = new T.Vector3(); // onde o cano de entrada sai do botão
 
     // As luzes que correm: uma cápsula e um halo para cada pedido
     const capsulas = Array.from({ length: PULSOS * 2 }, () => {
@@ -839,41 +890,54 @@
       const p = v.clone().project(camera);
       return [((p.x + 1) / 2) * medidas.largura, ((1 - p.y) / 2) * medidas.altura];
     }
-    const face = new T.Vector3(0, OLHO.y, FUNDO);
     const guia = new T.Vector3();
     function pontoDaRota(rota, s) {
       const caminho = (rota === 'entrada' ? entrada : saida).userData.caminho;
       return caminho.curva.getPointAt(limitar(s / caminho.comprimento, 0, 1), guia);
     }
 
-    /*
-      Encaixa a cena no espaço da página.
-      caixa: onde a coruja deve caber (em pixels da tela). botao e visor: de onde sai o pedido e aonde chega a resposta.
-      limite: até onde vai o texto, para o cano que sobe não encostar nele.
-    */
-    function enquadrar({ largura: L, altura: A, caixa, botao, visor, limite = 0, empilhado = false, densidade = 1, inclinacao = 7 }) {
-      medidas = { largura: L, altura: A };
-      desenhista.setPixelRatio(densidade);
-      desenhista.setSize(L, A, false);
-      const total = (botao ? ARCO + RAIO_CANO + 0.03 : ORELHA) - BASE;
-      const k = min(caixa.h / total, caixa.w / 2.3);
-      const D = 13;
-      const olharY = 1.36;
+    const OLHAR_Y = 1.36;
+    const DISTANCIA = 13;
+    // Aponta a câmera: k é o tamanho de uma unidade em pixels, e (cx, cy) o lugar da tela onde fica o centro da coruja.
+    function mirar({ k, cx, cy, inclinacao = 7 }) {
+      const { largura: L, altura: A, densidade } = medidas;
       const i = (inclinacao * PI) / 180;
       camera.aspect = L / A;
-      camera.fov = (2 * Math.atan(A / (2 * k * D)) * 180) / PI;
-      camera.position.set(0, olharY + D * sin(i), D * cos(i));
-      camera.lookAt(0, olharY, 0);
-      const cx = caixa.x + caixa.w / 2;
-      const cy = caixa.y + caixa.h - (olharY - BASE) * k;
+      camera.fov = (2 * Math.atan(A / (2 * k * DISTANCIA)) * 180) / PI;
+      camera.position.set(0, OLHAR_Y + DISTANCIA * sin(i), DISTANCIA * cos(i));
+      camera.lookAt(0, OLHAR_Y, 0);
       camera.setViewOffset(L, A, L / 2 - cx, A / 2 - cy, L, A);
       camera.updateProjectionMatrix();
       camera.updateMatrixWorld();
       if (piso) {
-        piso.material.uniforms.uEscala.value = k * D * densidade;
+        piso.material.uniforms.uEscala.value = k * DISTANCIA * densidade;
         cenario.material.uniforms.uCentro.value.set(cx / L, 1 - (cy - 0.6 * k) / A);
         cenario.material.uniforms.uProporcao.value = L / A;
       }
+    }
+    // Quanto a coruja cresce, e onde ela fica, para caber em uma caixa da página. aberta: 'deitada' ou 'emPe'.
+    function encaixar(caixa, { aberta = null, comCanos = false } = {}) {
+      if (aberta) {
+        const [esquerda, direita, baixo, cima] = ABERTA[aberta].limites;
+        const k = min(caixa.w / (direita - esquerda), caixa.h / (cima - baixo));
+        return { k, inclinacao: ABERTA[aberta].inclinacao, cx: caixa.x + caixa.w / 2 - (k * (esquerda + direita)) / 2, cy: caixa.y + caixa.h / 2 + (k * (baixo + cima)) / 2 };
+      }
+      const k = min(caixa.h / ((comCanos ? ARCO + RAIO_CANO + 0.03 : ORELHA) - BASE), caixa.w / 2.3);
+      return { k, inclinacao: 7, cx: caixa.x + caixa.w / 2, cy: caixa.y + caixa.h - (OLHAR_Y - BASE) * k };
+    }
+
+    /*
+      Prepara a tela e monta os canos da abertura.
+      caixa: onde a coruja deve caber (em pixels da tela). botao e visor: de onde sai o pedido e aonde chega a resposta.
+      limite: até onde vai o texto, para o cano que sobe não encostar nele.
+    */
+    function enquadrar({ largura: L, altura: A, caixa, botao, visor, limite = 0, empilhado = false, densidade = 1 }) {
+      medidas = { largura: L, altura: A, densidade };
+      desenhista.setPixelRatio(densidade);
+      desenhista.setSize(L, A, false);
+      const mira = encaixar(caixa, { comCanos: Boolean(botao) });
+      const { k } = mira;
+      mirar(mira);
 
       [entrada, saida].forEach((c) => c && (canos.remove(c), c.traverse((n) => n.geometry?.dispose())));
       entrada = null;
@@ -881,15 +945,16 @@
       if (!botao) {
         // Nas fotos a coruja leva um pedaço de poleiro, para não ficar no ar.
         if (!fundo && !saida) {
-          saida = criarCano({ ...criarCaminho([new T.Vector3(-1.16, POLEIRO, 0), new T.Vector3(0, POLEIRO, 0), new T.Vector3(1.16, POLEIRO, 0)], 0.01), emendas: [-1.16, 1.16].map((x) => [new T.Vector3(x, POLEIRO, 0), new T.Vector3(1, 0, 0)]) }, ceramicaCano);
+          saida = criarCano({ ...criarCaminho([-GALHO, 0, GALHO].map((x) => new T.Vector3(x, POLEIRO, 0)), 0.01), emendas: [-GALHO, GALHO].map((x) => [new T.Vector3(x, POLEIRO, 0), new T.Vector3(1, 0, 0)]) }, ceramicaCano);
           canos.add(saida);
           pintarCanos();
         }
-        return null;
+        return { mira };
       }
 
       const V = (x, y, z = 0) => new T.Vector3(x, y, z);
       const inicio = noPlano(botao.x, botao.y);
+      tomada = inicio.clone();
       const xSubida = empilhado ? noPlano(L - 14, botao.y).x - RAIO_CANO - 0.05 : min(-1.36, max(noPlano(max(botao.x + 60, limite), botao.y).x + RAIO_CANO + 0.1, -1.62));
       entrada = criarCano(criarCaminho([inicio, V(xSubida, inicio.y), V(xSubida, ARCO), V(0, ARCO), V(0, TOPO + 0.02)], 0.34), ceramicaCano);
 
@@ -899,10 +964,10 @@
       const pontos = empilhado
         ? [T0, V(0, POLEIRO), V(xDescida, POLEIRO), V(xDescida, chegada.y)]
         : [T0, V(0, POLEIRO), V(chegada.x, POLEIRO)];
-      saida = criarCano(criarCaminho(pontos, 0.2), ceramicaCano);
+      saida = criarCano(criarCaminho(pontos, 0.2), ceramicaPoleiro);
       // O poleiro segue para o outro lado, até sair da tela.
       const resto = criarCaminho([V(0.02, POLEIRO), V(1.4, POLEIRO), V(noPlano(L + 60, caixa.y + caixa.h).x, POLEIRO)], 0.01);
-      const ponta = criarCano({ ...resto, emendas: [] }, ceramicaCano);
+      const ponta = criarCano({ ...resto, emendas: [] }, ceramicaPoleiro);
       saida.add(ponta);
       saida.userData.ponta = ponta;
       const luva = new T.Mesh(new T.CylinderGeometry(RAIO_CANO + 0.03, RAIO_CANO + 0.03, 0.42, 40), ceramicaCano);
@@ -910,15 +975,34 @@
       luva.position.set(0, POLEIRO, 0);
       saida.add(luva);
       canos.add(entrada, saida);
+      [saida, ponta].forEach((c) => c.userData.materiais.forEach((m) => { m.clippingPlanes = cortes; }));
+      extremos = [(empilhado ? xDescida : chegada.x) - RAIO_CANO - 0.1, noPlano(L + 60, caixa.y + caixa.h).x];
+      recolher(0);
       pintarCanos();
 
       return {
+        mira,
         rotas: { entrada: entrada.userData.caminho.comprimento, saida: saida.userData.caminho.comprimento, desvio: coruja.voltaAro },
         placaPedido: naTela(V(xSubida, (inicio.y + ARCO) / 2)),
         placaResposta: naTela(V((chegada.x - 0.55) / 2, POLEIRO)),
         vaoPedido: (ARCO - inicio.y - 0.7) * k,
         vaoResposta: (-0.55 - chegada.x) * k,
       };
+    }
+
+    /*
+      Os canos são da abertura. Quando a página rola, o de entrada continua preso ao botão (que sobe, em botaoX e botaoY)
+      e sai da cabeça. O poleiro encolhe pelas duas pontas até virar um galho. puxado vai de 0 a 1.
+    */
+    function recolher(puxado, botaoX, botaoY, some = false) {
+      if (!entrada) return;
+      entrada.visible = !some;
+      entrada.position.set(0, 0, 0);
+      if (puxado > 0 && !some) entrada.position.subVectors(noPlano(botaoX, botaoY), tomada).setZ(0);
+      const [e, d] = [misturar(extremos[0], -GALHO, puxado), misturar(extremos[1], GALHO, puxado)];
+      cortes[0].constant = -e;
+      cortes[1].constant = d;
+      ponteiras.forEach((no, i) => { no.visible = puxado > 0; no.position.set(i ? d : e, POLEIRO, 0); });
     }
 
     function pintarCanos() {
@@ -993,6 +1077,8 @@
         n += 1;
         c.visible = true;
         c.position.copy(p3);
+        if (p.rota === 'entrada') { c.position.add(entrada.position); c.visible = entrada.visible; }
+        else c.visible = p3.x > -cortes[0].constant && p3.x < cortes[1].constant; // o poleiro encolheu e já não passa por aqui
         c.userData.corpo.quaternion.setFromUnitVectors(CIMA, t3);
         c.userData.corpo.material.color.copy(corDe).lerp(new T.Color('#ffffff'), tema.luz ? 0 : 0.55);
         c.userData.halo.material.uniforms.uCor.value.copy(corDe);
@@ -1033,13 +1119,63 @@
 
     function modulo(i, aberto, cor) {
       const m = coruja.modulos[i];
-      m.position.z = m.userData.z + aberto * 0.12;
+      m.position.copy(m.userData.lugar).add(m.userData.fora);
+      m.position.z += aberto * 0.12;
       const acesa = corDe.set(CORES[cor] || cor || CORES.azul);
       for (let j = 0; j < 12; j += 1) {
         const parado = (i * 5 + j * 7) % 11 < 3 ? 0.34 : 0.1;
         m.userData.leds.setColorAt(j, mistura.set('#101738').lerp(acesa, max(parado, aberto)));
       }
       m.userData.leds.instanceColor.needsUpdate = true;
+    }
+
+    /*
+      Abre a coruja: t vai de 0 (inteira) a 1 (todas as peças separadas).
+      destaque: peças que se aproximam de quem olha, com a força de cada uma (0 a 1).
+    */
+    const CENTROS = { roda0: coruja.rodas[0].position.clone(), roda1: coruja.rodas[1].position.clone(), coroa: new T.Vector3(0, TOPO + 0.07, 0) };
+    [['olhoE', -1], ['olhoD', 1]].forEach(([nome, lado]) => { CENTROS[nome] = new T.Vector3(lado * OLHO.x, OLHO.y, FUNDO); });
+    const GRUPO_DE = { olhoE: 'olhos', olhoD: 'olhos', roda0: 'engrenagens', roda1: 'engrenagens', coroa: 'canos' };
+    function abrir(t, modo = 'deitada', destaque = {}) {
+      const { pecas, engrenagem } = ABERTA[modo];
+      const quando = (comeco) => suave(comeco, comeco + 0.66, t);
+      Object.entries(pecas).forEach(([nome, [x, y, z, comeco]]) => {
+        const q = quando(comeco);
+        if (nome === 'modulos') {
+          coruja.modulos.forEach((m, i) => {
+            const linha = Math.floor(i / 4);
+            m.userData.fora.set(x * ((i % 4) - 1.5) * q, (y - linha * 0.08) * q, z * q);
+          });
+          return;
+        }
+        const no = coruja.pecas[nome];
+        const centro = CENTROS[nome];
+        const cresce = 1 + ((nome.startsWith('roda') ? engrenagem - 1 : 0) + 0.16 * (destaque[GRUPO_DE[nome]] || 0)) * q;
+        no.scale.setScalar(cresce);
+        no.position.set(x * q, y * q, z * q);
+        if (centro) no.position.addScaledVector(centro, 1 - cresce);
+      });
+      const nicho = 1 - suave(0.02, 0.22, t);
+      coruja.pecas.vao.visible = nicho > 0;
+      coruja.nicho.transparent = nicho < 1;
+      coruja.nicho.opacity = nicho;
+      sombra.material.uniforms.uForca.value = tema.sombra * (1 - 0.7 * t);
+    }
+    // Até onde os pontos do piso acendem em volta dela. Onde há texto ao lado, só um círculo perto do poleiro.
+    const chao = (alcance) => { if (piso) piso.material.uniforms.uAlcance.value = alcance; };
+
+    // Onde prender a legenda de cada peça, em pixels da tela.
+    const ANCORAS = { olhos: ['olhoE', [-0.43, 2.4, 0.9]], engrenagens: ['roda0', [-0.45, 1.12, 0.47]], canos: ['coroa', [0.17, TOPO + 0.06, 0]], memoria: ['modulo', [0.1, 0.05, 0.02]] };
+    function ancora(nome) {
+      const [peca, lugar] = ANCORAS[nome];
+      const no = peca === 'modulo' ? coruja.modulos[3] : coruja.pecas[peca];
+      return naTela(no.localToWorld(p3.set(...lugar)));
+    }
+
+    // De onde ela olha: entre os dois olhos, estejam eles no rosto ou fora dele. Em pixels da tela.
+    function olhos() {
+      const [e, d] = ['olhoE', 'olhoD'].map((nome) => naTela(coruja.pecas[nome].localToWorld(p3.copy(CENTROS[nome]))));
+      return [(e[0] + d[0]) / 2, (e[1] + d[1]) / 2];
     }
 
     function abrirBico(a) {
@@ -1109,6 +1245,6 @@
       ultimo = agora;
       desenhista.render(cena, camera);
     }
-    return { enquadrar, tema: aplicarTema, pulsos, girar, modulo, abrirBico, rosto, pose, interior, ondas, ponteiro, naTela, face, pontoDaRota, desenhar, desenhista };
+    return { enquadrar, encaixar, mirar, recolher, abrir, chao, ancora, olhos, ABERTA, tema: aplicarTema, pulsos, girar, modulo, abrirBico, rosto, pose, interior, ondas, ponteiro, naTela, pontoDaRota, desenhar, desenhista };
   };
 })();

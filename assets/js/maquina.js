@@ -5,20 +5,21 @@
   gira as engrenagens (a regra de negócio), é gravado em um módulo de memória (o banco) e volta como resposta.
   Pedido sem permissão ou repetido dá a volta pelo aro do peito, sem girar engrenagem nem gravar nada.
 
-  Aqui ficam as decisões e o tempo de cada etapa. O desenho em 3D está no coruja3d.js e só é baixado
-  depois que a página abriu, em aparelhos com placa de vídeo. Sem ele, fica uma foto da coruja e a tela
-  de resposta continua funcionando igual.
+  Aqui ficam as decisões e o tempo de cada etapa, e o relógio que move a coruja pela página. O lugar dela em cada
+  tela vem do percurso.js. O desenho em 3D está no coruja3d.js e só é baixado depois que a página abriu, em aparelhos
+  com placa de vídeo. Sem ele, ficam as fotos da coruja, e a tela de resposta continua funcionando igual.
 */
 (function () {
   'use strict';
 
-  const { criar, movimentoReduzido, estaEscuro } = window.Coruja;
+  const { criar, movimentoReduzido, estaEscuro, percurso, pecas } = window.Coruja;
+  const raiz = document.documentElement;
+  const palco = document.getElementById('palco');
   const abertura = document.getElementById('inicio');
   const poleiro = document.getElementById('poleiro');
   const comando = document.getElementById('comando');
   const botao = document.getElementById('enviar');
   const resposta = document.getElementById('resposta');
-  const contato = document.getElementById('contato');
   if (!abertura || !comando) return;
 
   const FILA_MAXIMA = 6;
@@ -91,7 +92,7 @@
     escreverLed(r.led, r.cor);
     pintarEtapas(r.etapas);
     escreverTexto(r.titulo(numero), r.contrata, r.programa);
-    anuncio.textContent = `${r.titulo(numero)}. ${document.documentElement.dataset.leitura === 'programa' ? r.programa : r.contrata}`;
+    anuncio.textContent = `${r.titulo(numero)}. ${raiz.dataset.leitura === 'programa' ? r.programa : r.contrata}`;
     seguraAte = performance.now() + 1100;
   }
   // Enquanto o pedido anda, a tela mostra em que etapa ele está.
@@ -201,42 +202,66 @@
   let calor = 0;
   let bico = 0;
   let piscarEm = 2600;
-  let palco = 'abertura';
-  let ponteiro = null;
+  let ponteiro = null; // na janela, em pixels
   let ponteiroEm = -1e9;
   let vago = [0, 0];
   let vagoEm = 0;
   let giroInteiro = 0; // brincadeira: um clique na coruja faz a cabeça dar a volta
-  // No contato aparece só este tanto da coruja, em unidades dela, e mais um pouco quando alguém escreve.
-  const ESPIANDO = 1.74;
-  const ESTICA = 0.36;
-  let espiando = 0;
+  let macia = scrollY; // a rolagem, um pouco atrasada: dá peso à coruja
+  let lugar = null; // o que o percurso.js respondeu neste quadro
+  let tomada = { x: 0, y: 0 }; // onde o cano sai do botão, na página
+  let placas = [];
+  const placar = document.getElementById('placar');
+  const entre = (v, a, b) => Math.max(a, Math.min(b, v));
 
   function alvoDoOlhar(agora) {
-    if (palco === 'abertura') {
+    if (lugar.tela === 'inicio' && lugar.passo < 0.3) {
       const p = ativas.find((o) => o.fase === 'entrada' || o.fase === 'saida');
-      if (p && cena) {
+      if (p) {
         const [x, y] = cena.naTela(cena.pontoDaRota(p.fase, p.s));
-        return [x, y];
+        return [x, y + lugar.topo];
       }
       if (ativas.length) return null;
     }
     if (agora - ponteiroEm < 4200) return ponteiro;
-    if (agora > vagoEm) { vago = [Math.random() * 1.7 - 0.95, Math.random() * 0.9 - 0.4]; vagoEm = agora + 1600 + Math.random() * 2600; }
+    if (agora > vagoEm) {
+      vago = [entre(lugar.olha[0] + Math.random() * 1.1 - 0.55, -1, 1), entre(lugar.olha[1] + Math.random() * 0.8 - 0.4, -1, 1)];
+      vagoEm = agora + 1600 + Math.random() * 2600;
+    }
     return undefined;
   }
 
+  // Põe a coruja no lugar que a rolagem pede, com o tamanho certo, e abre ou fecha as peças.
+  function posicionar(dt) {
+    const rolagem = scrollY;
+    macia = seguir(macia, rolagem, dt, 110);
+    if (Math.abs(macia - rolagem) < 0.4) macia = rolagem;
+    lugar = percurso.em(rolagem, macia, cena);
+    const naAbertura = lugar.tela === 'inicio';
+    const puxado = naAbertura ? percurso.suave(0, 0.42, lugar.passo) : 1;
+    cena.mirar(lugar.mira);
+    cena.recolher(puxado, tomada.x, tomada.y - rolagem - lugar.topo, !naAbertura);
+    cena.abrir(lugar.aberto, lugar.modo, pecas?.atualizar(lugar, dt, cena.ancora));
+    cena.chao(lugar.chao);
+    placas.forEach((no) => { no.style.opacity = 1 - percurso.suave(0, 0.16, naAbertura ? lugar.passo : 1); });
+    // O placar fica com a lista. Quando a página segue, ele some antes de passar na frente do rosto dela.
+    if (placar) placar.style.opacity = lugar.tela === 'contato' ? 0 : lugar.tela === 'projetos' ? 1 - percurso.suave(0, 0.2, lugar.passo) : 1;
+  }
+
   function desenhar(agora, dt) {
+    posicionar(dt);
+    const inteira = 1 - lugar.aberto;
     const alvo = alvoDoOlhar(agora);
-    const [fx, fy] = cena.naTela(cena.face);
-    let [ox, oy] = alvo ? [(alvo[0] - fx) / 420, (fy - alvo[1]) / 340] : alvo === null ? [0, -0.35] : vago;
+    const [fx, fy] = cena.olhos();
+    let [ox, oy] = alvo ? [(alvo[0] - fx) / 420, (fy + lugar.topo - alvo[1]) / 340] : alvo === null ? [0, -0.35] : lugar.aberto > 0.5 ? [vago[0] * 0.5, vago[1] * 0.5] : vago;
     const tamanho = Math.hypot(ox, oy);
     if (tamanho > 1) { ox /= tamanho; oy /= tamanho; }
     rosto.olhar[0] = seguir(rosto.olhar[0], ox, dt, 90);
     rosto.olhar[1] = seguir(rosto.olhar[1], oy, dt, 90);
-    pose.cabeca = seguir(pose.cabeca, ox * 0.52 - pose.corpo * 0.55, dt, 240);
+    pose.corpo = seguir(pose.corpo, ox * 0.08, dt, 500);
+    const corpo = lugar.corpo + pose.corpo * inteira;
+    pose.cabeca = seguir(pose.cabeca, ox * 0.52 - corpo * 0.55, dt, 240);
     pose.tomba = seguir(pose.tomba, -oy * 0.13, dt, 240);
-    pose.corpo = seguir(pose.corpo, (palco === 'abertura' ? -0.2 : 0) + ox * 0.08, dt, 500);
 
     // Pálpebras: pisca de vez em quando, a não ser que esteja mostrando uma forma.
     if (cara && agora > caraAte) cara = null;
@@ -256,7 +281,7 @@
     const volta = giroInteiro ? (1 - (1 - giroInteiro) ** 3) * Math.PI * 2 : 0;
     const naRegra = ativas.some((p) => p.fase === 'miolo');
     const noBico = ativas.some((p) => (p.fase === 'portaria' && p.t > 440 && p.tipo === 'novo') || (p.fase === 'miolo' && p.t < 260));
-    calor = seguir(calor, naRegra ? 1 : 0, dt, 140);
+    calor = seguir(calor, naRegra ? 1 : lugar.aberto * 0.5, dt, 140);
     bico = seguir(bico, noBico ? 1 : 0, dt, 60);
     engrenagem += (calor * 0.0052 + 0.00012) * dt;
 
@@ -268,8 +293,8 @@
       cena.modulo(i, p ? Math.sin(Math.min(1, p.t / 560) * Math.PI) : 0, p && p.t > 260 ? 'azul' : p ? 'ambar' : 'azul');
     }
     const respiro = Math.sin(agora / 1500) * 0.012;
-    espiando = seguir(espiando, palco === 'contato' && document.activeElement?.id === 'mensagem' ? 1 : 0, dt, 260);
-    cena.pose({ corpo: pose.corpo, cabeca: pose.cabeca + volta, tomba: pose.tomba, subida: respiro, altura: espiando * ESTICA });
+    // Aberta, a cabeça fica alinhada com o corpo: girar uma metade só espalharia as peças.
+    cena.pose({ corpo, cabeca: (pose.cabeca + volta) * inteira, tomba: pose.tomba * inteira, subida: respiro * inteira });
     cena.rosto(rosto);
     cena.pulsos(ativas.flatMap((p) => {
       const volta2 = p.tipo === 'negado' ? 'vermelho' : 'azul';
@@ -280,13 +305,12 @@
       return [];
     }));
     cena.ondas(ondas.map((o) => ({ cor: o.cor, raio: ((agora - o.inicio) / 1000) * 4.4 })));
-    if (ponteiro && palco === 'abertura') cena.ponteiro(ponteiro[0], ponteiro[1], Math.max(0, 1 - (agora - ponteiroEm) / 1600));
+    if (ponteiro) cena.ponteiro(ponteiro[0], ponteiro[1] - lugar.topo, Math.max(0, 1 - (agora - ponteiroEm) / 1600) * inteira);
     cena.desenhar();
   }
 
   // ---------- Relógio ----------
-  // Só anda com a coruja na tela ou com pedido a caminho.
-  const visiveis = { abertura: true, contato: false };
+  // Anda enquanto a aba está à vista.
   let quadro = 0;
   let anterior = 0;
   const tempos = [];
@@ -296,8 +320,8 @@
     const dt = Math.min(48, real);
     anterior = agora;
     if (ativas.length) { simular(dt); acompanhar(agora); }
-    if (cena && visiveis[palco]) { desenhar(agora, dt); aliviar(real); }
-    if (ativas.length || (cena && visiveis[palco])) acordar();
+    if (cena) { desenhar(agora, dt); aliviar(real); }
+    if (ativas.length || cena) acordar();
   }
   function acordar() {
     if (!quadro && !movimentoReduzido.matches && !document.hidden) quadro = requestAnimationFrame(passo);
@@ -317,57 +341,37 @@
 
   // ---------- Encaixe na página ----------
   let tela = null;
-  const relativo = (no, secao) => {
+  const relativo = (no) => {
     const a = no.getBoundingClientRect();
-    const s = secao.getBoundingClientRect();
+    const s = abertura.getBoundingClientRect();
     return { x: a.left - s.left, y: a.top - s.top, w: a.width, h: a.height };
   };
   function medir() {
     if (!cena) return;
-    const secao = palco === 'abertura' ? abertura : contato;
-    const [largura, altura] = [secao.clientWidth, secao.clientHeight];
+    const { largura, altura } = percurso.medir();
     const densidade = Math.min(devicePixelRatio || 1, 2, Math.sqrt(2.7e6 / (largura * altura))) * qualidade;
-    if (palco === 'contato') {
-      const c = relativo(document.getElementById('espia'), secao);
-      const k = Math.min(c.w / 2.25, c.h / (ESPIANDO + ESTICA));
-      cena.enquadrar({ largura, altura, densidade, inclinacao: 3, caixa: { x: c.x, y: altura - ESPIANDO * k, w: c.w, h: 3.78 * k } });
-      cena.desenhar(); // mudar o tamanho apaga a tela: redesenha antes de ela aparecer vazia
-      return;
-    }
-    const caixa = relativo(poleiro, secao);
-    const b = relativo(botao, secao);
-    const r = relativo(resposta, secao);
-    const fala = relativo(abertura.querySelector('.abertura__fala'), secao);
+    const caixa = relativo(poleiro);
+    const b = relativo(botao);
+    const r = relativo(resposta);
+    const fala = relativo(abertura.querySelector('.abertura__fala'));
     const empilhado = caixa.y > b.y + b.h - 4;
+    tomada = { x: b.x + b.w - 30, y: b.y + b.h / 2 + percurso.medidas.base };
     const m = cena.enquadrar({
       largura, altura, densidade, caixa, empilhado, limite: fala.x + fala.w,
       botao: { x: b.x + b.w - 30, y: b.y + b.h / 2 },
       visor: empilhado ? { x: r.x + 46, y: r.y + 10 } : { x: r.x + r.w - 6, y: r.y + r.h / 2 },
     });
     rotas = m.rotas;
-    [['placa-pedido', m.placaPedido, m.vaoPedido > 150], ['placa-resposta', m.placaResposta, m.vaoResposta > 170]].forEach(([id, [x, y], cabe]) => {
+    placas = [['placa-pedido', m.placaPedido, m.vaoPedido > 150], ['placa-resposta', m.placaResposta, m.vaoResposta > 170]].map(([id, [x, y], cabe]) => {
       const no = document.getElementById(id);
       no.hidden = empilhado || !cabe;
       no.style.left = `${x}px`;
       no.style.top = `${y}px`;
+      return no;
     });
-    cena.desenhar();
+    pecas?.medir();
+    desenhar(performance.now(), 0); // mudar o tamanho apaga a tela: redesenha antes de ela aparecer vazia
   }
-  function mudarPalco(novo) {
-    if (!cena || palco === novo) return;
-    palco = novo;
-    (novo === 'abertura' ? abertura : contato).prepend(tela);
-    medir();
-    acordar();
-  }
-
-  const olheiro = new IntersectionObserver((entradas) => {
-    entradas.forEach((e) => { visiveis[e.target === contato ? 'contato' : 'abertura'] = e.isIntersecting; });
-    if (visiveis.contato && !visiveis.abertura) mudarPalco('contato');
-    if (visiveis.abertura) mudarPalco('abertura');
-    acordar();
-  }, { rootMargin: '120px 0px' });
-  [abertura, contato].forEach((no) => no && olheiro.observe(no));
 
   // ---------- Carregar o 3D ----------
   // "?3d=sim" no endereço liga o 3D mesmo sem placa de vídeo, para testar.
@@ -389,39 +393,51 @@
   });
   const descansar = () => new Promise((pronto) => { setTimeout(pronto, 0); }); // deixa a página responder entre uma parte e outra
 
+  // Já reserva o espaço da coruja aberta, para a página não crescer depois que a pessoa começou a rolar.
+  const vaiLigar = temPlacaDeVideo();
+  raiz.classList.toggle('vai-3d', vaiLigar);
+  const desligar = () => { cena = null; tela?.remove(); raiz.classList.remove('com-3d', 'vai-3d'); pecas?.medir(); };
+
   async function ligar3d() {
-    if (cena || !temPlacaDeVideo()) return;
+    if (cena || !vaiLigar) return;
     try {
       await baixar('assets/js/vendor/three.js');
       await baixar('assets/js/coruja3d.js');
       await descansar();
-      const nova = criar('canvas', { classe: 'palco', 'aria-hidden': 'true' });
+      const nova = criar('canvas', { classe: 'palco__tela' });
       const pronta = await window.Coruja.criarCena3d(nova, { descansar });
       tela = nova;
       cena = pronta;
       cena.tema(estaEscuro() ? 'noite' : 'dia');
-      abertura.prepend(tela);
+      palco.append(tela);
+      raiz.classList.add('com-3d');
       medir();
-      desenhar(performance.now(), 16);
-      document.documentElement.classList.add('com-3d');
-      tela.addEventListener('webglcontextlost', () => { cena = null; tela.remove(); document.documentElement.classList.remove('com-3d'); });
-      const medida = new ResizeObserver(() => requestAnimationFrame(medir));
-      [abertura, botao, poleiro, contato].forEach((no) => no && medida.observe(no));
+      tela.addEventListener('webglcontextlost', desligar);
+      let marcado = 0;
+      const medida = new ResizeObserver(() => { cancelAnimationFrame(marcado); marcado = requestAnimationFrame(medir); });
+      [palco, botao, resposta, ...document.querySelectorAll('#conteudo > section, .vaga')].forEach((no) => medida.observe(no));
       acordar();
     } catch (erro) {
-      cena = null; // sem 3D: a foto da coruja continua no lugar
+      console.warn('A coruja em 3D não ligou, ficam as fotos.', erro);
+      desligar();
     }
   }
 
   // ---------- Eventos ----------
-  const anotarPonteiro = (secao) => (evento) => {
-    const s = secao.getBoundingClientRect();
-    ponteiro = [evento.clientX - s.left, evento.clientY - s.top];
-    ponteiroEm = performance.now();
-  };
-  abertura.addEventListener('pointermove', anotarPonteiro(abertura), { passive: true });
-  contato?.addEventListener('pointermove', anotarPonteiro(contato), { passive: true });
-  poleiro.addEventListener('click', () => { if (cena && !giroInteiro) { giroInteiro = 1; expressar('contente', 1300); espalhar('ambar'); } });
+  function olharPara(x, y, ms = 4200) { ponteiro = [x, y]; ponteiroEm = performance.now() - 4200 + ms; }
+  function espiar(no, ms = 1100) {
+    const r = no.getBoundingClientRect();
+    olharPara(r.left + r.width / 2, r.top + r.height / 2, ms);
+  }
+  addEventListener('pointermove', (evento) => olharPara(evento.clientX, evento.clientY), { passive: true });
+  // Quem anda pelo teclado também é seguido.
+  document.getElementById('conteudo').addEventListener('focusin', (evento) => { if (evento.target.matches(':focus-visible')) espiar(evento.target, 4200); });
+  document.querySelectorAll('.vaga').forEach((no) => no.addEventListener('click', () => {
+    if (!cena || giroInteiro || lugar.aberto > 0.1) return;
+    giroInteiro = 1;
+    expressar('contente', 1300);
+    espalhar('ambar');
+  }));
 
   comando.addEventListener('submit', (evento) => {
     evento.preventDefault();
@@ -437,13 +453,8 @@
     await new Promise((pronto) => { if (window.requestIdleCallback) requestIdleCallback(pronto, { timeout: 1500 }); else setTimeout(pronto, 300); });
     await ligar3d();
     // Uma demonstração sozinha, uma vez, para mostrar que a máquina anda.
-    if (!movimentoReduzido.matches) setTimeout(() => { if (numero === 1041 && visiveis.abertura && !document.hidden) enviar('novo'); }, 1300);
+    if (!movimentoReduzido.matches) setTimeout(() => { if (numero === 1041 && scrollY < innerHeight * 0.3 && !document.hidden) enviar('novo'); }, 1300);
   });
 
-  window.Coruja.maquina = {
-    enviar, ativas, expressar,
-    // Usado pelo contato: a coruja acompanha o ponto da tela onde a pessoa está escrevendo.
-    olharPara(x, y) { const s = contato.getBoundingClientRect(); ponteiro = [x - s.left, y - s.top]; ponteiroEm = performance.now(); },
-    get cena() { return cena; },
-  };
+  window.Coruja.maquina = { enviar, ativas, expressar, espalhar, olharPara, espiar, get cena() { return cena; }, get lugar() { return lugar; } };
 })();

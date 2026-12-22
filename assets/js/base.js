@@ -78,17 +78,17 @@
   }
 
   // Marca no menu a seção que está na tela.
-  const links = [...document.querySelectorAll('.topo__links a')];
-  const alvos = links.map((link) => document.querySelector(link.hash)).filter(Boolean);
-  if (alvos.length) {
+  const links = [...document.querySelectorAll('.topo__links a')].filter((link) => link.hash && link.pathname === location.pathname);
+  const alvos = new Map(links.map((link) => [document.getElementById(link.hash.slice(1))?.closest('section'), link]).filter(([alvo]) => alvo));
+  if (alvos.size) {
     const observador = new IntersectionObserver((entradas) => {
       entradas.forEach((entrada) => {
-        const link = links.find((item) => item.hash === `#${entrada.target.id}`);
+        const link = alvos.get(entrada.target);
         if (entrada.isIntersecting) link.setAttribute('aria-current', 'true');
         else link.removeAttribute('aria-current');
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
-    alvos.forEach((alvo) => observador.observe(alvo));
+    alvos.forEach((_, alvo) => observador.observe(alvo));
   }
 
   window.Coruja = { criar, guardar, movimentoReduzido, estaEscuro };

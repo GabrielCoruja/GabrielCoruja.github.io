@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Gabriel Dalseco, engenheiro de software</title>
-  <meta name="description" content="Gabriel Dalseco, engenheiro de software back-end com Java e Spring Boot. Aperte um botão e veja um pedido passar por dentro do sistema, depois experimente os projetos na própria página.">
+  <meta name="description" content="Gabriel Dalseco, engenheiro de software back-end com Java e Spring Boot. Aperte um botão, veja um pedido passar por dentro da coruja e depois tente quebrar os projetos.">
   <link rel="canonical" href="https://gabrielcoruja.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:url" content="https://gabrielcoruja.github.io/">
   <meta property="og:title" content="Eu cuido do que acontece depois do clique">
-  <meta property="og:description" content="Gabriel Dalseco, engenheiro de software back-end. Projetos que você experimenta na própria página.">
+  <meta property="og:description" content="Gabriel Dalseco, engenheiro de software back-end. Quatro projetos, quatro regras. Consegue furar alguma?">
   <meta property="og:image" content="https://gabrielcoruja.github.io/assets/img/compartilhar.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -79,10 +79,10 @@
       <button class="topo__menu" type="button" aria-expanded="false" aria-controls="navegacao">Menu</button>
       <nav class="topo__nav" id="navegacao" aria-label="Principal">
         <ul class="topo__links">
+          <li><a href="#quem-sou">Quem sou</a></li>
           <li><a href="#projetos">Projetos</a></li>
-          <li><a href="#trajetoria">Trajetória</a></li>
-          <li><a href="#primeiros-projetos">Primeiros projetos</a></li>
           <li><a href="#contato">Contato</a></li>
+          <li><a href="trajetoria/index.html">Trajetória</a></li>
         </ul>
         <fieldset class="leitura">
           <legend>Explicar para</legend>
@@ -98,7 +98,9 @@
     </div>
   </header>
 
-  <main id="conteudo">
+  <main class="percurso" id="conteudo">
+    <!-- O palco da coruja: fica atrás das quatro telas e acompanha a rolagem. -->
+    <div class="palco-trilho" aria-hidden="true"><div class="palco" id="palco"></div></div>
 
     <section class="abertura" id="inicio">
       <div class="miolo abertura__grade">
@@ -127,271 +129,74 @@
           <ol class="etapas" aria-hidden="true"><li>Permissão</li><li>Regra</li><li>Banco</li><li>Resposta</li></ol>
         </div>
 
-        <div class="poleiro" id="poleiro" role="img" aria-label="Uma coruja-robô de cerâmica branca, com olhos de LED e engrenagens à mostra no peito."></div>
+        <div class="vaga poleiro" id="poleiro" role="img" aria-label="Uma coruja-robô de cerâmica branca, com olhos de LED e engrenagens à mostra no peito."></div>
       </div>
       <span class="placa-cano placa-cano--sobe" id="placa-pedido" aria-hidden="true" hidden>pedido</span>
       <span class="placa-cano placa-cano--volta" id="placa-resposta" aria-hidden="true" hidden>resposta</span>
     </section>
 
-    <section class="faixa indice" id="projetos">
-      <div class="miolo">
-        <div class="indice__topo">
-          <h2 class="titulo">Quatro sistemas que conversam entre si</h2>
-          <div>
-            <p class="abre para-contrata">Uma locadora, uma oficina, uma loja e uma agenda de encontros, em torno do assunto de que eu mais gosto: carros. Cada sistema funciona sozinho. Quando algo acontece em um, ele manda um recado, e os outros fazem a parte deles. Todos estão no ar: é só abrir e usar.</p>
-            <p class="abre para-programa">Cada um com repositório, banco e deploy próprios. Nenhum chama a API do outro: eles publicam eventos no RabbitMQ, com outbox, consumidores idempotentes, três tentativas e fila de erros. Aqui os servidores e a fila são simulados no navegador. Com o Docker, sobe tudo de verdade.</p>
+    <section class="quem" id="quem" aria-labelledby="quem-titulo">
+      <span class="quem__marco" id="quem-sou"></span>
+      <div class="quem__preso" data-preso>
+        <svg class="fios" id="fios" aria-hidden="true"><g><path pathLength="1"/><circle r="5.5"/></g><g><path pathLength="1"/><circle r="5.5"/></g><g><path pathLength="1"/><circle r="5.5"/></g><g><path pathLength="1"/><circle r="5.5"/></g></svg>
+        <div class="miolo quem__grade">
+          <h2 class="titulo" id="quem-titulo">Engenheiro mecânico <span>que foi parar no <span class="junto">back-end</span></span></h2>
+          <div class="vaga quem__vaga" id="vaga-quem" role="img" aria-label="A mesma coruja, agora aberta: olhos, engrenagens, entrada dos canos e memória flutuam separados.">
+            <img class="foto foto--noite" src="assets/img/coruja-aberta-noite.webp" width="1600" height="1243" loading="lazy" alt=""><img class="foto foto--dia" src="assets/img/coruja-aberta-dia.webp" width="1600" height="1243" loading="lazy" alt="">
           </div>
-        </div>
-        <ul class="indice__lista">
-          <li><a href="#locadora" class="indice__item"><canvas class="indice__led" data-figura="carro" aria-hidden="true"></canvas><strong>Locadora</strong><span>Quem está com qual carro, visto de cima</span><small>Node.js, React, MySQL</small></a></li>
-          <li><a href="#oficina" class="indice__item"><canvas class="indice__led" data-figura="elevador" aria-hidden="true"></canvas><strong>Oficina</strong><span>Um elevador, doze gavetas e três crachás</span><small>Java, Angular, PostgreSQL</small></a></li>
-          <li><a href="#loja" class="indice__item"><canvas class="indice__led" data-figura="sacola" aria-hidden="true"></canvas><strong>Loja</strong><span>Um carro que se monta com o carrinho</span><small>Java, React, PostgreSQL</small></a></li>
-          <li><a href="#encontros" class="indice__item"><canvas class="indice__led" data-figura="bandeira" aria-hidden="true"></canvas><strong>Encontros</strong><span>Uma temporada em forma de circuito</span><small>Java, Angular, MySQL</small></a></li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="faixa faixa--funda projeto" id="central" aria-labelledby="central-nome">
-      <div class="miolo">
-        <div class="projeto__topo">
-          <h2 class="titulo" id="central-nome">Central da coruja</h2>
-          <div class="projeto__texto">
-            <p class="abre para-contrata">Todo recado passa por aqui. Se um sistema está desligado, o recado espera na fila e é entregue quando ele volta. Nenhuma venda se perde.</p>
-            <p class="abre para-programa">A central só escuta: recebe uma cópia de cada evento e mostra filas, tentativas e conversas inteiras pelo <code>correlationid</code>. No CI, nove cenas de ponta a ponta rodam com os quatro sistemas, os dois bancos e o RabbitMQ de verdade.</p>
-            <p class="projeto__links"><a href="https://gabrielcoruja.github.io/garagem-central/">Abrir em tela cheia</a> <a href="https://github.com/GabrielCoruja/garagem-central">Ver o código</a></p>
-          </div>
-        </div>
-        <p class="projeto__dica"><strong>Experimente:</strong> desligue a Oficina e venda uma peça. Depois ligue de novo e veja o recado seguir viagem.</p>
-        <div class="janela" data-nome="a central" data-titulo="Central da coruja">
-          <a class="janela__capa" href="https://gabrielcoruja.github.io/garagem-central/">
-            <picture>
-              <source media="(max-width: 899px)" srcset="assets/img/tela-central-celular.webp" width="780" height="1200">
-              <img src="assets/img/tela-central.webp" width="1980" height="1223" loading="lazy" alt="A coruja no centro, ligada por tubos a quatro sistemas. A Oficina está desligada, com quatro recados esperando no tubo.">
-            </picture>
-            <span class="botao botao--grande">Abrir a central</span>
-          </a>
+          <ul class="legendas" id="pecas">
+            <li data-peca="engrenagens"><h3>Engrenagens</h3><p>Me formei em Engenharia Mecânica.</p></li>
+            <li data-peca="olhos"><h3>Olhos</h3><p class="para-contrata">Dei aula na Trybe e ajudei a formar mais de 1.000 pessoas.</p><p class="para-programa">Trybe: APIs em Java e Node.js, e aulas para mais de 1.000 pessoas.</p></li>
+            <li data-peca="canos"><h3>Entrada dos canos</h3><p class="para-contrata">Na ONA, liguei ERP, Correios e DATASUS.</p><p class="para-programa">ONA: webhooks do ERP com idempotência e DATASUS por SOAP.</p></li>
+            <li data-peca="memoria"><h3>Memória</h3><p class="para-contrata">Java, Spring Boot e banco de dados rápido.</p><p class="para-programa">Java, Spring Boot, PostgreSQL e JOIN FETCH contra o N+1.</p></li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <section class="faixa faixa--ambar projeto" id="locadora" aria-labelledby="locadora-nome">
-      <div class="miolo">
-        <div class="projeto__topo">
-          <h2 class="titulo" id="locadora-nome">Locadora</h2>
-          <div class="projeto__texto">
-            <p class="abre para-contrata">Dez clássicos brasileiros convertidos para elétricos e um pátio visto de cima. Cada motorista sai com um carro por vez. Quem rodou demais volta direto para a revisão.</p>
-            <p class="abre para-programa">Node.js, TypeScript e Express 5 em camadas: o domínio não conhece Express, Sequelize nem RabbitMQ. As linhas do carro e do motorista ficam travadas durante o aluguel, e dois pedidos ao mesmo tempo não levam o mesmo carro. Tela em React.</p>
-            <p class="projeto__links"><a href="https://gabrielcoruja.github.io/garagem-locadora/">Abrir em tela cheia</a> <a href="https://github.com/GabrielCoruja/garagem-locadora">Ver o código</a></p>
-          </div>
+    <section class="desafios" id="projetos" aria-labelledby="desafios-titulo">
+      <div class="miolo desafios__grade">
+        <div class="desafios__fala">
+          <h2 class="titulo" id="desafios-titulo">Tente quebrar</h2>
+          <p class="abre" id="desafios-texto">Quatro projetos, quatro regras. Consegue furar alguma?</p>
+          <ul class="recados">
+            <li><a class="recado" data-desafio="loja" href="https://gabrielcoruja.github.io/garagem-loja/?desafio" target="_blank" rel="opener"><strong>Loja</strong><span class="recado__texto"><span class="recado__desafio"><span class="para-contrata">Compre duas vezes o último motor</span><span class="para-programa">Duas compras ao mesmo tempo, uma unidade em estoque</span></span><span class="recado__fim" hidden></span></span><svg class="recado__sai" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H5v14h14v-4M13 4h7v7M20 4l-9 9"/></svg><span class="so-leitor">Abre em outra aba</span></a></li>
+            <li><a class="recado" data-desafio="oficina" href="https://gabrielcoruja.github.io/garagem-oficina/?desafio" target="_blank" rel="opener"><strong>Oficina</strong><span class="recado__texto"><span class="recado__desafio"><span class="para-contrata">Reponha uma gaveta com o crachá do aprendiz</span><span class="para-programa">POST de reposição com o token de um USER</span></span><span class="recado__fim" hidden></span></span><svg class="recado__sai" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H5v14h14v-4M13 4h7v7M20 4l-9 9"/></svg><span class="so-leitor">Abre em outra aba</span></a></li>
+            <li><a class="recado" data-desafio="locadora" href="https://gabrielcoruja.github.io/garagem-locadora/?desafio" target="_blank" rel="opener"><strong>Locadora</strong><span class="recado__texto"><span class="recado__desafio"><span class="para-contrata">Saia com dois carros no mesmo nome</span><span class="para-programa">Dois aluguéis abertos para o mesmo motorista</span></span><span class="recado__fim" hidden></span></span><svg class="recado__sai" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H5v14h14v-4M13 4h7v7M20 4l-9 9"/></svg><span class="so-leitor">Abre em outra aba</span></a></li>
+            <li><a class="recado" data-desafio="encontros" href="https://gabrielcoruja.github.io/garagem-encontros/?desafio" target="_blank" rel="opener"><strong>Encontros</strong><span class="recado__texto"><span class="recado__desafio"><span class="para-contrata">Entre em um encontro lotado</span><span class="para-programa">A inscrição 25 em um encontro de 24 vagas</span></span><span class="recado__fim" hidden></span></span><svg class="recado__sai" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H5v14h14v-4M13 4h7v7M20 4l-9 9"/></svg><span class="so-leitor">Abre em outra aba</span></a></li>
+          </ul>
+          <p class="desafios__ponte"><span class="para-contrata">Os quatro conversam entre si. O último desafio é com todos ligados.</span><span class="para-programa">Os quatro só se falam por eventos no RabbitMQ. O último desafio é na fila.</span></p>
+          <a class="recado recado--final" data-desafio="central" href="https://gabrielcoruja.github.io/garagem-central/?desafio" target="_blank" rel="opener"><strong>Central</strong><span class="recado__texto"><span class="recado__desafio"><span class="para-contrata">Desligue a oficina no meio de uma venda e tente perder o pedido</span><span class="para-programa">Derrube o consumidor no meio da venda e tente perder o evento</span></span><span class="recado__fim" hidden></span></span><svg class="recado__sai" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H5v14h14v-4M13 4h7v7M20 4l-9 9"/></svg><span class="so-leitor">Abre em outra aba</span></a>
         </div>
-        <p class="projeto__dica"><strong>Experimente:</strong> entregue o Maverick para a Maria e devolva com mais de 440 km rodados. A Oficina chama o carro.</p>
-        <div class="janela" data-nome="a Locadora" data-titulo="Locadora">
-          <a class="janela__capa" href="https://gabrielcoruja.github.io/garagem-locadora/">
-            <picture>
-              <source media="(max-width: 899px)" srcset="assets/img/tela-locadora-celular.webp" width="780" height="1200">
-              <img src="assets/img/tela-locadora.webp" width="1980" height="1223" loading="lazy" alt="Pátio com dez vagas visto de cima e, ao lado, a ficha do Maverick com a lista de motoristas.">
-            </picture>
-            <span class="botao botao--grande">Abrir a Locadora</span>
-          </a>
+        <div class="desafios__coruja" data-preso>
+          <div class="vaga" id="vaga-projetos" role="img" aria-label="A coruja, inteira de novo, olhando para a lista de desafios."><img class="foto foto--noite" src="assets/img/coruja-noite.webp" width="900" height="1400" loading="lazy" alt=""><img class="foto foto--dia" src="assets/img/coruja-dia.webp" width="900" height="1400" loading="lazy" alt=""></div>
+          <div class="tela placar" id="placar">
+            <p aria-hidden="true"><span>coruja</span> <span class="led led--limpo" id="placar-led">0 x 0</span> <span>você</span></p>
+            <p class="so-leitor" id="placar-anuncio" role="status"></p>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="faixa faixa--noite projeto" id="oficina" aria-labelledby="oficina-nome">
-      <div class="miolo">
-        <div class="projeto__topo">
-          <h2 class="titulo" id="oficina-nome">Oficina</h2>
-          <div class="projeto__texto">
-            <p class="abre para-contrata">A dona das peças. Ela revisa os carros da Locadora e separa o que a Loja vende. Cada pessoa tem um crachá, e o crachá decide o que ela pode fazer.</p>
-            <p class="abre para-programa">Java 21, Spring Boot 4.2 e PostgreSQL, com login JWT e permissão por perfil. Um pedido é separado inteiro ou recusado inteiro, com as peças travadas sempre na mesma ordem, sem estoque negativo. Tela em Angular 21, sem Zone.js.</p>
-            <p class="projeto__links"><a href="https://gabrielcoruja.github.io/garagem-oficina/">Abrir em tela cheia</a> <a href="https://github.com/GabrielCoruja/garagem-oficina">Ver o código</a></p>
-          </div>
-        </div>
-        <p class="projeto__dica"><strong>Experimente:</strong> suba a Kombi, troque as três peças e libere o carro. Depois passe o crachá do Beto e tente repor uma gaveta.</p>
-        <div class="janela" data-nome="a Oficina" data-titulo="Oficina">
-          <a class="janela__capa" href="https://gabrielcoruja.github.io/garagem-oficina/">
-            <picture>
-              <source media="(max-width: 899px)" srcset="assets/img/tela-oficina-celular.webp" width="780" height="1200">
-              <img src="assets/img/tela-oficina.webp" width="1980" height="1223" loading="lazy" alt="Uma Kombi no elevador da oficina e doze gavetas de peças com contadores de LED.">
-            </picture>
-            <span class="botao botao--grande">Abrir a Oficina</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section class="faixa faixa--ceramica projeto" id="loja" aria-labelledby="loja-nome">
-      <div class="miolo">
-        <div class="projeto__topo">
-          <h2 class="titulo" id="loja-nome">Loja</h2>
-          <div class="projeto__texto">
-            <p class="abre para-contrata">O carro da vitrine começa vazio, e cada peça do carrinho voa para o lugar dela. O pedido é aceito na hora, e você acompanha enquanto a Oficina separa tudo.</p>
-            <p class="abre para-programa">Java 21, Spring Boot 4.2 e PostgreSQL. O <code>POST /orders</code> responde 202 e espera o evento da Oficina. O preço é calculado no servidor, a <code>Idempotency-Key</code> impede compra repetida e o pedido sem resposta vence em 10 minutos. Tela em React 19 com Redux Toolkit.</p>
-            <p class="projeto__links"><a href="https://gabrielcoruja.github.io/garagem-loja/">Abrir em tela cheia</a> <a href="https://github.com/GabrielCoruja/garagem-loja">Ver o código</a></p>
-          </div>
-        </div>
-        <p class="projeto__dica"><strong>Experimente:</strong> monte o carro inteiro e feche o pedido. Se a Oficina estiver ligada, as gavetas de lá baixam na mesma hora.</p>
-        <div class="janela" data-nome="a Loja" data-titulo="Loja">
-          <a class="janela__capa" href="https://gabrielcoruja.github.io/garagem-loja/">
-            <picture>
-              <source media="(max-width: 899px)" srcset="assets/img/tela-loja-celular.webp" width="780" height="1200">
-              <img src="assets/img/tela-loja.webp" width="1980" height="1223" loading="lazy" alt="Prateleira com peças e etiquetas de LED e, ao lado, um cupê completo com o carrinho cheio.">
-            </picture>
-            <span class="botao botao--grande">Abrir a Loja</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section class="faixa faixa--vidro projeto" id="encontros" aria-labelledby="encontros-nome">
-      <div class="miolo">
-        <div class="projeto__topo">
-          <h2 class="titulo" id="encontros-nome">Encontros</h2>
-          <div class="projeto__texto">
-            <p class="abre para-contrata">Track day, arrancada, passeio e exposição, na ordem do calendário e ao longo de uma pista. Quem não tem carro pode pedir um, e a Locadora responde.</p>
-            <p class="abre para-programa">Java 21, Spring Boot 4.2 e MySQL 8.4. A última vaga é disputada com a linha travada no banco, e uma resposta atrasada da Locadora não estraga uma inscrição cancelada. Tela em Angular 21.</p>
-            <p class="projeto__links"><a href="https://gabrielcoruja.github.io/garagem-encontros/">Abrir em tela cheia</a> <a href="https://github.com/GabrielCoruja/garagem-encontros">Ver o código</a></p>
-          </div>
-        </div>
-        <p class="projeto__dica"><strong>Experimente:</strong> aperte Quero ir e peça um cupê. O carro aparece na credencial quando a Locadora responde.</p>
-        <div class="janela" data-nome="os Encontros" data-titulo="Encontros">
-          <a class="janela__capa" href="https://gabrielcoruja.github.io/garagem-encontros/">
-            <picture>
-              <source media="(max-width: 899px)" srcset="assets/img/tela-encontros-celular.webp" width="780" height="1200">
-              <img src="assets/img/tela-encontros.webp" width="1980" height="1223" loading="lazy" alt="Um circuito com seis paradas e, no centro, um painel de LED anunciando o track day de verão.">
-            </picture>
-            <span class="botao botao--grande">Abrir os Encontros</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section class="faixa trajetoria" id="trajetoria">
-      <div class="miolo">
-        <div class="projeto__topo">
-          <h2 class="titulo">Da engenharia mecânica ao back-end</h2>
-          <p class="abre">Me formei em Engenharia Mecânica, migrei para a tecnologia em 2019 e trabalho com desenvolvimento há mais de seis anos. Gosto de problemas de integração, de banco de dados lento e de código que outra pessoa consegue manter. Fora do trabalho: futebol, corrida, games e automação industrial.</p>
-        </div>
-
-        <div class="usos">
-          <p><strong>Escolha uma tecnologia</strong> e veja onde eu usei.</p>
-          <div class="usos__lista" id="tecnologias" role="group" aria-label="Tecnologias"></div>
-          <p class="usos__resposta" id="tecnologia-resposta" aria-live="polite">Também conheço MongoDB, Linux, HTML e CSS.</p>
-        </div>
-
-        <div class="tempo" id="tempo" aria-hidden="true">
-          <div class="tempo__anos"><span style="--de:2014">2014</span><span style="--de:2015">2015</span><span style="--de:2016">2016</span><span style="--de:2017">2017</span><span style="--de:2018">2018</span><span style="--de:2019">2019</span><span style="--de:2020">2020</span><span style="--de:2021">2021</span><span style="--de:2022">2022</span><span style="--de:2023">2023</span><span style="--de:2024">2024</span><span style="--de:2025">2025</span><span style="--de:2026">2026</span></div>
-          <div class="tempo__trilho tempo__trilho--estudo">
-            <span class="trecho" style="--de:2014;--ate:2019" data-onde="mecanica">Engenharia Mecânica</span>
-            <span class="trecho" style="--de:2019;--ate:2021" data-onde="curso">Desenvolvimento de Software</span>
-            <span class="trecho" style="--de:2022;--ate:2024" data-onde="pos">Arquitetura de Software</span>
-          </div>
-          <div class="tempo__trilho tempo__trilho--trabalho">
-            <span class="trecho" style="--de:2020.75;--ate:2025" data-onde="trybe">Trybe</span>
-            <span class="trecho" style="--de:2025;--ate:2026.5" data-onde="ona">ONA</span>
-            <span class="trecho trecho--aberto" style="--de:2026.667" data-onde="mantris">Mantris</span>
-          </div>
-        </div>
-
-        <div class="cargos">
-          <article class="cargo" data-onde="mantris">
-            <p class="cargo__periodo">set/2026 até hoje</p>
-            <h3 class="subtitulo">Engenheiro de Software</h3>
-            <p class="cargo__lugar">Mantris</p>
-            <p>Desenvolvimento de software em time remoto.</p>
-          </article>
-          <article class="cargo" data-onde="ona">
-            <p class="cargo__periodo">jan/2025 a jun/2026</p>
-            <h3 class="subtitulo">Software Engineer</h3>
-            <p class="cargo__lugar">Organização Nacional de Acreditação (ONA)</p>
-            <p class="para-contrata">Construí APIs e liguei o sistema da ONA ao ERP OMIE, aos Correios e ao DATASUS. Cuidei das permissões por perfil, dos envios e arquivos na AWS e das consultas que demoravam no banco.</p>
-            <p class="para-programa">APIs REST com Java e Spring Boot, Spring Security com perfis dinâmicos, webhooks do OMIE com validação de assinatura e idempotência, Correios e DATASUS (SOAP), AWS (SES, S3, CloudWatch), otimização de consultas em PostgreSQL e CI/CD com Azure Pipelines.</p>
-          </article>
-          <article class="cargo" data-onde="trybe">
-            <p class="cargo__periodo">out/2020 a dez/2024</p>
-            <h3 class="subtitulo">Backend Developer e Professor de Programação</h3>
-            <p class="cargo__lugar">Trybe</p>
-            <p class="para-contrata">Desenvolvi APIs e dei aula ao mesmo tempo. Ajudei a formar mais de 1.000 pessoas em desenvolvimento web, do banco de dados à tela.</p>
-            <p class="para-programa">APIs com Java, Spring Boot e Node.js, CI/CD e mentoria técnica. Aulas de Node.js, MySQL, React e Redux para mais de 1.000 pessoas.</p>
-          </article>
-        </div>
-
-        <figure class="tela n1" id="n1">
-          <figcaption>
-            <strong class="subtitulo">A tela lenta que ninguém entende: o problema N+1</strong>
-            <p class="para-contrata">Uma tela simples pode ir ao banco dezenas de vezes sem ninguém perceber. Quanto mais itens, mais lenta. Achar e corrigir isso é parte do meu trabalho.</p>
-            <p class="para-programa">Uma consulta para a lista e mais uma por item em cada relação LAZY. Com <code>JOIN FETCH</code> ou <code>@EntityGraph</code>, uma só traz tudo.</p>
-            <div class="n1__regua"><label for="n1-itens">Itens na tela</label> <output class="led" id="n1-valor" for="n1-itens">40</output></div>
-            <input type="range" id="n1-itens" min="1" max="150" value="40">
-          </figcaption>
-          <div class="n1__casos">
-            <div class="n1__caso"><p><span>Do jeito distraído</span> <strong id="n1-ruim">41 idas ao banco</strong></p><div class="n1__idas n1__idas--ruim" id="n1-idas"></div></div>
-            <div class="n1__caso"><p><span>Com a consulta reescrita</span> <strong>1 ida ao banco</strong></p><div class="n1__idas"><i></i></div></div>
-          </div>
-        </figure>
-
-        <div class="formacao">
-          <h3 class="subtitulo">Formação</h3>
-          <dl>
-            <div data-onde="pos"><dt>Pós-graduação em Arquitetura de Software Distribuído</dt><dd>PUC Minas, 2022 a 2023</dd></div>
-            <div data-onde="curso"><dt>Desenvolvimento de Software</dt><dd>Trybe, 2019 a 2020</dd></div>
-            <div data-onde="mecanica"><dt>Engenharia Mecânica</dt><dd>Centro Universitário de Belo Horizonte, 2014 a 2018</dd></div>
-          </dl>
-        </div>
-      </div>
-    </section>
-
-    <section class="faixa faixa--funda primeiros" id="primeiros-projetos">
-      <div class="miolo primeiros__topo">
-        <div>
-          <h2 class="titulo">Onde tudo começou</h2>
-          <p class="abre">Meus sete primeiros projetos, de 2019 e 2020, feitos só com HTML, CSS e JavaScript. Dei um trato no visual em 2026, e todos continuam funcionando.</p>
-        </div>
-        <div class="primeiros__setas">
-          <button class="botao botao--ceramica" type="button" data-rolar="-1" aria-label="Projetos anteriores"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
-          <button class="botao botao--ceramica" type="button" data-rolar="1" aria-label="Próximos projetos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
-        </div>
-      </div>
-      <ul class="esteira" id="esteira" tabindex="0" aria-label="Primeiros projetos">
-        <li><a href="projetos/project-pixel-art/index.html"><img src="assets/img/primeiro-pixel.webp" width="720" height="540" loading="lazy" alt="Uma coruja desenhada em pixels em um quadro de 15 por 15."><strong>Pixel Art</strong><span>Desenhe quadrinho por quadrinho e baixe a imagem.</span></a></li>
-        <li><a href="projetos/project-color-guess/index.html"><img src="assets/img/primeiro-cor.webp" width="720" height="540" loading="lazy" alt="Seis bolas coloridas e um código de cor para adivinhar."><strong>Adivinhe a Cor</strong><span>Um jogo de descobrir a cor pelo código RGB.</span></a></li>
-        <li><a href="projetos/project-todo-list/index.html"><img src="assets/img/primeiro-tarefas.webp" width="720" height="540" loading="lazy" alt="Uma lista com cinco tarefas, duas delas concluídas."><strong>Lista de Tarefas</strong><span>Com filtros, ordem e salvamento no navegador.</span></a></li>
-        <li><a href="projetos/meme-generator-project/index.html"><img src="assets/img/primeiro-memes.webp" width="720" height="540" loading="lazy" alt="Um meme com uma coruja e a frase quando o código compila de primeira."><strong>Gerador de Memes</strong><span>Envie uma imagem, escreva e baixe o meme.</span></a></li>
-        <li><a href="projetos/project-mystery-letter/index.html"><img src="assets/img/primeiro-carta.webp" width="720" height="540" loading="lazy" alt="Uma frase montada com recortes de revista."><strong>Carta Misteriosa</strong><span>Transforma uma frase em recortes de revista.</span></a></li>
-        <li><a href="projetos/coruja-social/index.html"><img src="assets/img/primeiro-social.webp" width="720" height="540" loading="lazy" alt="Página de entrada de uma rede social fictícia chamada Coruja Social."><strong>Coruja Social</strong><span>Entrada e cadastro com validação.</span></a></li>
-        <li><a href="projetos/projetos-html-css/html-css/index.html"><img src="assets/img/primeiro-galo.webp" width="720" height="540" loading="lazy" alt="Página de fã do Clube Atlético Mineiro, em preto e branco."><strong>Galo Forte e Vingador</strong><span>A primeira página que fiz, só HTML e CSS.</span></a></li>
-      </ul>
-    </section>
-
-    <section class="faixa contato" id="contato">
+    <section class="contato" id="contato" aria-labelledby="contato-titulo">
       <div class="miolo contato__grade">
         <div class="contato__fala">
-          <h2 class="titulo">Quer falar comigo?</h2>
-          <p class="abre">Tecnologia, oportunidades ou um bom café em Belo Horizonte. Escreva aqui e a mensagem abre pronta no seu <span class="junto">e-mail</span>.</p>
+          <h2 class="titulo" id="contato-titulo">Quer um sistema <span>difícil de quebrar?</span></h2>
+          <p class="abre">Me chama. Respondo por e-mail ou pelo LinkedIn.</p>
+          <p class="contato__acoes"><a class="botao botao--grande" id="falar" href="mailto:gabridal96@gmail.com?subject=Contato%20pelo%20site">Falar com o Gabriel</a></p>
           <ul class="contato__links">
             <li><a href="https://www.linkedin.com/in/gabrieldalseco/">LinkedIn</a></li>
             <li><a href="https://github.com/GabrielCoruja">GitHub</a></li>
-            <li><a href="mailto:gabridal96@gmail.com">gabridal96@gmail.com</a></li>
+            <li><button type="button" id="copiar-email" title="Copiar o endereço">gabridal96@gmail.com</button></li>
           </ul>
-        </div>
-        <form class="contato__carta" id="carta" action="mailto:gabridal96@gmail.com" method="get">
-          <div class="contato__comecos" role="group" aria-label="Começar a mensagem com">
-            <button type="button" data-comeco="Oi, Gabriel! Tenho uma oportunidade para conversar com você: ">Uma oportunidade</button>
-            <button type="button" data-comeco="Oi, Gabriel! Quero trocar uma ideia sobre este assunto: ">Uma ideia</button>
-            <button type="button" data-comeco="Oi, Gabriel! Vamos tomar um café? Posso ">Um café</button>
-          </div>
-          <label class="so-leitor" for="mensagem">Sua mensagem</label>
-          <textarea class="tela" id="mensagem" name="body" rows="6" placeholder="Oi, Gabriel!"></textarea>
-          <div class="contato__acoes">
-            <button class="botao" type="submit">Abrir no meu e-mail</button>
-            <button class="botao botao--ceramica" type="button" id="copiar-email">Copiar endereço</button>
-          </div>
           <p class="contato__aviso" id="contato-aviso" role="status"></p>
-        </form>
-        <div class="contato__coruja" aria-hidden="true"><div class="espia" id="espia"></div></div>
+          <p class="contato__mais"><a href="trajetoria/index.html">Trajetória completa e primeiros projetos</a> ficam em uma página à parte.</p>
+        </div>
+        <div class="contato__coruja" data-preso>
+          <div class="vaga" id="vaga-contato" role="img" aria-label="A coruja de frente, no poleiro."><img class="foto foto--noite" src="assets/img/coruja-noite.webp" width="900" height="1400" loading="lazy" alt=""><img class="foto foto--dia" src="assets/img/coruja-dia.webp" width="900" height="1400" loading="lazy" alt=""></div>
+        </div>
       </div>
     </section>
-
   </main>
 
   <footer class="rodape">
@@ -402,10 +207,10 @@
   </footer>
 
   <script src="assets/js/base.js" defer></script>
-  <script src="assets/js/pontos.js" defer></script>
+  <script src="assets/js/percurso.js" defer></script>
+  <script src="assets/js/pecas.js" defer></script>
   <script src="assets/js/maquina.js" defer></script>
-  <script src="assets/js/janelas.js" defer></script>
-  <script src="assets/js/trajetoria.js" defer></script>
+  <script src="assets/js/desafios.js" defer></script>
   <script src="assets/js/contato.js" defer></script>
 </body>
 </html>

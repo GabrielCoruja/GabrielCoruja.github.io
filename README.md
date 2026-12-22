@@ -6,24 +6,35 @@ Meu portfólio, publicado pelo GitHub Pages em **https://gabrielcoruja.github.io
 
 Feito com **HTML, CSS e JavaScript**, sem framework e sem etapa de build. A única biblioteca é o [three.js](https://threejs.org/), que desenha a coruja em 3D.
 
-## O que dá para fazer na página
+## O que tem na página
 
-| Parte | O que acontece |
+A coruja acompanha a página inteira. São quatro telas, e em cada uma ela está de um jeito:
+
+| Tela | O que acontece |
 | :-- | :-- |
-| Abertura | Um botão manda um pedido para dentro da coruja, que confere a permissão, aplica a regra, grava e devolve a resposta. Dá para testar sem permissão, com pedido repetido e enchendo a fila. Um clique na coruja faz a cabeça dar a volta |
-| Garagem Coruja | Cinco janelas com os sistemas de verdade. Cada uma começa como uma foto e liga no lugar, e o que acontece em uma aparece nas outras: a peça comprada na Loja sai da gaveta da Oficina |
-| Trajetória | Linha do tempo em escala e onde cada tecnologia foi usada |
-| Contato | A coruja espia e acompanha o que a pessoa escreve |
+| Abertura | Um botão manda um pedido para dentro da coruja, que confere a permissão, aplica a regra, grava e devolve a resposta. Dá para testar sem permissão, com pedido repetido e enchendo a fila |
+| Quem sou | Conforme a página rola, ela se abre em peças, e cada peça conta um pedaço da minha história |
+| Tente quebrar | Quatro projetos, quatro regras e um último desafio com todos ligados. Cada um abre em outra aba, no ponto certo para tentar furar a regra, e o placar daqui muda quando a pessoa volta |
+| Contato | Ela se fecha, e a página termina |
 
-O seletor **Explicar para** troca os textos da página inteira entre "quem contrata" e "quem programa".
+A trajetória completa, os projetos por dentro e os meus primeiros projetos ficam em [`trajetoria/`](trajetoria/index.html). O seletor **Explicar para** troca os textos entre "quem contrata" e "quem programa".
 
-Os quatro projetos conversam por mensagens no RabbitMQ e ficam em repositórios próprios, reunidos no [garagem-central](https://github.com/GabrielCoruja/garagem-central). Aqui eles rodam em modo demonstração, com os servidores simulados no navegador. Quem liga cada janela é o [`assets/js/janelas.js`](assets/js/janelas.js).
+### Como o desafio funciona
+
+O link leva `?desafio` no endereço. O projeto recomeça do zero, só na memória daquela aba, e um juiz assiste às respostas da API: quando a regra segura (ou cai), ele anota o resultado no navegador, na chave `coruja-desafios`. O [`assets/js/desafios.js`](assets/js/desafios.js) lê essa chave e muda o placar. Os textos e o juiz de cada desafio ficam no [garagem-central](https://github.com/GabrielCoruja/garagem-central), em `ui/dares.js`.
 
 ## A coruja em 3D
 
-Nada nela é modelo pronto. Casca, visor, engrenagens e canos são calculados em [`assets/js/coruja3d.js`](assets/js/coruja3d.js), e cada olho tem 460 pontos na espiral do girassol. Quem decide o que acontece com cada pedido é o [`assets/js/maquina.js`](assets/js/maquina.js).
+Nada nela é modelo pronto. Casca, visor, engrenagens e canos são calculados em [`assets/js/coruja3d.js`](assets/js/coruja3d.js), e cada olho tem 460 pontos na espiral do girassol.
 
-O 3D só é baixado depois que a página abriu, e só em aparelhos com placa de vídeo. Nos outros casos (economia de dados, movimento reduzido, máquina sem placa de vídeo) fica uma foto da coruja, e a tela de resposta funciona igual. Se o aparelho não der conta, o desenho perde resolução até ficar fluido.
+| Arquivo | O que faz |
+| :-- | :-- |
+| [`coruja3d.js`](assets/js/coruja3d.js) | Desenha a coruja, os canos e o piso, e sabe abrir e fechar as peças |
+| [`percurso.js`](assets/js/percurso.js) | Calcula, para cada ponto da rolagem, onde ela fica, para que lado se vira e o quanto está aberta |
+| [`maquina.js`](assets/js/maquina.js) | Decide o que acontece com cada pedido e move a coruja, quadro a quadro |
+| [`pecas.js`](assets/js/pecas.js) | Mostra as legendas da coruja aberta e liga cada uma à sua peça |
+
+O 3D só é baixado depois que a página abriu, e só em aparelhos com placa de vídeo. Nos outros casos (economia de dados, movimento reduzido, máquina sem placa de vídeo) ficam as fotos da coruja, e o resto da página funciona igual. Se o aparelho não der conta, o desenho perde resolução até ficar fluido.
 
 - `?3d=sim` no endereço liga o 3D mesmo sem placa de vídeo, para testar.
 - `assets/js/vendor/three.js` tem só as classes usadas. Para gerar de novo, veja [`ferramentas/empacotar-three.mjs`](ferramentas/empacotar-three.mjs).
@@ -43,8 +54,9 @@ As cores, os tipos e as peças ficam em [`ninho/ninho.css`](ninho/ninho.css), co
 index.html            página principal
 404.html              página não encontrada
 ninho/                sistema de design e guia
-assets/site.css       estilos só do portfólio
-assets/js/            a máquina da abertura, as janelas dos projetos e a trajetória
+trajetoria/           onde trabalhei, os projetos por dentro e os primeiros projetos
+assets/site.css       estilos da página principal (trajetoria.css, os da trajetória)
+assets/js/            a coruja, o percurso, o placar e a trajetória
 assets/js/vendor/     three.js (licença MIT)
 assets/fonts/         Saira, Hubot Sans, Mona Sans, Doto e B612 Mono (licença OFL)
 ferramentas/          script que empacota o three.js

@@ -7,11 +7,11 @@
   // ---------- Tecnologias ----------
   const LUGARES = { trybe: 'na Trybe', ona: 'na ONA' };
   const PROJETOS = {
-    locadora: ['na', 'Locadora', '#locadora'],
-    oficina: ['na', 'Oficina', '#oficina'],
-    loja: ['na', 'Loja', '#loja'],
-    encontros: ['nos', 'Encontros', '#encontros'],
-    central: ['na', 'Central da coruja', '#central'],
+    locadora: ['na', 'Locadora', 'https://gabrielcoruja.github.io/garagem-locadora/'],
+    oficina: ['na', 'Oficina', 'https://gabrielcoruja.github.io/garagem-oficina/'],
+    loja: ['na', 'Loja', 'https://gabrielcoruja.github.io/garagem-loja/'],
+    encontros: ['nos', 'Encontros', 'https://gabrielcoruja.github.io/garagem-encontros/'],
+    central: ['na', 'Central da coruja', 'https://gabrielcoruja.github.io/garagem-central/'],
     obras: ['em', 'Obras Ambientais', 'https://github.com/GabrielCoruja/gerenciamento-obras-ambientais'],
   };
   const JAVA = ['oficina', 'loja', 'encontros'];

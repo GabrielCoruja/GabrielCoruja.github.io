@@ -1,0 +1,109 @@
+/* Página da trajetória. A base vem de ninho/ninho.css e de site.css. */
+
+@layer pagina {
+
+  .trajetoria { padding-top: clamp(28px, 5vw, 72px); }
+
+  /* ---------- Trajetória ---------- */
+  .usos { margin-top: clamp(30px, 3.6vw, 52px); display: grid; gap: 10px; }
+  .usos__lista { display: flex; flex-wrap: wrap; gap: 0 22px; }
+  .usos__lista button { min-height: 44px; padding: 6px 0; border: 0; background: linear-gradient(var(--ambar), var(--ambar)) 0 calc(100% - 7px) / 0 2.5px no-repeat; font-weight: 550; cursor: pointer; transition: background-size .2s; }
+  .usos__lista button:hover { background-size: 40% 2.5px; }
+  .usos__lista button[aria-pressed="true"] { background-size: 100% 2.5px; }
+  .usos__resposta { min-height: 1.55em; font-size: 1.125rem; }
+  .usos__resposta a { font-weight: 600; }
+
+  .tempo { --de: 2014; position: relative; margin-top: 26px; padding-bottom: 6px; }
+  .tempo > div { position: relative; }
+  .tempo__anos { height: 30px; font: 600 .9375rem/1 var(--fonte-titulo); color: var(--tinta-2); }
+  .tempo__anos span, .trecho { position: absolute; left: calc((var(--de) - 2014) / 14 * 100%); }
+  .tempo__anos span::after { content: ""; position: absolute; left: 0; top: 24px; width: 1.5px; height: 166px; background: var(--linha); }
+  .tempo__trilho { height: 62px; margin-top: 14px; }
+  .tempo__trilho::before { content: ""; position: absolute; top: 29px; height: 4px; border-radius: 2px; background: var(--linha); left: 0; }
+  .tempo__trilho--estudo::before { right: calc(4 / 14 * 100%); }
+  .tempo__trilho--trabalho::before { left: calc(6.75 / 14 * 100%); right: calc((100% - 100vw) / 2); }
+  .trecho {
+    z-index: 1; top: 0; display: flex; align-items: center; height: 62px; width: calc((var(--ate) - var(--de)) / 14 * 100% - 6px); padding: 0 22px;
+    color: #0a0f28; font: 600 1.3125rem/1.12 var(--fonte-titulo); letter-spacing: -.02em; border-radius: 31px;
+    background: linear-gradient(rgb(255 255 255 / .42), rgb(255 255 255 / 0) 24%), var(--cor); box-shadow: 0 0 34px -6px var(--cor); transition: background-color .2s, color .2s, box-shadow .2s;
+  }
+  .tempo__trilho--estudo .trecho { --cor: #7db1ff; padding-inline: 18px 12px; font-size: .9063rem; }
+  .tempo__trilho--trabalho .trecho { --cor: var(--ambar); }
+  .trecho--aberto { width: auto; right: calc((100% - 100vw) / 2); border-radius: 31px 0 0 31px; }
+  [data-filtrando] .trecho:not([data-aceso]) { --cor: var(--placa); color: var(--tinta-2); box-shadow: none; background: var(--cor); }
+
+  .cargos { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 4fr); gap: 36px 44px; margin-top: 40px; }
+  .cargo { display: grid; gap: 8px; align-content: start; transition: opacity .15s; }
+  .cargo__periodo { color: var(--tinta-2); font-size: .9688rem; }
+  .cargo__lugar { font-weight: 600; padding-bottom: 4px; }
+  [data-filtrando] .cargo:not([data-aceso]), [data-filtrando] .formacao dl > div:not([data-aceso]) { opacity: .42; }
+
+  .n1 { margin-top: 56px; padding: clamp(22px, 3vw, 42px) clamp(20px, 3.4vw, 48px); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 28px 64px; }
+  .n1 figcaption { display: grid; gap: 14px; align-content: start; }
+  .n1 .subtitulo { font-family: var(--fonte-titulo); font-weight: 600; color: #f3f6ff; }
+  .n1__casos { display: grid; gap: 26px; align-content: start; }
+  .n1__regua { display: flex; justify-content: space-between; align-items: center; font-weight: 600; }
+  .n1 input { appearance: none; width: 100%; height: 36px; margin: 0; background: none; cursor: grab; }
+  .n1 input::-webkit-slider-runnable-track { height: 12px; border-radius: 6px; background: linear-gradient(rgb(255 255 255 / .3) 0 1.5px, transparent 0) 0 2.5px no-repeat, #1c2550; }
+  .n1 input::-moz-range-track { height: 12px; border-radius: 6px; background: #1c2550; }
+  .n1 input::-webkit-slider-thumb { appearance: none; width: 48px; height: 28px; margin-top: -8px; border-radius: 14px; background: var(--ambar); border: 0; box-shadow: inset 0 1.5px 0 rgb(255 255 255 / .6), inset 0 -3px 0 var(--ambar-2), 0 0 22px rgb(255 165 31 / .5); }
+  .n1 input::-moz-range-thumb { width: 48px; height: 28px; border-radius: 14px; background: var(--ambar); border: 0; box-shadow: inset 0 1.5px 0 rgb(255 255 255 / .6), inset 0 -3px 0 var(--ambar-2), 0 0 22px rgb(255 165 31 / .5); }
+  .n1 input:focus-visible { outline: 3px solid #fff; outline-offset: 3px; border-radius: 12px; }
+  .n1__caso { display: grid; gap: 10px; }
+  .n1__caso p { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; }
+  .n1__idas { display: flex; flex-wrap: wrap; align-content: start; gap: 5px; }
+  .n1__idas i { width: 11px; height: 11px; border-radius: 50%; background: #5c9dff; box-shadow: 0 0 9px rgb(92 157 255 / .6); }
+  .n1__idas--ruim { min-height: 96px; }
+  .n1__idas--ruim i { background: #ff5a3c; box-shadow: 0 0 9px rgb(255 80 50 / .5); }
+
+  .formacao { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 16px 44px; margin-top: 56px; padding-top: 30px; border-top: 1.5px solid var(--linha); }
+  .formacao dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 36px; }
+  .formacao dt { font-weight: 600; line-height: 1.35; }
+  .formacao dd { color: var(--tinta-2); font-size: .9688rem; margin-top: 3px; }
+
+  @media (max-width: 980px) {
+    .tempo { display: none; }
+    .cargos { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 34px; }
+    .cargo { position: relative; padding: 0 0 40px 36px; }
+    .cargo::before { content: ""; position: absolute; left: 0; top: 2px; bottom: 8px; width: 12px; border-radius: 6px; background: linear-gradient(90deg, rgb(255 255 255 / .5), transparent 50%), var(--ambar); box-shadow: 0 0 22px -2px rgb(255 165 31 / .6); }
+    .n1 { grid-template-columns: minmax(0, 1fr); margin-top: 12px; }
+    .formacao { grid-template-columns: minmax(0, 1fr); margin-top: 44px; }
+    .formacao dl { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  /* ---------- Os projetos por dentro ---------- */
+  .sistemas__lista { margin-top: clamp(26px, 3.4vw, 50px); border-top: 1.5px solid var(--linha); }
+  .sistema { display: grid; grid-template-columns: 66px minmax(0, 2.4fr) minmax(0, 4.6fr) minmax(0, 3.6fr) auto; gap: 4px 28px; align-items: center; padding: 16px 0; border-bottom: 1.5px solid var(--linha); }
+  .sistema__led { display: block; width: 66px; height: 66px; padding: 6px; border-radius: 16px; background: var(--vidro); box-shadow: inset 0 0 0 1px var(--vidro-linha); }
+  .sistema h3 { font-size: clamp(1.25rem, 1.9vw, 1.7rem); }
+  .sistema h3 a { display: inline-block; padding-block: 10px; }
+  .sistema__pilha { font-size: .9375rem; color: var(--tinta-2); }
+  .sistema > a { font-weight: 600; padding-block: 10px; }
+  @media (max-width: 980px) {
+    .sistema { grid-template-columns: 58px minmax(0, 1fr) auto; gap: 2px 16px; }
+    .sistema__led { width: 58px; height: 58px; padding: 5px; border-radius: 14px; }
+    .sistema > p { grid-column: 2 / -1; }
+    .sistema > a { grid-area: 1 / 3; }
+  }
+
+  /* ---------- Primeiros projetos ---------- */
+  .primeiros__topo { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px 48px; }
+  .primeiros .abre { margin-top: 16px; }
+  .primeiros__setas { display: flex; gap: 12px; }
+  .primeiros__setas .botao { width: 58px; min-height: 58px; padding: 0; }
+  .primeiros__setas svg { width: 24px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .esteira {
+    display: flex; gap: 24px; margin-top: 38px; padding: 6px max(var(--margem), (100% - var(--largura)) / 2) 14px;
+    overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: max(var(--margem), (100% - var(--largura)) / 2); scrollbar-width: none;
+  }
+  .esteira::-webkit-scrollbar { display: none; }
+  .esteira:focus-visible { outline-offset: -4px; }
+  .esteira li { flex: none; width: min(80vw, 360px); scroll-snap-align: start; }
+  .esteira a { display: grid; gap: 3px; text-decoration: none; border-radius: 18px; }
+  .esteira img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; background: var(--placa); border-radius: 18px; box-shadow: 0 0 0 0 var(--ambar); transition: box-shadow .15s; }
+  .esteira a:hover img { box-shadow: 0 0 0 3px var(--ambar); }
+  .esteira strong { margin-top: 14px; font: 600 1.25rem/1.2 var(--fonte-titulo); letter-spacing: -.02em; }
+  .esteira span { line-height: 1.4; color: var(--tinta-2); }
+
+  .chamada__linha { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 48px; }
+}
