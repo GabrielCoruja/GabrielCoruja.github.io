@@ -56,6 +56,7 @@ const STYLE = `
   .note { font: 600 1.25rem/1.3 var(--fonte-titulo); letter-spacing: -.012em; color: #7db6ff; }
   [data-face="cross"] .note { color: #ff9d89; }
   .why { margin-top: 8px; max-width: 40em; }
+  .note, .why, .code { text-wrap: pretty; }
   .code { margin-top: 6px; max-width: 46em; font-size: .9375rem; color: #a9b6e2; }
   .acts { grid-column: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; margin-top: 16px; font-weight: 600; }
   .back {
