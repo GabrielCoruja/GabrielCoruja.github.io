@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark" data-leitura="contrata">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ninho, o sistema de design dos projetos Coruja</title>
+  <meta name="description" content="Cores, tipos e peças visuais usadas no portfólio de Gabriel Dalseco e nos fronts dos projetos Coruja. Um arquivo de CSS para HTML, React ou Angular.">
+  <link rel="canonical" href="https://gabrielcoruja.github.io/ninho/">
+  <meta name="theme-color" content="#081046">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="ninho.css">
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="guia.css">
+  <script>
+    (function (raiz) {
+      raiz.classList.add('com-js');
+      try { var tema = localStorage.getItem('tema'); if (tema) raiz.dataset.theme = tema; } catch (e) { /* sem localStorage: fica o tema escuro */ }
+    })(document.documentElement);
+  </script>
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <span class="sentinela" id="sentinela" aria-hidden="true"></span>
+
+  <header class="topo" id="topo">
+    <div class="miolo topo__linha">
+      <a class="marca" href="../index.html">
+        <svg class="marca__olhos" viewBox="0 0 64 46" aria-hidden="true">
+          <path d="M5 3C14 11 23 13 32 13S50 11 59 3C62 12 62 31 57 40Q55 43 51 43H13Q9 43 7 40C2 31 2 12 5 3Z" class="marca__casca"/>
+          <path d="M19 13.5A13 13 0 0 1 32 21 13 13 0 0 1 45 13.5 13 13 0 0 1 41 38.5Q32 37 23 38.5A13 13 0 0 1 19 13.5Z" class="marca__visor"/>
+          <circle cx="19.5" cy="26" r="8.2" class="marca__olho"/><circle cx="44.5" cy="26" r="8.2" class="marca__olho"/>
+          <circle cx="19.5" cy="26" r="3.4" class="marca__pupila"/><circle cx="44.5" cy="26" r="3.4" class="marca__pupila"/>
+          <path d="M32 25l4 4.5-4 7.5-4-7.5z" class="marca__bico"/>
+        </svg>
+        <span>Gabriel Dalseco</span>
+      </a>
+      <button class="topo__menu" type="button" aria-expanded="false" aria-controls="navegacao">Menu</button>
+      <nav class="topo__nav" id="navegacao" aria-label="Partes do guia">
+        <ul class="topo__links">
+          <li><a href="#regras">Regras</a></li>
+          <li><a href="#cores">Cores</a></li>
+          <li><a href="#tipos">Tipos</a></li>
+          <li><a href="#pecas">Peças</a></li>
+          <li><a href="#usar">Usar</a></li>
+        </ul>
+        <button class="tema" type="button" id="tema" aria-label="Mudar para o tema claro">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" class="tema__aro"/><circle cx="20" cy="20" r="11" class="tema__iris"/><circle cx="20" cy="20" r="5" class="tema__pupila"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="guia-abre">
+      <div class="miolo guia-abre__grade">
+        <div>
+          <h1 class="cartaz">Ninho</h1>
+          <p class="abre">As peças visuais do meu portfólio, prontas para vestir os outros projetos Coruja. É um arquivo de CSS, sem dependência e sem build, que funciona com HTML puro, React ou Angular.</p>
+          <p class="guia-abre__acoes"><a class="botao" href="#usar">Usar em um projeto</a> <a href="ninho.css">Ver o ninho.css</a></p>
+        </div>
+        <div class="tela guia-abre__olhos" aria-hidden="true"><canvas id="olhos"></canvas></div>
+      </div>
+    </section>
+
+    <section class="faixa" id="regras">
+      <div class="miolo">
+        <h2 class="titulo">Três regras</h2>
+        <div class="regras">
+          <article>
+            <div class="regras__cena"><span class="lampada lampada--ok">201</span><span class="lampada lampada--nao">403</span><span class="lampada lampada--atencao">404</span></div>
+            <h3 class="subtitulo">Luz é estado</h3>
+            <p>Âmbar é o que você aperta e o que está a caminho. Azul é o que deu certo. Vermelho é o que foi barrado. A cor nunca vem sozinha: tem sempre um número ou uma palavra junto.</p>
+          </article>
+          <article>
+            <div class="regras__cena"><span class="tela regras__tela"><span class="led">R$ 49,90</span></span></div>
+            <h3 class="subtitulo">A máquina fala em pontos</h3>
+            <p>Código, total e contador, tudo o que o sistema responde, aparecem na tela de LED. O que uma pessoa escreveu aparece em letra comum. Dá para saber quem está falando só de olhar.</p>
+          </article>
+          <article>
+            <div class="regras__cena"><span class="botao" aria-hidden="true">Aperte</span><span class="tela regras__chapado" aria-hidden="true">Leia</span></div>
+            <h3 class="subtitulo">Relevo diz “aperte”</h3>
+            <p>Botão é uma cápsula, com altura e brilho em volta. Tela é vidro preto, lisa e sem relevo. Se não tem altura, é para ler, e ninguém clica à toa.</p>
+          </article>
+        </div>
+        <p class="regras__origem">Os olhos lá em cima são a peça central. Cada um tem 460 pontos na mesma espiral do miolo do girassol, com 137,5 graus entre um ponto e o seguinte.</p>
+      </div>
+    </section>
+
+    <section class="faixa faixa--funda" id="cores">
+      <div class="miolo">
+        <div class="projeto__topo">
+          <h2 class="titulo">Cores</h2>
+          <p class="abre">Clique em uma cor para copiar a variável. As de ambiente têm uma versão para o dia e outra para a noite, na mesma variável. As de material e de sinal não mudam.</p>
+        </div>
+        <div class="paleta" id="paleta"></div>
+        <p class="guia-aviso" id="copiado" role="status"></p>
+      </div>
+    </section>
+
+    <section class="faixa" id="tipos">
+      <div class="miolo">
+        <h2 class="titulo">Tipos</h2>
+        <p class="abre guia-lead">A Saira expandida faz os títulos, e a Hubot Sans, a versão robô da letra do GitHub, faz o texto. A Doto é a voz da máquina. Nos códigos entra a B612 Mono, criada para as telas da cabine dos aviões da Airbus.</p>
+        <dl class="tipos">
+          <div><dt><code>.cartaz</code></dt><dd class="cartaz">Coruja</dd></div>
+          <div><dt><code>.titulo</code></dt><dd class="titulo">Pedido recebido</dd></div>
+          <div><dt><code>.subtitulo</code></dt><dd class="subtitulo">Controle de acesso por perfil</dd></div>
+          <div><dt><code>.abre</code></dt><dd class="abre">O parágrafo de abertura, um pouco maior, com linhas curtas.</dd></div>
+          <div><dt>padrão</dt><dd>O texto corrido, em 17 pixels, para ler sem esforço no celular e no computador.</dd></div>
+          <div><dt><code>.led</code></dt><dd><span class="tela tipos__tela"><span class="led">404</span></span></dd></div>
+          <div><dt><code>code</code></dt><dd><code>GET /products 200</code></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="faixa faixa--funda" id="pecas">
+      <div class="miolo">
+        <h2 class="titulo">Peças</h2>
+        <div class="pecas" id="pecas-lista">
+          <article class="peca">
+            <h3 class="subtitulo">Botão</h3>
+            <div class="peca__cena"><button class="botao" type="button">Enviar pedido</button><button class="botao botao--ceramica" type="button">Cancelar</button><button class="botao botao--vidro botao--menor" type="button">Restaurar</button></div>
+            <pre class="console" tabindex="0"><code>&lt;button class="botao"&gt;Enviar pedido&lt;/button&gt;
+&lt;button class="botao botao--ceramica"&gt;Cancelar&lt;/button&gt;
+&lt;button class="botao botao--vidro botao--menor"&gt;Restaurar&lt;/button&gt;</code></pre>
+          </article>
+          <article class="peca">
+            <h3 class="subtitulo">Tela de LED</h3>
+            <div class="peca__cena"><span class="tela peca__tela"><span class="led">pronta</span></span><span class="tela peca__tela"><span class="led led--azul">201</span></span><span class="tela peca__tela"><span class="led led--vermelho">403</span></span></div>
+            <pre class="console" tabindex="0"><code>&lt;div class="tela"&gt;
+  &lt;span class="led"&gt;pronta&lt;/span&gt;
+  &lt;span class="led led--azul"&gt;201&lt;/span&gt;
+  &lt;span class="led led--vermelho"&gt;403&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+          </article>
+          <article class="peca">
+            <h3 class="subtitulo">Lâmpada</h3>
+            <div class="peca__cena"><span class="lampada lampada--ok">200</span><span class="lampada lampada--nao">403</span><span class="lampada lampada--atencao">404</span></div>
+            <pre class="console" tabindex="0"><code>&lt;span class="lampada lampada--ok"&gt;200&lt;/span&gt;
+&lt;span class="lampada lampada--nao"&gt;403&lt;/span&gt;
+&lt;span class="lampada lampada--atencao"&gt;404&lt;/span&gt;</code></pre>
+          </article>
+          <article class="peca">
+            <h3 class="subtitulo">Seletor</h3>
+            <div class="peca__cena"><fieldset class="seletor"><legend class="so-leitor">Período</legend><label><input type="radio" name="exemplo-periodo" id="exemplo-dia" checked><span>Dia</span></label><label><input type="radio" name="exemplo-periodo" id="exemplo-semana"><span>Semana</span></label><label><input type="radio" name="exemplo-periodo" id="exemplo-mes"><span>Mês</span></label></fieldset></div>
+            <pre class="console" tabindex="0"><code>&lt;fieldset class="seletor"&gt;
+  &lt;legend class="so-leitor"&gt;Período&lt;/legend&gt;
+  &lt;label&gt;&lt;input type="radio" name="periodo" checked&gt;&lt;span&gt;Dia&lt;/span&gt;&lt;/label&gt;
+  &lt;label&gt;&lt;input type="radio" name="periodo"&gt;&lt;span&gt;Semana&lt;/span&gt;&lt;/label&gt;
+&lt;/fieldset&gt;</code></pre>
+          </article>
+          <article class="peca">
+            <h3 class="subtitulo">Campo</h3>
+            <div class="peca__cena"><label class="campo">Placa <input id="exemplo-placa" type="text" value="ABC" aria-invalid="true" aria-describedby="exemplo-erro"><span class="campo__erro" id="exemplo-erro">A placa tem três letras e quatro números.</span></label></div>
+            <pre class="console" tabindex="0"><code>&lt;label class="campo"&gt;
+  Placa
+  &lt;input type="text" aria-invalid="true"&gt;
+  &lt;span class="campo__erro"&gt;A placa tem três letras e quatro números.&lt;/span&gt;
+&lt;/label&gt;</code></pre>
+          </article>
+          <article class="peca">
+            <h3 class="subtitulo">Console</h3>
+            <div class="peca__cena"><pre class="console" tabindex="0"><b>GET</b> /cars/ZZZ-0000
+
+<s>404 Not Found</s>
+{ "message": "Car not found" }</pre></div>
+            <pre class="console" tabindex="0"><code>&lt;pre class="console"&gt;&lt;b&gt;GET&lt;/b&gt; /cars/ZZZ-0000
+
+&lt;s&gt;404 Not Found&lt;/s&gt;
+{ "message": "Car not found" }&lt;/pre&gt;</code></pre>
+          </article>
+          <article class="peca peca--larga">
+            <h3 class="subtitulo">Faixa</h3>
+            <div class="peca__cena peca__cena--faixas"><span class="faixa faixa--noite">noite</span><span class="faixa faixa--ambar">ambar</span><span class="faixa faixa--ceramica">ceramica</span><span class="faixa faixa--funda">funda</span></div>
+            <pre class="console" tabindex="0"><code>&lt;section class="faixa faixa--ambar"&gt;
+  &lt;div class="miolo"&gt;…&lt;/div&gt;
+&lt;/section&gt;</code></pre>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="faixa" id="projetos">
+      <div class="miolo">
+        <div class="projeto__topo">
+          <h2 class="titulo">Cada projeto tem uma luz e um objeto</h2>
+          <p class="abre">A base é a mesma, e o que muda é a cena. Isso deixa os projetos com cara de família sem ficarem iguais.</p>
+        </div>
+        <div class="familia">
+          <a href="../index.html#springmarket" class="faixa--noite"><canvas data-figura="cadeado" aria-hidden="true"></canvas><strong>SpringMarket</strong><span>noite, painel de acesso em LED</span></a>
+          <a href="../index.html#locadora" class="faixa--ambar"><canvas data-figura="carro" aria-hidden="true"></canvas><strong>Locadora de Carros</strong><span>âmbar, pátio de elétricos visto de cima</span></a>
+          <a href="../index.html#eventos" class="familia__vidro"><canvas data-figura="agenda" aria-hidden="true"></canvas><strong>Eventos Culturais</strong><span>vidro preto, cartaz de LED</span></a>
+          <a href="../index.html#loja" class="faixa--ceramica"><canvas data-figura="sacola" aria-hidden="true"></canvas><strong>Loja Coruja</strong><span>cerâmica, etiqueta de papel digital</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="faixa faixa--noite" id="usar">
+      <div class="miolo">
+        <div class="projeto__topo">
+          <h2 class="titulo">Usar em um projeto</h2>
+          <p class="abre">Uma linha no HTML basta, com ou sem framework. O Ninho vive em camadas de CSS (<code>@layer</code>), então qualquer regra do próprio projeto ganha dele sem precisar de <code>!important</code>.</p>
+        </div>
+        <div class="usar">
+          <article>
+            <h3 class="subtitulo">Em qualquer projeto</h3>
+            <p>No <code>index.html</code>, também em Vite e Angular.</p>
+            <pre class="console" tabindex="0"><code>&lt;link rel="stylesheet"
+  href="https://gabrielcoruja.github.io/ninho/ninho.css"&gt;</code></pre>
+          </article>
+          <article>
+            <h3 class="subtitulo">Claro ou escuro</h3>
+            <p>O padrão é escuro. Um atributo na raiz muda isso.</p>
+            <pre class="console" tabindex="0"><code>&lt;html data-theme="light"&gt;  sempre claro
+&lt;html data-theme="auto"&gt;   segue o sistema</code></pre>
+          </article>
+          <article>
+            <h3 class="subtitulo">Em React</h3>
+            <p>Uma peça vira um componente pequeno.</p>
+            <pre class="console" tabindex="0"><code>export function Lampada({ status }: { status: number }) {
+  const tipo = status &lt; 300 ? 'ok'
+    : status === 403 ? 'nao' : 'atencao';
+  return (
+    &lt;span className={`lampada lampada--${tipo}`}&gt;
+      {status}
+    &lt;/span&gt;
+  );
+}</code></pre>
+          </article>
+          <article>
+            <h3 class="subtitulo">Em Angular</h3>
+            <p>A mesma peça, com sinais.</p>
+            <pre class="console" tabindex="0"><code>@Component({
+  selector: 'app-lampada',
+  template: `&lt;span [class]="classe()"&gt;{{ status() }}&lt;/span&gt;`,
+})
+export class Lampada {
+  status = input.required&lt;number&gt;();
+  classe = computed(() =&gt; {
+    const s = this.status();
+    const tipo = s &lt; 300 ? 'ok' : s === 403 ? 'nao' : 'atencao';
+    return `lampada lampada--${tipo}`;
+  });
+}</code></pre>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="miolo">
+      <p>Ninho 2.0, por Gabriel Dalseco. <a href="../index.html">Voltar para o portfólio</a>.</p>
+      <p>Fontes Saira, Hubot Sans, Mona Sans, Doto e B612 Mono sob a licença aberta OFL.</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/base.js" defer></script>
+  <script src="../assets/js/pontos.js" defer></script>
+  <script src="guia.js" defer></script>
+</body>
+</html>

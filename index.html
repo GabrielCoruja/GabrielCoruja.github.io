@@ -1,251 +1,383 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="dark" data-leitura="contrata">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Gabriel Dalseco · Software Engineer</title>
-  <meta name="description" content="Portfólio de Gabriel Dalseco, Software Engineer com foco em back-end Java e Spring Boot e experiência full stack com Node.js, TypeScript, React e Angular.">
-  <meta property="og:title" content="Gabriel Dalseco · Software Engineer">
-  <meta property="og:description" content="Back-end Java e Spring Boot, full stack com Node.js, TypeScript, React e Angular.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gabriel Dalseco, engenheiro de software</title>
+  <meta name="description" content="Gabriel Dalseco, engenheiro de software back-end com Java e Spring Boot. Aperte um botão e veja um pedido passar por dentro do sistema, depois experimente os projetos na própria página.">
+  <link rel="canonical" href="https://gabrielcoruja.github.io/">
   <meta property="og:type" content="website">
-  <meta name="theme-color" content="#4f46e5">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://gabrielcoruja.github.io/">
+  <meta property="og:title" content="Eu cuido do que acontece depois do clique">
+  <meta property="og:description" content="Gabriel Dalseco, engenheiro de software back-end. Projetos que você experimenta na própria página.">
+  <meta property="og:image" content="https://gabrielcoruja.github.io/assets/img/compartilhar.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Uma coruja-robô de cerâmica branca, com olhos de LED e engrenagens à mostra no peito.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#081046">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/style.css">
+  <link rel="apple-touch-icon" href="assets/img/icone-180.png">
+  <link rel="preload" href="assets/fonts/saira-expandida.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/hubot-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="ninho/ninho.css">
+  <link rel="stylesheet" href="assets/site.css">
   <script>
-    // Aplica o tema salvo antes de desenhar a página, para evitar "piscar".
-    try {
-      const saved = localStorage.getItem('tema');
-      if (saved) document.documentElement.dataset.theme = saved;
-    } catch (e) { /* sem localStorage: segue o tema do sistema */ }
+    // Antes de desenhar a página: aplica o tema e o modo de leitura salvos, para nada piscar.
+    (function (raiz) {
+      raiz.classList.add('com-js');
+      try {
+        var tema = localStorage.getItem('tema');
+        var leitura = localStorage.getItem('leitura');
+        raiz.dataset.theme = tema || 'dark';
+        if (leitura) raiz.dataset.leitura = leitura;
+      } catch (e) { /* sem localStorage: fica o tema escuro */ }
+      // A foto da coruja aparece antes do 3D: pede logo a do tema certo.
+      var foto = document.createElement('link');
+      foto.rel = 'preload';
+      foto.as = 'image';
+      foto.href = 'assets/img/coruja-' + (raiz.dataset.theme === 'light' ? 'dia' : 'noite') + '.webp';
+      document.head.appendChild(foto);
+    })(document.documentElement);
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Gabriel Dalseco",
+    "alternateName": "Coruja",
+    "url": "https://gabrielcoruja.github.io/",
+    "jobTitle": "Engenheiro de Software",
+    "worksFor": { "@type": "Organization", "name": "Mantris" },
+    "alumniOf": [
+      { "@type": "CollegeOrUniversity", "name": "PUC Minas" },
+      { "@type": "CollegeOrUniversity", "name": "Centro Universitário de Belo Horizonte" }
+    ],
+    "address": { "@type": "PostalAddress", "addressLocality": "Belo Horizonte", "addressRegion": "MG", "addressCountry": "BR" },
+    "knowsAbout": ["Java", "Spring Boot", "APIs REST", "PostgreSQL", "AWS", "Node.js", "TypeScript"],
+    "sameAs": ["https://www.linkedin.com/in/gabrieldalseco/", "https://github.com/GabrielCoruja"]
+  }
   </script>
 </head>
 <body>
-  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <span class="sentinela" id="sentinela" aria-hidden="true"></span>
 
-  <header class="topbar">
-    <nav class="container topbar__inner" aria-label="Principal">
-      <a href="#inicio" class="brand"><span aria-hidden="true">🦉</span> Gabriel Dalseco</a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">
-        <span class="visually-hidden">Abrir menu</span>
-        <span aria-hidden="true">☰</span>
-      </button>
-      <ul id="menu" class="menu">
-        <li><a href="#sobre">Sobre</a></li>
-        <li><a href="#experiencia">Experiência</a></li>
-        <li><a href="#projetos">Projetos</a></li>
-        <li><a href="#primeiros-projetos">Primeiros passos</a></li>
-        <li><a href="#contato">Contato</a></li>
-        <li>
-          <button class="theme-toggle" type="button" aria-label="Alternar tema claro e escuro">
-            <span class="theme-toggle__icon" aria-hidden="true">🌙</span>
-          </button>
-        </li>
-      </ul>
-    </nav>
+  <header class="topo" id="topo">
+    <div class="miolo topo__linha">
+      <a class="marca" href="#inicio">
+        <svg class="marca__olhos" viewBox="0 0 64 46" aria-hidden="true">
+          <path d="M5 3C14 11 23 13 32 13S50 11 59 3C62 12 62 31 57 40Q55 43 51 43H13Q9 43 7 40C2 31 2 12 5 3Z" class="marca__casca"/>
+          <path d="M19 13.5A13 13 0 0 1 32 21 13 13 0 0 1 45 13.5 13 13 0 0 1 41 38.5Q32 37 23 38.5A13 13 0 0 1 19 13.5Z" class="marca__visor"/>
+          <circle cx="19.5" cy="26" r="8.2" class="marca__olho"/><circle cx="44.5" cy="26" r="8.2" class="marca__olho"/>
+          <circle cx="19.5" cy="26" r="3.4" class="marca__pupila"/><circle cx="44.5" cy="26" r="3.4" class="marca__pupila"/>
+          <path d="M32 25l4 4.5-4 7.5-4-7.5z" class="marca__bico"/>
+        </svg>
+        <span>Gabriel Dalseco</span>
+      </a>
+      <button class="topo__menu" type="button" aria-expanded="false" aria-controls="navegacao">Menu</button>
+      <nav class="topo__nav" id="navegacao" aria-label="Principal">
+        <ul class="topo__links">
+          <li><a href="#projetos">Projetos</a></li>
+          <li><a href="#trajetoria">Trajetória</a></li>
+          <li><a href="#primeiros-projetos">Primeiros projetos</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+        <fieldset class="leitura">
+          <legend>Explicar para</legend>
+          <div class="seletor">
+            <label><input type="radio" name="leitura-topo" value="contrata" checked><span>quem contrata</span></label>
+            <label><input type="radio" name="leitura-topo" value="programa"><span>quem programa</span></label>
+          </div>
+        </fieldset>
+        <button class="tema" type="button" id="tema" aria-label="Mudar para o tema claro">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" class="tema__aro"/><circle cx="20" cy="20" r="11" class="tema__iris"/><circle cx="20" cy="20" r="5" class="tema__pupila"/></svg>
+        </button>
+      </nav>
+    </div>
   </header>
 
   <main id="conteudo">
-    <!-- Apresentação -->
-    <section id="inicio" class="hero">
-      <div class="container hero__inner">
-        <p class="eyebrow">Olá, eu sou o</p>
-        <h1>Gabriel Dalseco <span class="wave" aria-hidden="true">🦉</span></h1>
-        <p class="hero__role">Software Engineer · Back-end Java &amp; Spring Boot · Full Stack</p>
-        <p class="hero__text">
-          Construo APIs seguras, integrações entre sistemas e aplicações web de ponta a ponta.
-          Hoje sou Engenheiro de Software na <strong>Mantris</strong>.
-        </p>
-        <div class="hero__actions">
-          <a class="button" href="#projetos">Ver projetos</a>
-          <a class="button button--ghost" href="https://www.linkedin.com/in/gabrieldalseco/" target="_blank" rel="noopener">LinkedIn</a>
-          <a class="button button--ghost" href="https://github.com/GabrielCoruja" target="_blank" rel="noopener">GitHub</a>
+
+    <section class="abertura" id="inicio">
+      <div class="miolo abertura__grade">
+        <div class="abertura__fala">
+          <h1 class="cartaz"><span>Eu cuido do que</span> <span>acontece depois</span> <span>do clique.</span></h1>
+          <p class="abre">Sou o Gabriel Dalseco, engenheiro de software. Construo APIs em Java e Spring Boot e faço sistemas diferentes conversarem entre si. Hoje trabalho na Mantris.</p>
         </div>
-        <ul class="hero__stats" aria-label="Destaques">
-          <li><strong>6+</strong><span>anos com desenvolvimento</span></li>
-          <li><strong>1.000+</strong><span>pessoas formadas como instrutor</span></li>
-          <li><strong>Pós</strong><span>em Arquitetura de Software Distribuído</span></li>
+
+        <form class="comando" id="comando">
+          <button class="botao botao--grande" type="submit" id="enviar">Enviar pedido</button>
+          <fieldset class="comando__tipos">
+            <legend class="so-leitor">Que pedido enviar?</legend>
+            <label><input type="radio" name="tipo" value="novo" checked><span>Pedido novo</span></label>
+            <label><input type="radio" name="tipo" value="negado"><span>Sem permissão</span></label>
+            <label><input type="radio" name="tipo" value="repetido"><span>O mesmo pedido de novo</span></label>
+          </fieldset>
+        </form>
+
+        <div class="tela resposta" id="resposta">
+          <p class="resposta__led" aria-hidden="true"><span class="led led--ambar" id="resposta-led" data-cor="ambar">pronta</span></p>
+          <div class="resposta__texto" id="resposta-texto" aria-hidden="true">
+            <p class="resposta__titulo">Aperte o botão</p>
+            <p>Um pedido entra na coruja, e a resposta acende aqui.</p>
+          </div>
+          <p class="so-leitor" id="resposta-anuncio" role="status"></p>
+          <ol class="etapas" aria-hidden="true"><li>Permissão</li><li>Regra</li><li>Banco</li><li>Resposta</li></ol>
+        </div>
+
+        <div class="poleiro" id="poleiro" role="img" aria-label="Uma coruja-robô de cerâmica branca, com olhos de LED e engrenagens à mostra no peito."></div>
+      </div>
+      <span class="placa-cano placa-cano--sobe" id="placa-pedido" aria-hidden="true" hidden>pedido</span>
+      <span class="placa-cano placa-cano--volta" id="placa-resposta" aria-hidden="true" hidden>resposta</span>
+    </section>
+
+    <section class="faixa indice" id="projetos">
+      <div class="miolo">
+        <div class="indice__topo">
+          <h2 class="titulo">Quatro projetos para usar aqui mesmo</h2>
+          <div>
+            <p class="abre para-contrata">Back-end quase nunca tem tela para mostrar. Então montei um painel para cada projeto, com as mesmas regras do original. Pode clicar em tudo.</p>
+            <p class="abre para-programa">Cada painel roda no navegador e reproduz rotas, validações, mensagens e códigos de resposta do código-fonte. Nenhuma chamada sai desta página.</p>
+          </div>
+        </div>
+        <ul class="indice__lista">
+          <li><a href="#springmarket" class="indice__item"><canvas class="indice__led" data-figura="cadeado" aria-hidden="true"></canvas><strong>SpringMarket</strong><span>Quem pode fazer o quê dentro de uma loja</span><small>Java, Spring Boot, PostgreSQL</small></a></li>
+          <li><a href="#locadora" class="indice__item"><canvas class="indice__led" data-figura="carro" aria-hidden="true"></canvas><strong>Locadora de Carros</strong><span>Um motorista por carro, um carro por motorista</span><small>Node.js, TypeScript, MySQL</small></a></li>
+          <li><a href="#eventos" class="indice__item"><canvas class="indice__led" data-figura="agenda" aria-hidden="true"></canvas><strong>Eventos Culturais</strong><span>Uma agenda que confere tudo antes de publicar</span><small>Java, Spring Boot, Angular</small></a></li>
+          <li><a href="#loja" class="indice__item"><canvas class="indice__led" data-figura="sacola" aria-hidden="true"></canvas><strong>Loja Coruja</strong><span>Carrinho, cupom e frete sem errar um centavo</span><small>React, TypeScript, Redux</small></a></li>
         </ul>
       </div>
     </section>
 
-    <!-- Sobre -->
-    <section id="sobre" class="section">
-      <div class="container narrow">
-        <h2 class="section__title">Sobre mim</h2>
-        <p>
-          Sou engenheiro de software focado em <strong>back-end com Java e Spring Boot</strong>, com experiência
-          full stack em <strong>Node.js, TypeScript, React e Angular</strong>. Vim da Engenharia Mecânica e migrei
-          para a tecnologia em 2019. Na Trybe, passei mais de quatro anos como desenvolvedor back-end e professor,
-          e ajudei a formar mais de mil pessoas em desenvolvimento full stack.
-        </p>
-        <p>
-          Gosto de problemas de integração, de performance em banco de dados e de código fácil de manter.
-          Fora do código: futebol, corrida, games e automação industrial.
-        </p>
-
-        <h3 class="subtitle">O que eu faço</h3>
-        <ul class="feature-list">
-          <li><span aria-hidden="true">🔐</span> APIs REST com Spring Boot e Spring Security, com autenticação e permissões por perfil</li>
-          <li><span aria-hidden="true">🔗</span> Integrações REST e SOAP, com webhooks que validam assinatura e controlam idempotência</li>
-          <li><span aria-hidden="true">☁️</span> AWS (SES, S3, CloudWatch) para e-mail, armazenamento e observabilidade</li>
-          <li><span aria-hidden="true">⚡</span> Performance em PostgreSQL: eliminação de N+1, paginação e filtros dinâmicos</li>
-          <li><span aria-hidden="true">🐳</span> Docker e CI/CD com ambientes de dev, homologação e produção</li>
-        </ul>
-
-        <h3 class="subtitle">Tecnologias</h3>
-        <div class="stack">
-          <div><h4>Back-end</h4><p class="chips"><span>Java</span><span>Spring Boot</span><span>Spring Security</span><span>Node.js</span><span>Express</span><span>TypeScript</span></p></div>
-          <div><h4>Front-end</h4><p class="chips"><span>React</span><span>Angular</span><span>Redux</span><span>HTML</span><span>CSS</span></p></div>
-          <div><h4>Dados</h4><p class="chips"><span>PostgreSQL</span><span>MySQL</span><span>MongoDB</span><span>JPA / Hibernate</span><span>Sequelize</span></p></div>
-          <div><h4>Cloud e DevOps</h4><p class="chips"><span>AWS</span><span>Docker</span><span>GitHub Actions</span><span>Azure DevOps</span><span>Linux</span></p></div>
+    <section class="faixa faixa--noite projeto" id="springmarket" aria-labelledby="springmarket-nome">
+      <div class="miolo">
+        <div class="projeto__topo">
+          <h2 class="titulo" id="springmarket-nome">SpringMarket</h2>
+          <div class="projeto__texto">
+            <p class="abre para-contrata">A parte de trás de uma loja: usuários, produtos e vendas. Cada pessoa entra com um perfil, e o perfil decide o que ela pode fazer. É isso que impede um cliente de mudar o preço de um produto.</p>
+            <p class="abre para-programa">API REST em Java 21 e Spring Boot 4.2. Login com JWT, sessão stateless, autorização por perfil com <code>@PreAuthorize</code>, PostgreSQL no Docker e H2 em memória no desenvolvimento e nos testes. Checkstyle, JUnit e MockMvc rodam no CI.</p>
+            <p class="projeto__links"><a href="https://github.com/GabrielCoruja/java-spring-ecommerce-api">Ver o código do SpringMarket</a></p>
+          </div>
         </div>
+        <p class="projeto__dica">Cada luz é um perfil tentando usar uma rota. <strong>Clique em uma luz para fazer a chamada.</strong></p>
+        <div class="acesso" id="acesso">
+          <div class="tela acesso__quadro"></div>
+          <div class="acesso__resultado" aria-live="polite"></div>
+        </div>
+        <noscript><p>Este painel precisa de JavaScript. As rotas e os perfis também estão no README do projeto.</p></noscript>
       </div>
     </section>
 
-    <!-- Experiência -->
-    <section id="experiencia" class="section section--alt">
-      <div class="container narrow">
-        <h2 class="section__title">Experiência</h2>
-        <ol class="timeline">
-          <li>
-            <p class="timeline__date">set/2026 – atual</p>
-            <h3>Engenheiro de Software · Mantris</h3>
+    <section class="faixa faixa--ambar projeto" id="locadora" aria-labelledby="locadora-nome">
+      <div class="miolo locadora">
+        <div class="locadora__fala">
+          <h2 class="titulo" id="locadora-nome">Locadora de Carros</h2>
+          <p class="abre para-contrata">Controle de frota: quem está com qual carro. A regra é simples e não abre exceção: cada motorista usa um carro por vez, e cada carro sai com um motorista só.</p>
+          <p class="abre para-programa">API em Node.js, TypeScript e Express 5, em camadas: o domínio não conhece Express nem Sequelize, só interfaces. MySQL no Docker, SQLite local, testes de integração com Jest e Supertest.</p>
+          <p class="projeto__links"><a href="https://github.com/GabrielCoruja/drive-rental-control">Ver o código da Locadora</a></p>
+        </div>
+        <div class="locadora__quadro">
+          <p><strong>Escolha um motorista e clique em um carro.</strong> Depois tente dar dois carros para a mesma pessoa.</p>
+          <ul class="chaves" id="motoristas" aria-label="Motoristas"></ul>
+        </div>
+        <div class="patio" id="patio" role="group" aria-label="Pátio com dez carros"></div>
+        <div class="locadora__resposta" id="locadora-resposta" aria-live="polite"></div>
+        <noscript><p>Este painel precisa de JavaScript. As rotas também estão no README do projeto.</p></noscript>
+      </div>
+    </section>
+
+    <section class="faixa projeto" id="eventos" aria-labelledby="eventos-nome">
+      <div class="miolo">
+        <div class="projeto__topo">
+          <h2 class="titulo" id="eventos-nome">Eventos Culturais</h2>
+          <div class="projeto__texto">
+            <p class="abre para-contrata">Uma agenda de cultura com categorias. Antes de publicar, a API confere tudo: nome, local, categoria e se a data ainda não passou. Aqui, cada evento aprovado vira um cartaz.</p>
+            <p class="abre para-programa">Full stack: Spring Boot 4.2 com Bean Validation e relação muitos-para-muitos entre eventos e categorias, front em Angular 21 e MySQL 8.4. Um <code>docker compose up</code> sobe os três.</p>
+            <p class="projeto__links"><a href="https://github.com/GabrielCoruja/cultural-events">Ver o código dos Eventos Culturais</a></p>
+          </div>
+        </div>
+        <div class="eventos">
+          <form class="eventos__novo" id="novo-evento" novalidate aria-label="Criar um evento"></form>
+          <div class="eventos__muro">
+            <div class="filtro" id="filtro-eventos" role="group" aria-label="Filtrar por categoria"></div>
+            <p class="filtro__conta para-programa" id="filtro-rota"></p>
+            <div class="muro" id="muro"></div>
+          </div>
+        </div>
+        <noscript><p>Este painel precisa de JavaScript. As rotas também estão no README do projeto.</p></noscript>
+      </div>
+    </section>
+
+    <section class="faixa faixa--ceramica projeto" id="loja" aria-labelledby="loja-nome">
+      <div class="miolo loja">
+        <div class="loja__fala">
+          <h2 class="titulo" id="loja-nome">Loja Coruja</h2>
+          <div class="projeto__texto">
+            <p class="abre para-contrata">Uma loja virtual completa, do catálogo ao pedido confirmado, com cupom de desconto e frete grátis. Esta está no ar: dá para visitar e fazer uma compra de mentira.</p>
+            <p class="abre para-programa">React 19, TypeScript em modo strict e Redux Toolkit. O estado guarda só o id e a quantidade, e os totais saem de selectors. Frete e cupons são funções puras, com testes e deploy automático a cada merge.</p>
+            <p class="loja__acoes"><a class="botao" href="https://gabrielcoruja.github.io/shopping_cart/">Abrir a loja</a> <a class="loja__codigo" href="https://github.com/GabrielCoruja/shopping_cart">Ver o código da Loja Coruja</a></p>
+          </div>
+        </div>
+        <div class="loja__gondola">
+          <p><strong>Toque nas etiquetas</strong> e acompanhe a conta no cupom.</p>
+          <div class="etiquetas" id="etiquetas"></div>
+        </div>
+        <div class="loja__caixa">
+          <div class="tela cupom" id="cupom" role="group" aria-label="Cupom da compra"></div>
+        </div>
+        <noscript><p>Este painel precisa de JavaScript. A loja completa está em gabrielcoruja.github.io/shopping_cart.</p></noscript>
+      </div>
+    </section>
+
+    <section class="faixa trajetoria" id="trajetoria">
+      <div class="miolo">
+        <div class="projeto__topo">
+          <h2 class="titulo">Da engenharia mecânica ao back-end</h2>
+          <p class="abre">Me formei em Engenharia Mecânica, migrei para a tecnologia em 2019 e trabalho com desenvolvimento há mais de seis anos. Gosto de problemas de integração, de banco de dados lento e de código que outra pessoa consegue manter. Fora do trabalho: futebol, corrida, games e automação industrial.</p>
+        </div>
+
+        <div class="usos">
+          <p><strong>Escolha uma tecnologia</strong> e veja onde eu usei.</p>
+          <div class="usos__lista" id="tecnologias" role="group" aria-label="Tecnologias"></div>
+          <p class="usos__resposta" id="tecnologia-resposta" aria-live="polite">Também conheço MongoDB, Linux, HTML e CSS.</p>
+        </div>
+
+        <div class="tempo" id="tempo" aria-hidden="true">
+          <div class="tempo__anos"><span style="--de:2014">2014</span><span style="--de:2015">2015</span><span style="--de:2016">2016</span><span style="--de:2017">2017</span><span style="--de:2018">2018</span><span style="--de:2019">2019</span><span style="--de:2020">2020</span><span style="--de:2021">2021</span><span style="--de:2022">2022</span><span style="--de:2023">2023</span><span style="--de:2024">2024</span><span style="--de:2025">2025</span><span style="--de:2026">2026</span></div>
+          <div class="tempo__trilho tempo__trilho--estudo">
+            <span class="trecho" style="--de:2014;--ate:2019" data-onde="mecanica">Engenharia Mecânica</span>
+            <span class="trecho" style="--de:2019;--ate:2021" data-onde="curso">Desenvolvimento de Software</span>
+            <span class="trecho" style="--de:2022;--ate:2024" data-onde="pos">Arquitetura de Software</span>
+          </div>
+          <div class="tempo__trilho tempo__trilho--trabalho">
+            <span class="trecho" style="--de:2020.75;--ate:2025" data-onde="trybe">Trybe</span>
+            <span class="trecho" style="--de:2025;--ate:2026.5" data-onde="ona">ONA</span>
+            <span class="trecho trecho--aberto" style="--de:2026.667" data-onde="mantris">Mantris</span>
+          </div>
+        </div>
+
+        <div class="cargos">
+          <article class="cargo" data-onde="mantris">
+            <p class="cargo__periodo">set/2026 até hoje</p>
+            <h3 class="subtitulo">Engenheiro de Software</h3>
+            <p class="cargo__lugar">Mantris</p>
             <p>Desenvolvimento de software em time remoto.</p>
-          </li>
-          <li>
-            <p class="timeline__date">jan/2025 – jun/2026</p>
-            <h3>Software Engineer · Organização Nacional de Acreditação (ONA)</h3>
-            <p>
-              APIs REST com Java e Spring Boot, Spring Security com perfis dinâmicos, integrações com OMIE (webhooks),
-              Correios e DATASUS (SOAP), AWS e otimização de consultas em PostgreSQL. CI/CD com Azure Pipelines.
-            </p>
-          </li>
-          <li>
-            <p class="timeline__date">out/2020 – dez/2024</p>
-            <h3>Backend Developer e Professor de Programação · Trybe</h3>
-            <p>
-              APIs com Java, Spring Boot e Node.js, CI/CD e mentoria técnica. Como professor, formei mais de
-              1.000 pessoas em desenvolvimento full stack (Node.js, MySQL, React e Redux).
-            </p>
-          </li>
-          <li class="timeline__edu">
-            <p class="timeline__date">2014 – 2023</p>
-            <h3>Formação</h3>
-            <p>
-              Pós-graduação em Arquitetura de Software Distribuído (PUC Minas) · Desenvolvimento de Software (Trybe) ·
-              Engenharia Mecânica (Centro Universitário de Belo Horizonte)
-            </p>
-          </li>
-        </ol>
-      </div>
-    </section>
+          </article>
+          <article class="cargo" data-onde="ona">
+            <p class="cargo__periodo">jan/2025 a jun/2026</p>
+            <h3 class="subtitulo">Software Engineer</h3>
+            <p class="cargo__lugar">Organização Nacional de Acreditação (ONA)</p>
+            <p class="para-contrata">Construí APIs e liguei o sistema da ONA ao ERP OMIE, aos Correios e ao DATASUS. Cuidei das permissões por perfil, dos envios e arquivos na AWS e das consultas que demoravam no banco.</p>
+            <p class="para-programa">APIs REST com Java e Spring Boot, Spring Security com perfis dinâmicos, webhooks do OMIE com validação de assinatura e idempotência, Correios e DATASUS (SOAP), AWS (SES, S3, CloudWatch), otimização de consultas em PostgreSQL e CI/CD com Azure Pipelines.</p>
+          </article>
+          <article class="cargo" data-onde="trybe">
+            <p class="cargo__periodo">out/2020 a dez/2024</p>
+            <h3 class="subtitulo">Backend Developer e Professor de Programação</h3>
+            <p class="cargo__lugar">Trybe</p>
+            <p class="para-contrata">Desenvolvi APIs e dei aula ao mesmo tempo. Ajudei a formar mais de 1.000 pessoas em desenvolvimento web, do banco de dados à tela.</p>
+            <p class="para-programa">APIs com Java, Spring Boot e Node.js, CI/CD e mentoria técnica. Aulas de Node.js, MySQL, React e Redux para mais de 1.000 pessoas.</p>
+          </article>
+        </div>
 
-    <!-- Projetos em destaque -->
-    <section id="projetos" class="section">
-      <div class="container">
-        <h2 class="section__title">Projetos em destaque</h2>
-        <p class="section__lead">Projetos atuais, com testes automatizados, CI e documentação.</p>
-        <div class="cards">
-          <article class="card">
-            <p class="card__emoji" aria-hidden="true">🛒</p>
-            <h3>Loja Coruja</h3>
-            <p>Loja virtual com catálogo, filtros, carrinho com cupons e frete grátis, e checkout com validação.</p>
-            <p class="tags"><span>React</span><span>TypeScript</span><span>Redux Toolkit</span><span>Vite</span></p>
-            <p class="card__links">
-              <a href="https://gabrielcoruja.github.io/shopping_cart/" target="_blank" rel="noopener">Ver online ↗</a>
-              <a href="https://github.com/GabrielCoruja/shopping_cart" target="_blank" rel="noopener">Código</a>
-            </p>
-          </article>
-          <article class="card">
-            <p class="card__emoji" aria-hidden="true">🎭</p>
-            <h3>Eventos Culturais</h3>
-            <p>Aplicação full stack para gerenciar eventos culturais e categorias, com Docker Compose.</p>
-            <p class="tags"><span>Java</span><span>Spring Boot</span><span>Angular</span><span>MySQL</span></p>
-            <p class="card__links">
-              <a href="https://github.com/GabrielCoruja/cultural-events" target="_blank" rel="noopener">Código</a>
-            </p>
-          </article>
-          <article class="card">
-            <p class="card__emoji" aria-hidden="true">🔐</p>
-            <h3>SpringMarket</h3>
-            <p>API de e-commerce com Spring Security e JWT, perfis de acesso, Swagger e Checkstyle.</p>
-            <p class="tags"><span>Java</span><span>Spring Boot</span><span>JWT</span><span>PostgreSQL</span></p>
-            <p class="card__links">
-              <a href="https://github.com/GabrielCoruja/java-spring-ecommerce-api" target="_blank" rel="noopener">Código</a>
-            </p>
-          </article>
-          <article class="card">
-            <p class="card__emoji" aria-hidden="true">🚗</p>
-            <h3>Locadora de Carros</h3>
-            <p>API para gestão de frota, motoristas e uso de veículos, em arquitetura em camadas.</p>
-            <p class="tags"><span>Node.js</span><span>TypeScript</span><span>Express</span><span>MySQL</span></p>
-            <p class="card__links">
-              <a href="https://github.com/GabrielCoruja/drive-rental-control" target="_blank" rel="noopener">Código</a>
-            </p>
-          </article>
+        <figure class="tela n1" id="n1">
+          <figcaption>
+            <strong class="subtitulo">A tela lenta que ninguém entende: o problema N+1</strong>
+            <p class="para-contrata">Uma tela simples pode ir ao banco dezenas de vezes sem ninguém perceber. Quanto mais itens, mais lenta. Achar e corrigir isso é parte do meu trabalho.</p>
+            <p class="para-programa">Uma consulta para a lista e mais uma por item em cada relação LAZY. Com <code>JOIN FETCH</code> ou <code>@EntityGraph</code>, uma só traz tudo.</p>
+            <div class="n1__regua"><label for="n1-itens">Itens na tela</label> <output class="led" id="n1-valor" for="n1-itens">40</output></div>
+            <input type="range" id="n1-itens" min="1" max="150" value="40">
+          </figcaption>
+          <div class="n1__casos">
+            <div class="n1__caso"><p><span>Do jeito distraído</span> <strong id="n1-ruim">41 idas ao banco</strong></p><div class="n1__idas n1__idas--ruim" id="n1-idas"></div></div>
+            <div class="n1__caso"><p><span>Com a consulta reescrita</span> <strong>1 ida ao banco</strong></p><div class="n1__idas"><i></i></div></div>
+          </div>
+        </figure>
+
+        <div class="formacao">
+          <h3 class="subtitulo">Formação</h3>
+          <dl>
+            <div data-onde="pos"><dt>Pós-graduação em Arquitetura de Software Distribuído</dt><dd>PUC Minas, 2022 a 2023</dd></div>
+            <div data-onde="curso"><dt>Desenvolvimento de Software</dt><dd>Trybe, 2019 a 2020</dd></div>
+            <div data-onde="mecanica"><dt>Engenharia Mecânica</dt><dd>Centro Universitário de Belo Horizonte, 2014 a 2018</dd></div>
+          </dl>
         </div>
       </div>
     </section>
 
-    <!-- Primeiros projetos -->
-    <section id="primeiros-projetos" class="section section--alt">
-      <div class="container">
-        <h2 class="section__title">Primeiros passos</h2>
-        <p class="section__lead">
-          Meus primeiros projetos com HTML, CSS e JavaScript puro, de 2019 e 2020. Eles ganharam um visual novo e
-          novas funcionalidades, mas continuam simples como quando foram feitos: sem frameworks.
-        </p>
-        <div class="cards cards--small">
-          <a class="mini-card" href="projetos/project-pixel-art/">
-            <span class="mini-card__emoji" aria-hidden="true">🎨</span>
-            <span><strong>Pixel Art</strong><small>Desenhe pixel a pixel e baixe como PNG</small></span>
-          </a>
-          <a class="mini-card" href="projetos/project-color-guess/">
-            <span class="mini-card__emoji" aria-hidden="true">🌈</span>
-            <span><strong>Adivinhe a Cor</strong><small>Jogo de adivinhar a cor pelo código RGB</small></span>
-          </a>
-          <a class="mini-card" href="projetos/project-todo-list/">
-            <span class="mini-card__emoji" aria-hidden="true">✅</span>
-            <span><strong>Lista de Tarefas</strong><small>Tarefas com filtros, reordenação e salvamento</small></span>
-          </a>
-          <a class="mini-card" href="projetos/meme-generator-project/">
-            <span class="mini-card__emoji" aria-hidden="true">😂</span>
-            <span><strong>Gerador de Memes</strong><small>Envie uma imagem, escreva e baixe o meme</small></span>
-          </a>
-          <a class="mini-card" href="projetos/project-mystery-letter/">
-            <span class="mini-card__emoji" aria-hidden="true">✉️</span>
-            <span><strong>Carta Misteriosa</strong><small>Transforma uma frase em uma carta de recortes</small></span>
-          </a>
-          <a class="mini-card" href="projetos/coruja-social/">
-            <span class="mini-card__emoji" aria-hidden="true">👥</span>
-            <span><strong>Coruja Social</strong><small>Tela de login e cadastro com validação</small></span>
-          </a>
-          <a class="mini-card" href="projetos/projetos-html-css/html-css/">
-            <span class="mini-card__emoji" aria-hidden="true">🐓</span>
-            <span><strong>Galo Forte e Vingador</strong><small>Minha primeira página: só HTML e CSS</small></span>
-          </a>
+    <section class="faixa faixa--funda primeiros" id="primeiros-projetos">
+      <div class="miolo primeiros__topo">
+        <div>
+          <h2 class="titulo">Onde tudo começou</h2>
+          <p class="abre">Meus sete primeiros projetos, de 2019 e 2020, feitos só com HTML, CSS e JavaScript. Dei um trato no visual em 2026, e todos continuam funcionando.</p>
         </div>
+        <div class="primeiros__setas">
+          <button class="botao botao--ceramica" type="button" data-rolar="-1" aria-label="Projetos anteriores"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
+          <button class="botao botao--ceramica" type="button" data-rolar="1" aria-label="Próximos projetos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
+        </div>
+      </div>
+      <ul class="esteira" id="esteira" tabindex="0" aria-label="Primeiros projetos">
+        <li><a href="projetos/project-pixel-art/index.html"><img src="assets/img/primeiro-pixel.webp" width="720" height="540" loading="lazy" alt="Uma coruja desenhada em pixels em um quadro de 15 por 15."><strong>Pixel Art</strong><span>Desenhe quadrinho por quadrinho e baixe a imagem.</span></a></li>
+        <li><a href="projetos/project-color-guess/index.html"><img src="assets/img/primeiro-cor.webp" width="720" height="540" loading="lazy" alt="Seis bolas coloridas e um código de cor para adivinhar."><strong>Adivinhe a Cor</strong><span>Um jogo de descobrir a cor pelo código RGB.</span></a></li>
+        <li><a href="projetos/project-todo-list/index.html"><img src="assets/img/primeiro-tarefas.webp" width="720" height="540" loading="lazy" alt="Uma lista com cinco tarefas, duas delas concluídas."><strong>Lista de Tarefas</strong><span>Com filtros, ordem e salvamento no navegador.</span></a></li>
+        <li><a href="projetos/meme-generator-project/index.html"><img src="assets/img/primeiro-memes.webp" width="720" height="540" loading="lazy" alt="Um meme com uma coruja e a frase quando o código compila de primeira."><strong>Gerador de Memes</strong><span>Envie uma imagem, escreva e baixe o meme.</span></a></li>
+        <li><a href="projetos/project-mystery-letter/index.html"><img src="assets/img/primeiro-carta.webp" width="720" height="540" loading="lazy" alt="Uma frase montada com recortes de revista."><strong>Carta Misteriosa</strong><span>Transforma uma frase em recortes de revista.</span></a></li>
+        <li><a href="projetos/coruja-social/index.html"><img src="assets/img/primeiro-social.webp" width="720" height="540" loading="lazy" alt="Página de entrada de uma rede social fictícia chamada Coruja Social."><strong>Coruja Social</strong><span>Entrada e cadastro com validação.</span></a></li>
+        <li><a href="projetos/projetos-html-css/html-css/index.html"><img src="assets/img/primeiro-galo.webp" width="720" height="540" loading="lazy" alt="Página de fã do Clube Atlético Mineiro, em preto e branco."><strong>Galo Forte e Vingador</strong><span>A primeira página que fiz, só HTML e CSS.</span></a></li>
+      </ul>
+    </section>
+
+    <section class="faixa contato" id="contato">
+      <div class="miolo contato__grade">
+        <div class="contato__fala">
+          <h2 class="titulo">Quer falar comigo?</h2>
+          <p class="abre">Tecnologia, oportunidades ou um bom café em Belo Horizonte. Escreva aqui e a mensagem abre pronta no seu <span class="junto">e-mail</span>.</p>
+          <ul class="contato__links">
+            <li><a href="https://www.linkedin.com/in/gabrieldalseco/">LinkedIn</a></li>
+            <li><a href="https://github.com/GabrielCoruja">GitHub</a></li>
+            <li><a href="mailto:gabridal96@gmail.com">gabridal96@gmail.com</a></li>
+          </ul>
+        </div>
+        <form class="contato__carta" id="carta" action="mailto:gabridal96@gmail.com" method="get">
+          <div class="contato__comecos" role="group" aria-label="Começar a mensagem com">
+            <button type="button" data-comeco="Oi, Gabriel! Tenho uma oportunidade para conversar com você: ">Uma oportunidade</button>
+            <button type="button" data-comeco="Oi, Gabriel! Quero trocar uma ideia sobre este assunto: ">Uma ideia</button>
+            <button type="button" data-comeco="Oi, Gabriel! Vamos tomar um café? Posso ">Um café</button>
+          </div>
+          <label class="so-leitor" for="mensagem">Sua mensagem</label>
+          <textarea class="tela" id="mensagem" name="body" rows="6" placeholder="Oi, Gabriel!"></textarea>
+          <div class="contato__acoes">
+            <button class="botao" type="submit">Abrir no meu e-mail</button>
+            <button class="botao botao--ceramica" type="button" id="copiar-email">Copiar endereço</button>
+          </div>
+          <p class="contato__aviso" id="contato-aviso" role="status"></p>
+        </form>
+        <div class="contato__coruja" aria-hidden="true"><div class="espia" id="espia"></div></div>
       </div>
     </section>
 
-    <!-- Contato -->
-    <section id="contato" class="section">
-      <div class="container narrow contact">
-        <h2 class="section__title">Vamos conversar?</h2>
-        <p>Estou sempre aberto a trocar ideias sobre tecnologia, oportunidades ou um bom café.</p>
-        <div class="hero__actions hero__actions--center">
-          <a class="button" href="mailto:gabridal96@gmail.com">Enviar e-mail</a>
-          <a class="button button--ghost" href="https://www.linkedin.com/in/gabrieldalseco/" target="_blank" rel="noopener">LinkedIn</a>
-          <a class="button button--ghost" href="https://github.com/GabrielCoruja" target="_blank" rel="noopener">GitHub</a>
-        </div>
-      </div>
-    </section>
   </main>
 
-  <footer class="footer">
-    <p>Feito à mão com HTML, CSS e JavaScript por Gabriel Dalseco · <span id="ano"></span></p>
+  <footer class="rodape">
+    <div class="miolo">
+      <p>Site de Gabriel Dalseco, em HTML, CSS e JavaScript, com a coruja em three.js. <a href="https://github.com/GabrielCoruja/GabrielCoruja.github.io">Ver o código deste site</a>.</p>
+      <p>As peças visuais vêm do <a href="ninho/index.html">Ninho</a>, o sistema de design dos projetos Coruja.</p>
+    </div>
   </footer>
 
-  <script src="assets/script.js"></script>
+  <script src="assets/js/base.js" defer></script>
+  <script src="assets/js/pontos.js" defer></script>
+  <script src="assets/js/maquina.js" defer></script>
+  <script src="assets/js/regras/springmarket.js" defer></script>
+  <script src="assets/js/regras/locadora.js" defer></script>
+  <script src="assets/js/regras/eventos.js" defer></script>
+  <script src="assets/js/regras/loja.js" defer></script>
+  <script src="assets/js/springmarket.js" defer></script>
+  <script src="assets/js/locadora.js" defer></script>
+  <script src="assets/js/eventos.js" defer></script>
+  <script src="assets/js/loja.js" defer></script>
+  <script src="assets/js/trajetoria.js" defer></script>
+  <script src="assets/js/contato.js" defer></script>
 </body>
 </html>

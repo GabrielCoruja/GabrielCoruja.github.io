@@ -1,23 +1,27 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="dark">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Página não encontrada · Gabriel Dalseco</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Página não encontrada, Gabriel Dalseco</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#081046">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/assets/style.css">
+  <link rel="stylesheet" href="/ninho/ninho.css">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script>
+    try { var tema = localStorage.getItem('tema'); if (tema) document.documentElement.dataset.theme = tema; } catch (e) { /* sem localStorage: fica o tema escuro */ }
+  </script>
 </head>
-<body>
-  <main class="section">
-    <div class="container narrow contact">
-      <p class="card__emoji" aria-hidden="true">🦉</p>
-      <h1 class="section__title">Página não encontrada</h1>
-      <p>Esse endereço não existe (ou mudou de lugar).</p>
-      <div class="hero__actions hero__actions--center">
-        <a class="button" href="/">Ir para o portfólio</a>
-        <a class="button button--ghost" href="/#primeiros-projetos">Ver projetos</a>
-      </div>
+<body class="perdida">
+  <main class="miolo perdida__grade">
+    <div class="perdida__fala">
+      <p class="tela perdida__led"><span class="led led--vermelho">404</span></p>
+      <h1 class="cartaz">Esta página não existe</h1>
+      <p class="abre">Olhei os oito módulos de memória, e este endereço não está em nenhum. Ele pode ter mudado de lugar.</p>
+      <p class="perdida__acoes"><a class="botao" href="/">Ir para o portfólio</a> <a href="/#primeiros-projetos">Ver os primeiros projetos</a></p>
     </div>
+    <img class="perdida__coruja" src="/assets/img/coruja-perdida.webp" width="640" height="996" alt="A coruja-robô olhando para o alto, procurando.">
   </main>
 </body>
 </html>

@@ -1,0 +1,247 @@
+/*
+  Ninho 2.0
+  Sistema de design dos projetos Coruja (portfólio, Loja Coruja, SpringMarket, Locadora, Eventos).
+  Guia com exemplos: https://gabrielcoruja.github.io/ninho/
+
+  Três regras:
+  1. Luz é estado. Âmbar é o que você aperta e o que está a caminho, azul é o que deu certo, vermelho é o que foi barrado.
+  2. A máquina fala em pontos, as pessoas falam em letra. Código, total e contador aparecem na tela de LED.
+  3. Relevo diz "aperte". Botão é cápsula e tem altura. Tela é vidro preto e é lisa.
+
+  Tema: escuro por padrão. data-theme="light" na raiz acende a luz e data-theme="auto" segue o sistema.
+*/
+
+@layer fontes, tokens, base, componentes, pagina, utilidades;
+
+@layer fontes {
+  @font-face {
+    font-family: "Saira Expandida";
+    src: url("../assets/fonts/saira-expandida.woff2") format("woff2");
+    font-weight: 400 800;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Hubot Sans";
+    src: url("../assets/fonts/hubot-sans.woff2") format("woff2");
+    font-weight: 200 900;
+    font-display: swap;
+  }
+  /* O zero da Hubot tem um corte no meio e confunde em preço e data. Este é o da Mona Sans, a irmã dela. */
+  @font-face {
+    font-family: "Hubot Sans";
+    src: url("../assets/fonts/ninho-zero.woff2") format("woff2");
+    font-weight: 200 900;
+    font-display: swap;
+    unicode-range: U+30;
+  }
+  @font-face {
+    font-family: "Doto";
+    src: url("../assets/fonts/doto.woff2") format("woff2");
+    font-weight: 900;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "B612 Mono";
+    src: url("../assets/fonts/b612-mono.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+  }
+}
+
+@layer tokens {
+  :root {
+    color-scheme: dark;
+
+    /* Ambiente. Cada cor tem o par dia, noite; uma faixa troca o par inteiro só mudando o color-scheme. */
+    --fundo: light-dark(#e9ecf3, #081046);
+    --fundo-2: light-dark(#dbe0eb, #0e1a66);
+    --placa: light-dark(#fbfcfe, #17278c);
+    --tinta: light-dark(#0a0f28, #eef1fa);
+    --tinta-2: light-dark(#475070, #b6c2f0);
+    --linha: light-dark(rgb(10 15 40 / .2), rgb(190 205 255 / .26));
+
+    /* Materiais da coruja */
+    --ceramica: #eceff6;
+    --ceramica-2: #a9b2cb;
+    --vidro: #05070f;
+    --vidro-2: #11172f;
+    --vidro-linha: rgb(160 185 255 / .18);
+    --grafite: #2a3152;
+
+    /* Sinais acesos, para usar sobre o vidro preto. A cor nunca aparece sozinha: vem com texto ou número. */
+    --led-ambar: #ffa51f;
+    --led-azul: #7db6ff;
+    --led-vermelho: #ff7357;
+    --led-apagado: rgb(160 185 255 / .1);
+
+    /* Os mesmos sinais, para usar sobre o fundo da página */
+    --ambar: #ffa51f;
+    --ambar-2: #c56c00;
+    --azul: light-dark(#1553bd, #8fbfff);
+    --vermelho: light-dark(#b32508, #ff9d89);
+
+    /* Tipos */
+    --fonte-titulo: "Saira Expandida", "Eurostile Extended", "Segoe UI", sans-serif;
+    --fonte-texto: "Hubot Sans", "Segoe UI", Roboto, sans-serif;
+    --fonte-led: "Doto", "B612 Mono", ui-monospace, monospace;
+    --fonte-codigo: "B612 Mono", ui-monospace, Consolas, monospace;
+
+    --t-cartaz: clamp(2.35rem, min(4.95vw, 9.2vh), 5.4rem);
+    --t-titulo: clamp(1.95rem, 3.9vw, 3.6rem);
+    --t-subtitulo: clamp(1.2rem, 1.6vw, 1.45rem);
+    --t-corpo: 1.0625rem;
+    --t-menor: .9375rem;
+    --t-codigo: .8125rem;
+
+    /* Medidas */
+    --margem: clamp(16px, 4vw, 56px);
+    --largura: clamp(1240px, 74vw, 1520px);
+    --respiro: clamp(64px, 8.4vw, 124px);
+    --canto-tela: 22px;
+    --canto: 12px;
+  }
+
+  :root[data-theme="light"] { color-scheme: light; }
+  :root[data-theme="auto"] { color-scheme: light dark; }
+}
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+  * { min-width: 0; }
+  html { -webkit-text-size-adjust: 100%; scroll-padding-top: 88px; background: var(--fundo); }
+  body {
+    margin: 0;
+    background: var(--fundo);
+    color: var(--tinta);
+    font: 400 var(--t-corpo)/1.55 var(--fonte-texto);
+    overflow-x: clip;
+  }
+  h1, h2, h3, h4, p, ul, ol, dl, dd, figure, fieldset, pre { margin: 0; padding: 0; }
+  ul[class], ol[class] { list-style: none; }
+  fieldset { border: 0; }
+  img, svg { max-width: 100%; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  code, pre, kbd { font-family: var(--fonte-codigo); font-size: var(--t-codigo); }
+  a { color: inherit; text-decoration-thickness: 1.5px; text-underline-offset: .26em; }
+  a:hover { text-decoration-thickness: 3px; }
+  h1, h2, h3 { font-family: var(--fonte-titulo); font-weight: 600; line-height: 1.04; letter-spacing: -.024em; text-wrap: balance; }
+  strong, b { font-weight: 650; }
+  ::selection { background: var(--ambar); color: #0a0f28; }
+  :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-radius: 4px; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+}
+
+@layer componentes {
+  /* Largura útil da página */
+  .miolo { width: min(var(--largura), 100% - 2 * var(--margem)); margin-inline: auto; }
+
+  /* Faixa: um ambiente de ponta a ponta. As fixas não mudam com o tema. */
+  .faixa { padding-block: var(--respiro); background: var(--fundo); color: var(--tinta); }
+  .faixa--funda { background: var(--fundo-2); }
+  .faixa--noite { color-scheme: dark; background: #0b1658; }
+  .faixa--ceramica { color-scheme: light; background: #f1f3f8; }
+  .faixa--ambar { color-scheme: light; background: var(--ambar); --tinta-2: #3d2a05; --linha: rgb(10 15 40 / .32); }
+
+  .cartaz { font-size: var(--t-cartaz); line-height: 1; letter-spacing: -.03em; }
+  .titulo { font-size: var(--t-titulo); }
+  .subtitulo { font-size: var(--t-subtitulo); line-height: 1.18; letter-spacing: -.014em; }
+  .abre { font-size: clamp(1.125rem, 1.4vw, 1.3rem); line-height: 1.5; max-width: 36em; }
+  .menor { font-size: var(--t-menor); }
+  .apagado { color: var(--tinta-2); }
+
+  /* Botão: uma cápsula que acende. A única peça com relevo. */
+  .botao {
+    --cor: var(--ambar);
+    --cor-2: var(--ambar-2);
+    --texto: #0a0f28;
+    --brilho: rgb(255 150 10 / .34);
+    display: inline-flex; align-items: center; justify-content: center; gap: .55em;
+    min-height: 50px; padding: .5em 1.45em;
+    border: 0; border-radius: 999px;
+    background: var(--cor); color: var(--texto);
+    font: 650 1.0625rem/1.1 var(--fonte-texto); text-decoration: none; cursor: pointer;
+    box-shadow: inset 0 1.5px 0 rgb(255 255 255 / .55), inset 0 -3px 0 var(--cor-2), 0 8px 26px -6px var(--brilho);
+    transition: transform .12s, box-shadow .18s, background-color .18s;
+    user-select: none; -webkit-user-select: none; touch-action: manipulation;
+  }
+  .botao:hover { box-shadow: inset 0 1.5px 0 rgb(255 255 255 / .7), inset 0 -3px 0 var(--cor-2), 0 8px 34px -2px var(--brilho); background: color-mix(in srgb, var(--cor) 86%, #fff); }
+  .botao:active, .botao[data-apertado] { transform: translateY(2px); box-shadow: inset 0 2px 0 var(--cor-2), 0 2px 12px -2px var(--brilho); }
+  .botao:disabled { cursor: not-allowed; opacity: .42; box-shadow: none; }
+  .botao:focus-visible { outline-color: var(--tinta); border-radius: 999px; }
+  .botao--grande { min-height: 66px; padding-inline: 2em; font-size: 1.25rem; }
+  .botao--ceramica { --cor: var(--ceramica); --cor-2: var(--ceramica-2); --brilho: rgb(5 7 15 / .3); }
+  .botao--vidro { --cor: var(--vidro-2); --cor-2: #000; --texto: #eef1fa; --brilho: rgb(5 7 15 / .3); box-shadow: inset 0 0 0 1.5px var(--vidro-linha); }
+  .botao--vidro:hover { --cor: #1b2348; box-shadow: inset 0 0 0 1.5px rgb(160 185 255 / .45); }
+  .botao--menor { min-height: 44px; padding-inline: 1.2em; font-size: .9375rem; }
+
+  /* Tela: vidro preto, como o visor e o peito da coruja */
+  .tela { color-scheme: dark; background: var(--vidro); color: #dfe6fb; border-radius: var(--canto-tela); box-shadow: inset 0 0 0 1px var(--vidro-linha), inset 0 1px 0 rgb(255 255 255 / .12); }
+
+  /* LED: a voz da máquina. A fonte tem um ponto a cada 0,1em, e o fundo desenha os pontos apagados
+     exatamente atrás. Use tamanhos múltiplos de 10px para os pontos caírem em pixels inteiros. */
+  .led {
+    display: inline-block; font: 900 40px/1 var(--fonte-led); font-variation-settings: "ROND" 100; font-feature-settings: normal; letter-spacing: 0; white-space: pre;
+    color: var(--led-ambar);
+    background: radial-gradient(circle, var(--led-apagado) 36%, transparent 44%) 0 -.05em / .1em .1em;
+  }
+  .led--azul { color: var(--led-azul); }
+  .led--vermelho { color: var(--led-vermelho); }
+  .led--limpo { background: none; }
+
+  /* Seletor: uma escolha entre poucas */
+  .seletor { display: inline-flex; border-radius: 999px; padding: 4px; gap: 2px; box-shadow: inset 0 0 0 1.5px var(--linha); }
+  .seletor label { position: relative; cursor: pointer; }
+  .seletor input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+  .seletor span { display: flex; align-items: center; min-height: 36px; padding: 0 1em; border-radius: 999px; font-size: .9375rem; font-weight: 550; line-height: 1.1; white-space: nowrap; transition: background-color .15s; }
+  .seletor input:hover + span { background: var(--linha); }
+  .seletor input:checked + span { background: var(--tinta); color: var(--fundo); }
+  .seletor input:focus-visible + span { outline: 3px solid var(--tinta); outline-offset: 5px; }
+
+  /* Campo de formulário */
+  .campo { display: grid; gap: 7px; font-weight: 600; }
+  .campo input, .campo select, .campo textarea {
+    width: 100%; min-height: 50px; padding: 11px 16px;
+    border: 1.5px solid var(--tinta-2); border-radius: var(--canto); background: var(--placa); color: var(--tinta);
+    font: 400 1.0625rem/1.4 var(--fonte-texto);
+  }
+  .campo :is(input, select, textarea):focus-visible { outline: 3px solid var(--ambar); outline-offset: 1px; border-radius: var(--canto); }
+  .campo [aria-invalid="true"] { border-color: var(--vermelho); border-width: 2px; }
+  .campo__erro { color: var(--vermelho); font-weight: 600; font-size: var(--t-menor); }
+  .campo__erro:empty { display: none; }
+
+  /* Lâmpada de estado: um código aceso sobre o vidro */
+  .lampada {
+    --cor: #c3cdee;
+    --luz: rgb(160 185 255 / .16);
+    display: inline-grid; place-items: center;
+    min-height: 42px; padding: 0 14px; border-radius: 10px;
+    background: linear-gradient(var(--luz), var(--luz)), var(--vidro); color: var(--cor);
+    font: 900 30px/1 var(--fonte-led); font-variation-settings: "ROND" 100;
+  }
+  .lampada--ok { --cor: var(--led-azul); --luz: rgb(79 149 255 / .2); }
+  .lampada--nao { --cor: var(--led-vermelho); --luz: rgb(255 67 38 / .2); }
+  .lampada--atencao { --cor: var(--led-ambar); --luz: rgb(255 165 31 / .18); }
+
+  /* Console: pedido e resposta, com a letra dos painéis de avião */
+  .console { color-scheme: dark; background: var(--vidro); color: #dfe6fb; padding: 20px 22px; border-radius: var(--canto-tela); box-shadow: inset 0 0 0 1px var(--vidro-linha); font: 400 var(--t-codigo)/1.7 var(--fonte-codigo); overflow-x: auto; }
+  .console b { font-weight: 400; color: var(--led-ambar); }
+  .console u { text-decoration: none; color: var(--led-azul); }
+  .console i { font-style: normal; color: #93a3d6; }
+  .console s { text-decoration: none; color: var(--led-vermelho); }
+
+  .lista-simples { display: grid; gap: .35em; }
+  .so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+
+@layer utilidades {
+  /* Dois jeitos de explicar a mesma coisa: data-leitura="contrata" ou "programa" na raiz */
+  :root:not([data-leitura="programa"]) .para-programa { display: none !important; }
+  :root[data-leitura="programa"] .para-contrata { display: none !important; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  }
+}
