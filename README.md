@@ -21,7 +21,7 @@ A trajetória completa, os projetos por dentro e os meus primeiros projetos fica
 
 ### Como o desafio funciona
 
-O link leva `?desafio` no endereço. O projeto recomeça do zero, só na memória daquela aba, e um juiz assiste às respostas da API: quando a regra segura (ou cai), ele anota o resultado no navegador, na chave `coruja-desafios`. O [`assets/js/desafios.js`](assets/js/desafios.js) lê essa chave e muda o placar. Os textos e o juiz de cada desafio ficam em [`garagem-central/ui/dares.js`](garagem-central/ui/dares.js).
+O link leva `?desafio` no endereço. O projeto recomeça do zero, só na memória daquela aba, e um juiz assiste às respostas da API: quando a regra segura (ou cai), ele anota o resultado no navegador, na chave `coruja-desafios`. O [`assets/js/desafios.js`](assets/js/desafios.js) lê essa chave e muda o placar. Os textos e o juiz de cada desafio ficam no [garagem-central](https://github.com/GabrielCoruja/garagem-central), em [`ui/dares.js`](https://github.com/GabrielCoruja/garagem-central/blob/main/ui/dares.js).
 
 ## A coruja em 3D
 
@@ -59,7 +59,6 @@ assets/site.css       estilos da página principal (trajetoria.css, os da trajet
 assets/js/            a coruja, o percurso, o placar e a trajetória
 assets/js/vendor/     three.js (licença MIT)
 assets/fonts/         Saira, Hubot Sans, Mona Sans, Doto e B612 Mono (licença OFL)
-garagem-central/      onde os quatro sistemas se encontram: contratos, painel, demonstração e Docker com tudo
 ferramentas/          script que empacota o three.js
 projetos/             meus primeiros projetos, de 2019 e 2020
 shopping_cart/        leva quem tem o link antigo para a Loja nova
@@ -89,13 +88,13 @@ Projetos do início da minha jornada, revisitados em 2026. Continuam simples com
 
 | Projeto | Feito com | Online |
 | :-- | :-- | :-- |
-| [Central da coruja](garagem-central) | Node.js, RabbitMQ e Docker Compose | [ver](https://gabrielcoruja.github.io/garagem-central/) |
+| [Central da coruja](https://github.com/GabrielCoruja/garagem-central) | Node.js, RabbitMQ e Docker Compose | [ver](https://gabrielcoruja.github.io/garagem-central/) |
 | [Locadora](https://github.com/GabrielCoruja/garagem-locadora) | Node.js, Express, TypeScript, MySQL e React | [ver](https://gabrielcoruja.github.io/garagem-locadora/) |
 | [Oficina](https://github.com/GabrielCoruja/garagem-oficina) | Java, Spring Boot, Spring Security, PostgreSQL e Angular | [ver](https://gabrielcoruja.github.io/garagem-oficina/) |
 | [Loja](https://github.com/GabrielCoruja/garagem-loja) | Java, Spring Boot, PostgreSQL, React e Redux Toolkit | [ver](https://gabrielcoruja.github.io/garagem-loja/) |
 | [Encontros](https://github.com/GabrielCoruja/garagem-encontros) | Java, Spring Boot, MySQL e Angular | [ver](https://gabrielcoruja.github.io/garagem-encontros/) |
 
-A central é publicada junto com este site. Os outros quatro publicam a própria tela: cada mudança enviada para a `main` do sistema vai para o ar sozinha, pelo GitHub Actions.
+Cada um tem o próprio repositório e publica a própria tela: o que chega na `main` vai para o ar sozinho, pelo GitHub Actions.
 
 ---
 
